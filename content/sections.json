@@ -4,8 +4,8 @@
     "url": "cc101.axwith.com",
     "description": "Claude Code 한국어 입문 가이드",
     "description_en": "Claude Code Korean Beginner's Guide",
-    "version": "1.3.0",
-    "lastUpdated": "2026-07-07"
+    "version": "1.4.0",
+    "lastUpdated": "2026-09-23"
   },
   "sections": [
     {
@@ -18,8 +18,6 @@
       "description_ko": "Claude Code를 시작하기 전에 가장 많이 받는 질문 4가지에 답합니다.",
       "description_en": "Answers to the 4 most common questions before starting Claude Code.",
       "icon": "message-circle",
-      "badge": "NEW",
-      "badge_en": "NEW",
       "file_ko": "ko/00-before-you-start.md",
       "file_en": "en/00-before-you-start.md"
     },
@@ -63,8 +61,23 @@
       "file_en": "en/03-plans-pricing.md"
     },
     {
-      "id": "04-installation",
+      "id": "04-security-privacy",
       "order": 4,
+      "tier": "core",
+      "slug": "security-privacy",
+      "title_ko": "보안 & 데이터 프라이버시",
+      "title_en": "Security & Data Privacy",
+      "description_ko": "\"회사 코드 올려도 되나요?\" — 학습 사용 여부, 보관 기간, 안전하게 쓰는 수칙까지 공식 문서 기반으로 답합니다.",
+      "description_en": "\"Can I use this with company code?\" — training policy, retention, and safe-usage rules, straight from official docs.",
+      "icon": "shield",
+      "badge": "NEW",
+      "badge_en": "NEW",
+      "file_ko": "ko/04-security-privacy.md",
+      "file_en": "en/04-security-privacy.md"
+    },
+    {
+      "id": "05-installation",
+      "order": 5,
       "tier": "core",
       "slug": "installation",
       "title_ko": "설치 & 인증",
@@ -72,68 +85,12 @@
       "description_ko": "Claude Code를 설치하고 인증하는 방법을 알아봅니다.",
       "description_en": "Learn how to install and authenticate Claude Code.",
       "icon": "download",
-      "file_ko": "ko/04-installation.md",
-      "file_en": "en/04-installation.md"
+      "file_ko": "ko/05-installation.md",
+      "file_en": "en/05-installation.md"
     },
     {
-      "id": "06-plugins",
+      "id": "06-workflow",
       "order": 6,
-      "tier": "core",
-      "slug": "plugins",
-      "title_ko": "플러그인 설치",
-      "title_en": "Plugins",
-      "description_ko": "gptaku_plugins 등 유용한 플러그인을 설치하고 활용합니다.",
-      "description_en": "Install and use plugins including gptaku_plugins.",
-      "icon": "plug",
-      "badge": "한국어 추천",
-      "badge_en": "KR Recommended",
-      "file_ko": "ko/06-plugins.md",
-      "file_en": "en/06-plugins.md"
-    },
-    {
-      "id": "07-core-concepts",
-      "order": 7,
-      "tier": "core",
-      "slug": "core-concepts",
-      "title_ko": "핵심 개념",
-      "title_en": "Core Concepts",
-      "description_ko": "Context, Tools, Permissions, Memory, Session 등 핵심 개념을 이해합니다.",
-      "description_en": "Understand key concepts: Context, Tools, Permissions, Memory, and Session.",
-      "icon": "book-open",
-      "file_ko": "ko/07-core-concepts.md",
-      "file_en": "en/07-core-concepts.md"
-    },
-    {
-      "id": "08-claude-md",
-      "order": 8,
-      "tier": "core",
-      "slug": "claude-md",
-      "title_ko": "CLAUDE.md 완전 정복",
-      "title_en": "Mastering CLAUDE.md",
-      "description_ko": "Claude의 장기 기억, CLAUDE.md 파일 작성법과 활용법을 마스터합니다.",
-      "description_en": "Master CLAUDE.md — Claude's long-term memory system.",
-      "icon": "file-text",
-      "badge": "핵심",
-      "badge_en": "Essential",
-      "file_ko": "ko/08-claude-md.md",
-      "file_en": "en/08-claude-md.md"
-    },
-    {
-      "id": "09-commands",
-      "order": 9,
-      "tier": "core",
-      "slug": "commands",
-      "title_ko": "명령어 모음",
-      "title_en": "Commands",
-      "description_ko": "CLI 명령어, 슬래시 명령어, 키보드 단축키, Alias 설정까지 한눈에 정리합니다.",
-      "description_en": "A complete reference for CLI commands, slash commands, keyboard shortcuts, and alias setup.",
-      "icon": "terminal",
-      "file_ko": "ko/09-commands.md",
-      "file_en": "en/09-commands.md"
-    },
-    {
-      "id": "05-workflow",
-      "order": 5,
       "tier": "core",
       "slug": "workflow",
       "title_ko": "초보자 워크플로우",
@@ -141,12 +98,94 @@
       "description_ko": "첫 세션부터 효과적인 프롬프트 작성까지 실전 워크플로우를 배웁니다.",
       "description_en": "Learn practical workflows from your first session to writing effective prompts.",
       "icon": "git-branch",
-      "file_ko": "ko/05-workflow.md",
-      "file_en": "en/05-workflow.md"
+      "file_ko": "ko/06-workflow.md",
+      "file_en": "en/06-workflow.md"
     },
     {
-      "id": "10-session-management",
+      "id": "07-prompt-playbook",
+      "order": 7,
+      "tier": "core",
+      "slug": "prompt-playbook",
+      "title_ko": "프롬프트 실전 플레이북",
+      "title_en": "Prompt Playbook",
+      "description_ko": "좋은 요청의 3요소, Before/After 교정, 바로 복붙하는 프롬프트 모음까지 — 요청문 하나로 결과가 달라집니다.",
+      "description_en": "The anatomy of a good request, before/after fixes, and copy-paste prompts that change your results.",
+      "icon": "sparkles",
+      "badge": "NEW",
+      "badge_en": "NEW",
+      "file_ko": "ko/07-prompt-playbook.md",
+      "file_en": "en/07-prompt-playbook.md"
+    },
+    {
+      "id": "08-plugins",
+      "order": 8,
+      "tier": "core",
+      "slug": "plugins",
+      "title_ko": "플러그인 설치",
+      "title_en": "Plugins",
+      "description_ko": "gptaku_plugins 등 유용한 플러그인을 설치하고 활용합니다.",
+      "description_en": "Install and use plugins including gptaku_plugins.",
+      "icon": "plug",
+      "file_ko": "ko/08-plugins.md",
+      "file_en": "en/08-plugins.md"
+    },
+    {
+      "id": "09-core-concepts",
+      "order": 9,
+      "tier": "core",
+      "slug": "core-concepts",
+      "title_ko": "핵심 개념",
+      "title_en": "Core Concepts",
+      "description_ko": "Context, Tools, Permissions, Memory, Session 등 핵심 개념을 이해합니다.",
+      "description_en": "Understand key concepts: Context, Tools, Permissions, Memory, and Session.",
+      "icon": "book-open",
+      "file_ko": "ko/09-core-concepts.md",
+      "file_en": "en/09-core-concepts.md"
+    },
+    {
+      "id": "10-sandbox-auto-mode",
       "order": 10,
+      "tier": "core",
+      "slug": "sandbox-auto-mode",
+      "title_ko": "샌드박스 & Auto Mode",
+      "title_en": "Sandboxing & Auto Mode",
+      "description_ko": "매번 뜨는 권한 확인에 지치지 않는 법 — allow 규칙, 샌드박스, Auto Mode로 안전하게 승인 피로 줄이기.",
+      "description_en": "Stop drowning in permission prompts — allow rules, sandboxing, and auto mode without giving up safety.",
+      "icon": "zap",
+      "badge": "NEW",
+      "badge_en": "NEW",
+      "file_ko": "ko/10-sandbox-auto-mode.md",
+      "file_en": "en/10-sandbox-auto-mode.md"
+    },
+    {
+      "id": "11-claude-md",
+      "order": 11,
+      "tier": "core",
+      "slug": "claude-md",
+      "title_ko": "CLAUDE.md 완전 정복",
+      "title_en": "Mastering CLAUDE.md",
+      "description_ko": "Claude의 장기 기억, CLAUDE.md 파일 작성법과 활용법을 마스터합니다.",
+      "description_en": "Master CLAUDE.md — Claude's long-term memory system.",
+      "icon": "file-text",
+      "file_ko": "ko/11-claude-md.md",
+      "file_en": "en/11-claude-md.md"
+    },
+    {
+      "id": "12-commands",
+      "order": 12,
+      "tier": "core",
+      "slug": "commands",
+      "title_ko": "명령어 모음",
+      "title_en": "Commands",
+      "description_ko": "CLI 명령어, 슬래시 명령어, 키보드 단축키, Alias 설정까지 한눈에 정리합니다.",
+      "description_en": "A complete reference for CLI commands, slash commands, keyboard shortcuts, and alias setup.",
+      "icon": "terminal",
+      "file_ko": "ko/12-commands.md",
+      "file_en": "en/12-commands.md"
+    },
+    {
+      "id": "13-session-management",
+      "order": 13,
       "tier": "core",
       "slug": "session-management",
       "title_ko": "세션 & 컨텍스트 관리",
@@ -154,14 +193,12 @@
       "description_ko": "컨텍스트 윈도우 개념부터 /compact, --resume, Plan Mode, 병렬 세션까지 실전 운용법.",
       "description_en": "From context window basics to /compact, --resume, Plan Mode, and parallel sessions.",
       "icon": "layers",
-      "badge": "실전 팁",
-      "badge_en": "Pro Tips",
-      "file_ko": "ko/10-session-management.md",
-      "file_en": "en/10-session-management.md"
+      "file_ko": "ko/13-session-management.md",
+      "file_en": "en/13-session-management.md"
     },
     {
-      "id": "11-git-with-teacher",
-      "order": 11,
+      "id": "14-git-with-teacher",
+      "order": 14,
       "tier": "core",
       "slug": "git-with-teacher",
       "title_ko": "Git & GitHub 시작하기",
@@ -169,14 +206,12 @@
       "description_ko": "Claude Code에 필수인 Git & GitHub 사용법. 바르다 깃선생으로 저장해줘, 올려줘만 알면 됩니다.",
       "description_en": "Git & GitHub essentials for Claude Code. Just say 'save this' and 'upload it' with git-teacher.",
       "icon": "git-branch",
-      "badge": "필수",
-      "badge_en": "Essential",
-      "file_ko": "ko/11-git-with-teacher.md",
-      "file_en": "en/11-git-with-teacher.md"
+      "file_ko": "ko/14-git-with-teacher.md",
+      "file_en": "en/14-git-with-teacher.md"
     },
     {
-      "id": "12-troubleshooting",
-      "order": 12,
+      "id": "15-troubleshooting",
+      "order": 15,
       "tier": "core",
       "slug": "troubleshooting",
       "title_ko": "자주 하는 실수 & 해결법",
@@ -184,12 +219,12 @@
       "description_ko": "초보자가 자주 겪는 문제와 해결 방법을 알아봅니다.",
       "description_en": "Common beginner problems and how to fix them.",
       "icon": "help-circle",
-      "file_ko": "ko/12-troubleshooting.md",
-      "file_en": "en/12-troubleshooting.md"
+      "file_ko": "ko/15-troubleshooting.md",
+      "file_en": "en/15-troubleshooting.md"
     },
     {
-      "id": "13-debugging-workflow",
-      "order": 13,
+      "id": "16-debugging-workflow",
+      "order": 16,
       "tier": "core",
       "slug": "debugging-workflow",
       "title_ko": "디버깅 — 에러를 만났을 때",
@@ -197,29 +232,25 @@
       "description_ko": "에러가 났을 때 당황하지 않고 해결하는 3단계 워크플로우.",
       "description_en": "A 3-step workflow for resolving errors without panic.",
       "icon": "bug",
-      "badge": "NEW",
-      "badge_en": "NEW",
-      "file_ko": "ko/13-debugging-workflow.md",
-      "file_en": "en/13-debugging-workflow.md"
+      "file_ko": "ko/16-debugging-workflow.md",
+      "file_en": "en/16-debugging-workflow.md"
     },
     {
-      "id": "14-useful-features",
-      "order": 14,
+      "id": "17-useful-features",
+      "order": 17,
       "tier": "core",
       "slug": "useful-features",
       "title_ko": "알아두면 유용한 기능들",
       "title_en": "Useful Features to Know",
-      "description_ko": "이미지 입력, 음성 지시, 실수 복구, 자동 압축 등 터미널 경험을 높여주는 기능 모음.",
-      "description_en": "Image input, voice commands, undo, auto-compact and more features to enhance your terminal experience.",
+      "description_ko": "이미지 입력, 음성 지시, 실수 복구, 상태표시줄, 아티팩트 등 터미널 경험을 높여주는 기능 모음.",
+      "description_en": "Image input, voice commands, undo, status line, artifacts and more features to enhance your terminal experience.",
       "icon": "sparkles",
-      "badge": "NEW",
-      "badge_en": "NEW",
-      "file_ko": "ko/14-useful-features.md",
-      "file_en": "en/14-useful-features.md"
+      "file_ko": "ko/17-useful-features.md",
+      "file_en": "en/17-useful-features.md"
     },
     {
-      "id": "15-mcp",
-      "order": 15,
+      "id": "18-mcp",
+      "order": 18,
       "tier": "advanced",
       "slug": "mcp",
       "title_ko": "MCP & 외부 도구 연결",
@@ -227,12 +258,12 @@
       "description_ko": "Model Context Protocol로 GitHub, Slack, DB 등 외부 도구를 연결합니다.",
       "description_en": "Connect external tools like GitHub, Slack, and databases via MCP.",
       "icon": "link",
-      "file_ko": "ko/15-mcp.md",
-      "file_en": "en/15-mcp.md"
+      "file_ko": "ko/18-mcp.md",
+      "file_en": "en/18-mcp.md"
     },
     {
-      "id": "16-hooks",
-      "order": 16,
+      "id": "19-hooks",
+      "order": 19,
       "tier": "advanced",
       "slug": "hooks",
       "title_ko": "Hooks — 자동화의 핵심",
@@ -240,12 +271,12 @@
       "description_ko": "이벤트 기반 자동화 시스템, Hooks를 활용해 Claude Code를 커스터마이즈합니다.",
       "description_en": "Customize Claude Code with event-driven automation using Hooks.",
       "icon": "zap",
-      "file_ko": "ko/16-hooks.md",
-      "file_en": "en/16-hooks.md"
+      "file_ko": "ko/19-hooks.md",
+      "file_en": "en/19-hooks.md"
     },
     {
-      "id": "17-skills",
-      "order": 17,
+      "id": "20-skills",
+      "order": 20,
       "tier": "advanced",
       "slug": "skills",
       "title_ko": "Skills & 플러그인 만들기",
@@ -253,12 +284,12 @@
       "description_ko": "자주 하는 일을 레시피로 저장하고 /커맨드 하나로 꺼내 씁니다. 팀과 플러그인으로 나눌 수도 있습니다.",
       "description_en": "Create Skills to automate repetitive tasks and share them as plugins.",
       "icon": "code",
-      "file_ko": "ko/17-skills.md",
-      "file_en": "en/17-skills.md"
+      "file_ko": "ko/20-skills.md",
+      "file_en": "en/20-skills.md"
     },
     {
-      "id": "18-subagents",
-      "order": 18,
+      "id": "21-subagents",
+      "order": 21,
       "tier": "advanced",
       "slug": "subagents",
       "title_ko": "Sub-agents & Agent Teams",
@@ -266,12 +297,12 @@
       "description_ko": "여러 Claude 에이전트가 협력하는 고급 멀티 에이전트 시스템을 활용합니다.",
       "description_en": "Leverage advanced multi-agent systems where multiple Claude agents collaborate.",
       "icon": "users",
-      "file_ko": "ko/18-subagents.md",
-      "file_en": "en/18-subagents.md"
+      "file_ko": "ko/21-subagents.md",
+      "file_en": "en/21-subagents.md"
     },
     {
-      "id": "19-workspace-design",
-      "order": 19,
+      "id": "22-workspace-design",
+      "order": 22,
       "tier": "advanced",
       "slug": "workspace-design",
       "title_ko": "나만의 AI 워크스페이스 설계하기",
@@ -279,12 +310,12 @@
       "description_ko": "CLAUDE.md, Skills, Hooks를 조합해 나만의 자동화 사무실을 만드는 방법.",
       "description_en": "Combine CLAUDE.md, Skills, and Hooks to build your personal automated AI office.",
       "icon": "layout",
-      "file_ko": "ko/19-workspace-design.md",
-      "file_en": "en/19-workspace-design.md"
+      "file_ko": "ko/22-workspace-design.md",
+      "file_en": "en/22-workspace-design.md"
     },
     {
-      "id": "20-cost",
-      "order": 20,
+      "id": "23-cost",
+      "order": 23,
       "tier": "advanced",
       "slug": "cost-management",
       "title_ko": "비용 관리 & 절약 팁",
@@ -292,12 +323,12 @@
       "description_ko": "토큰 비용 구조를 이해하고 효율적으로 Claude Code를 사용하는 방법을 배웁니다.",
       "description_en": "Understand token costs and learn how to use Claude Code efficiently.",
       "icon": "dollar-sign",
-      "file_ko": "ko/20-cost.md",
-      "file_en": "en/20-cost.md"
+      "file_ko": "ko/23-cost.md",
+      "file_en": "en/23-cost.md"
     },
     {
-      "id": "21-automation",
-      "order": 21,
+      "id": "24-automation",
+      "order": 24,
       "tier": "advanced",
       "slug": "automation",
       "title_ko": "Headless & GitHub Actions",
@@ -305,12 +336,12 @@
       "description_ko": "CI/CD 파이프라인에 Claude Code를 통합하는 자동화 방법을 알아봅니다.",
       "description_en": "Learn how to integrate Claude Code into CI/CD pipelines.",
       "icon": "git-merge",
-      "file_ko": "ko/21-automation.md",
-      "file_en": "en/21-automation.md"
+      "file_ko": "ko/24-automation.md",
+      "file_en": "en/24-automation.md"
     },
     {
-      "id": "22-next-steps",
-      "order": 22,
+      "id": "25-next-steps",
+      "order": 25,
       "tier": "advanced",
       "slug": "next-steps",
       "title_ko": "다음 단계 & 리소스",
@@ -318,17 +349,17 @@
       "description_ko": "CC101을 마친 후 더 깊이 배울 수 있는 리소스와 학습 경로를 안내합니다.",
       "description_en": "Resources and learning paths for going deeper after completing CC101.",
       "icon": "arrow-right",
-      "file_ko": "ko/22-next-steps.md",
-      "file_en": "en/22-next-steps.md"
+      "file_ko": "ko/25-next-steps.md",
+      "file_en": "en/25-next-steps.md"
     }
   ],
   "tiers": {
     "core": {
       "label_ko": "기초 필수",
       "label_en": "Core Essentials",
-      "description_ko": "Claude Code를 시작하는 데 반드시 알아야 할 15개 섹션",
-      "description_en": "15 sections you must know to get started with Claude Code",
-      "count": 15
+      "description_ko": "Claude Code를 시작하는 데 반드시 알아야 할 18개 섹션",
+      "description_en": "18 sections you must know to get started with Claude Code",
+      "count": 18
     },
     "advanced": {
       "label_ko": "고급 확장",

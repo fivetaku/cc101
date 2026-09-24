@@ -26,10 +26,20 @@ export function Footer({ lang }: FooterProps) {
               : 'A Korean beginner\'s guide based on official Claude Code documentation. Always check with the latest official docs.'}
           </p>
 
+          {/* Creator */}
+          <p className="text-sm text-zinc-600 dark:text-zinc-400">
+            {ko ? '만든 사람: ' : 'Created by '}
+            <a href="https://www.threads.com/@gptaku_ai" target="_blank" rel="noopener noreferrer" className="font-semibold text-orange-600 hover:underline dark:text-orange-400">
+              GPTaku · Threads @gptaku_ai
+            </a>
+            <br />
+            {ko ? '가이드 업데이트와 AI 활용 이야기를 나눕니다.' : 'Follow for guide updates and practical AI workflows.'}
+          </p>
+
           {/* Links */}
           <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-zinc-400 dark:text-zinc-500">
             <a
-              href="https://docs.anthropic.com/en/docs/claude-code"
+              href="https://code.claude.com/docs/en/overview"
               target="_blank"
               rel="noopener noreferrer"
               className="transition-colors hover:text-zinc-900 dark:hover:text-white"
@@ -61,6 +71,13 @@ export function Footer({ lang }: FooterProps) {
               {ko ? '공식 플러그인' : 'Official Plugins'}
             </a>
           </div>
+
+          <p className="text-xs text-zinc-500">
+            {ko ? '영감을 준 가이드: ' : 'Inspired by '}
+            <a href="https://swhan0329.github.io/codex-101/" target="_blank" rel="noopener noreferrer" className="hover:underline">Codex 101</a>
+            {' · '}
+            <a href="https://github.com/fivetaku/gptaku_plugins" target="_blank" rel="noopener noreferrer" className="hover:underline">gptaku_plugins</a>
+          </p>
 
           {/* Copyright */}
           <p className="text-xs text-zinc-300 dark:text-zinc-700">

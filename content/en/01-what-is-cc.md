@@ -75,7 +75,7 @@ No Python required. Just describe what you want.
 
 - "I want to organize data without Python or Excel formulas"
 - "I want to process dozens of documents at once without opening each one"
-- Not comfortable with the terminal? No problem — a **desktop app** is available
+- Not comfortable with the terminal? No problem — this guide walks you through with **copy-paste-ready commands**
 
 ### Claude.ai Web May Be a Better Fit If
 
@@ -88,8 +88,8 @@ No Python required. Just describe what you want.
 
 | Environment | Description |
 |---|---|
-| **Desktop app** | GUI interface, no terminal needed — **recommended for beginners** |
-| **Terminal (CLI)** | The most powerful default environment |
+| **Terminal (CLI)** | The most powerful default environment — **what this guide uses and recommends** |
+| **Desktop app** | GUI interface, no terminal needed (for environment choices, see [00. Before You Start](#00-before-you-start)) |
 | **VS Code / Cursor extension** | Use directly inside your editor |
 | **Web browser** | Run at claude.ai/code with no local setup |
 

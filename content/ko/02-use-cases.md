@@ -6,7 +6,7 @@
 
 ## 먼저: 웹 UI(Claude.ai)와 뭐가 다른가요?
 
-한마디로: <strong>Claude.ai가 대화 상대라면, Claude Code는 내 컴퓨터에서 일하는 AI 동료</strong>입니다. 폴더 전체를 읽고, 터미널 명령을 직접 실행하고, 반복 작업을 자동화합니다. (항목별 자세한 비교는 **[01. Claude Code란?](#what-is-claude-code)** 의 비교표를 참고하세요.)
+한마디로: <strong>Claude.ai가 대화 상대라면, Claude Code는 내 컴퓨터에서 일하는 AI 동료</strong>입니다. 폴더 전체를 읽고, 터미널 명령을 직접 실행하고, 반복 작업을 자동화합니다. (항목별 자세한 비교는 **[01. Claude Code란?](#01-what-is-cc)** 의 비교표를 참고하세요.)
 
 ---
 

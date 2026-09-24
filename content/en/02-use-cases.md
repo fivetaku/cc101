@@ -6,7 +6,7 @@
 
 ## First: How Is It Different from the Web UI (Claude.ai)?
 
-In short: **If Claude.ai is a conversation partner, Claude Code is an AI colleague working inside your computer.** It reads entire folders, runs terminal commands directly, and automates repetitive work. (See the comparison table in [01. What is Claude Code?](#what-is-claude-code).)
+In short: **If Claude.ai is a conversation partner, Claude Code is an AI colleague working inside your computer.** It reads entire folders, runs terminal commands directly, and automates repetitive work. (See the comparison table in [01. What is Claude Code?](#01-what-is-cc).)
 
 ---
 

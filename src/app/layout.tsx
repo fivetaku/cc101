@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   description:
     'Claude Code 설치부터 CLAUDE.md, MCP, Skills, Hooks까지 — 공식 문서 기반으로 쉽게 정리한 한국어 입문 가이드',
   keywords: 'Claude Code, Claude Code 한국어, AI 코딩, 입문 가이드, Claude, Anthropic',
-  authors: [{ name: 'CC101', url: 'https://cc101.axwith.com' }],
+  authors: [{ name: 'GPTaku', url: 'https://www.threads.com/@gptaku_ai' }],
   openGraph: {
     title: 'CC101 — Claude Code 한국어 입문 가이드',
     description: 'Claude Code를 가장 쉽게 시작하는 한국어 가이드',

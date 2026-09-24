@@ -39,3 +39,15 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local research, recordings, and execution notes
+/.fablize/
+/.superpowers/
+/.kkirikkiri/
+/RESEARCH/
+/content-backup-0404/
+/*.epub
+/*.mov
+/claude-code-comparison*.md
+/claude-code-docs-map.md
+/kkirikkiri-report-*.md

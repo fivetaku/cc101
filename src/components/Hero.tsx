@@ -157,6 +157,13 @@ export function Hero({ lang }: HeroProps) {
           )}
         </p>
 
+        <p className="mb-8 text-sm text-zinc-500 dark:text-zinc-400">
+          {ko ? 'GPTaku가 만들고 업데이트합니다. ' : 'Created and maintained by GPTaku. '}
+          <a href="https://www.threads.com/@gptaku_ai" target="_blank" rel="noopener noreferrer" className="text-orange-600 hover:underline dark:text-orange-400">
+            Threads @gptaku_ai
+          </a>
+        </p>
+
         {/* Terminal */}
         <div className="mx-auto mb-10 max-w-lg rounded-xl border border-zinc-200 bg-zinc-50 text-left shadow-lg dark:border-zinc-800 dark:bg-zinc-900 dark:shadow-2xl">
           <div className="flex items-center gap-1.5 border-b border-zinc-200 px-4 py-3 dark:border-zinc-800">
@@ -167,7 +174,7 @@ export function Hero({ lang }: HeroProps) {
           </div>
           <div className="p-4 font-mono text-sm">
             <div className="text-zinc-400 dark:text-zinc-500">
-              $ curl -fsSL https://claude.ai/install.sh | sh
+              $ curl -fsSL https://claude.ai/install.sh | bash
             </div>
             <div className="mt-1 text-green-600 dark:text-green-400">
               ✓ Claude Code installed successfully
@@ -193,10 +200,10 @@ export function Hero({ lang }: HeroProps) {
             {ko ? '가이드 시작 →' : 'Start Guide →'}
           </a>
           <a
-            href="https://docs.anthropic.com/en/docs/claude-code"
+            href="https://code.claude.com/docs/en/overview"
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackCtaClick({ cta_id: 'official_docs', destination: 'https://docs.anthropic.com/en/docs/claude-code', lang })}
+            onClick={() => trackCtaClick({ cta_id: 'official_docs', destination: 'https://code.claude.com/docs/en/overview', lang })}
             className="min-w-[10rem] rounded-lg border border-zinc-300 px-6 py-3 text-center text-sm font-semibold text-zinc-600 transition-colors hover:border-zinc-400 hover:text-zinc-900 dark:border-zinc-700 dark:text-zinc-300 dark:hover:border-zinc-500 dark:hover:text-white"
           >
             {ko ? '공식 문서' : 'Official Docs'}
@@ -206,11 +213,11 @@ export function Hero({ lang }: HeroProps) {
         {/* Stats */}
         <div className="mt-12 flex flex-wrap items-center justify-center gap-8 text-sm text-zinc-400 dark:text-zinc-500">
           <div className="flex items-center gap-2">
-            <span className="text-orange-500 dark:text-orange-400">23</span>
+            <span className="text-orange-500 dark:text-orange-400">26</span>
             <span>{ko ? '섹션' : 'Sections'}</span>
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-orange-500 dark:text-orange-400">57</span>
+            <span className="text-orange-500 dark:text-orange-400">✓</span>
             <span>{ko ? '공식 문서 기반' : 'Official Docs Based'}</span>
           </div>
           <div className="flex items-center gap-2">
