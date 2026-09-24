@@ -37,6 +37,11 @@ This is the content review date, not a deployment announcement. Check the linked
 | 제작자 기능 / Author tools | 플러그인 평가, 모델 선택·effort 상한 설정 | [Plugin evals](https://code.claude.com/docs/en/plugin-evals), [Settings](https://code.claude.com/docs/en/settings-reference) |
 | Agent Teams | 실험적 기능 표시 유지 / retained experimental label | [Agent teams](https://code.claude.com/docs/en/agent-teams) |
 
+### 배포 / Deployment
+
+- Vercel의 `main` 연동은 검증된 커밋을 요구합니다. 배포 시 서명 검증과 실제 `/ko`·`/en` 반영을 별도로 확인합니다.
+- Vercel's `main` integration requires verified commits. Release checks confirm both commit verification and the live `/ko` and `/en` pages.
+
 ### 검증 방법 / Verification
 
 - `node scripts/check-content.mjs`: 메타데이터, 양쪽 언어 파일, 본문 내부 링크.
