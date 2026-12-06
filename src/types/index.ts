@@ -18,6 +18,14 @@ export interface SectionMeta {
   file_en: string
 }
 
+// 목차의 실습 항목
+export interface NavItem {
+  id: string
+  num: string
+  title: string
+  badge?: string
+}
+
 export interface SectionContent {
   meta: SectionMeta
   content: string

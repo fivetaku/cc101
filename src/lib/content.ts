@@ -33,16 +33,21 @@ export function getSectionMarkdown(section: SectionMeta, lang: Lang): string {
   }
 
   const { content } = matter(raw)
-  // 장 사이 링크(#09-core-concepts)를 장별 페이지 주소로 바꾼다
-  return content.replace(/\]\(#(\d{2}-[a-z0-9-]+)\)/g, `](/${lang}/guide/$1)`)
+  // 장 사이 링크(#20-skills)를 그 장이 있는 페이지 주소(/ko/advanced#20-skills)로 바꾼다
+  const metas = getSectionMetas()
+  return content.replace(/\]\(#(\d{2}-[a-z0-9-]+)\)/g, (m, id: string) => {
+    const target = metas.find((s) => s.id === id)
+    if (!target) return m
+    return `](${target.tier === 'advanced' ? `/${lang}/advanced` : `/${lang}`}#${id})`
+  })
 }
 
 export function getSectionById(id: string): SectionMeta | undefined {
   return getSectionMetas().find((s) => s.id === id)
 }
 
-export function getAllSectionMarkdowns(lang: Lang): Array<{ meta: SectionMeta; markdown: string }> {
-  const metas = getSectionMetas()
+export function getAllSectionMarkdowns(lang: Lang, tier?: SectionMeta['tier']): Array<{ meta: SectionMeta; markdown: string }> {
+  const metas = getSectionMetas().filter((s) => !tier || s.tier === tier)
   return metas.map((meta) => ({
     meta,
     markdown: getSectionMarkdown(meta, lang),

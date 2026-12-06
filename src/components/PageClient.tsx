@@ -5,19 +5,18 @@ import { useCallback, useEffect, useState } from 'react'
 import { Nav } from './Nav'
 import { Sidebar } from './Sidebar'
 import { Footer } from './Footer'
-import { Hero } from './Hero'
-import type { SectionMeta, Lang } from '@/types'
+import type { SectionMeta, Lang, NavItem } from '@/types'
 import { trackLanguageToggle } from '@/lib/analytics'
 
 interface PageClientProps {
   lang: Lang
   sections: SectionMeta[]
   children: React.ReactNode
-  currentId?: string
-  showHero?: boolean
+  practice?: NavItem[]
+  hero?: React.ReactNode
 }
 
-export function PageClient({ lang, sections, children, currentId, showHero = false }: PageClientProps) {
+export function PageClient({ lang, sections, children, practice, hero }: PageClientProps) {
   const router = useRouter()
   const pathname = usePathname()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -73,17 +72,17 @@ export function PageClient({ lang, sections, children, currentId, showHero = fal
             <p className="mb-3 px-2 text-xs font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
               {lang === 'ko' ? '목차' : 'Contents'}
             </p>
-            <Sidebar sections={sections} lang={lang} currentId={currentId} onLinkClick={() => setMobileMenuOpen(false)} isMobile={true} />
+            <Sidebar sections={sections} lang={lang} practice={practice} onLinkClick={() => setMobileMenuOpen(false)} isMobile={true} />
           </div>
         </div>
       )}
 
-      {showHero && <Hero lang={lang} />}
+      {hero}
 
       <div className="mx-auto flex max-w-screen-xl">
         {/* Sidebar */}
         <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-64 shrink-0 overflow-y-auto border-r border-zinc-200 p-4 lg:block dark:border-zinc-800">
-          <Sidebar sections={sections} lang={lang} currentId={currentId} />
+          <Sidebar sections={sections} practice={practice} lang={lang} />
         </aside>
 
         {/* Main content */}

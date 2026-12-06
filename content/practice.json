@@ -1,37 +1,142 @@
 {
-  "courses": [
+  "levels": {
+    "1": {
+      "ko": "기본기",
+      "en": "Basics"
+    },
+    "2": {
+      "ko": "자료 만들기",
+      "en": "Making materials"
+    },
+    "3": {
+      "ko": "내 작업 공간",
+      "en": "My workspace"
+    },
+    "4": {
+      "ko": "플러그인으로 맡기기",
+      "en": "Delegate with plugins"
+    }
+  },
+  "practices": [
     {
-      "id": "course-1",
+      "id": "practice-01",
       "order": 1,
-      "title_ko": "첫걸음",
-      "title_en": "First Steps",
+      "level": 1,
+      "title_ko": "폴더 둘러보기와 다운로드 폴더 정리 (5단계 한 바퀴)",
+      "title_en": "Tour and tidy a folder",
       "description_ko": "폴더 둘러보기, 다운로드 폴더 정리로 5단계 한 바퀴, 지우기 거절, 되돌리기",
-      "description_en": "Explore a folder, tidy a downloads folder through the 5-step loop, refuse a delete, roll back",
-      "minutes": 20,
-      "file_ko": "ko/practice/course-1.md",
-      "file_en": "en/practice/course-1.md"
+      "description_en": "Explore the folder, tidy downloads through the 5-step loop, refuse a delete, roll back",
+      "minutes": 15,
+      "file_ko": "ko/practice/01.md",
+      "file_en": "en/practice/01.md"
     },
     {
-      "id": "course-2",
+      "id": "practice-02",
       "order": 2,
-      "title_ko": "자료 만들기",
-      "title_en": "Making Materials",
-      "description_ko": "공개 데이터 그래프와 숫자 대조, 회의록에서 할 일, 영수증 PDF로 정산표, 오늘 이슈 한 장",
-      "description_en": "Chart public data and check numbers, extract to-dos from minutes, receipts to a sheet, a one-page brief",
-      "minutes": 25,
-      "file_ko": "ko/practice/course-2.md",
-      "file_en": "en/practice/course-2.md"
+      "level": 1,
+      "title_ko": "회의록에서 할 일 뽑기",
+      "title_en": "To-dos from meeting notes",
+      "description_ko": "회의록 3개에서 할 일 표, 줄마다 원문 근거",
+      "description_en": "A to-do table from three meeting notes, with a source line for each row",
+      "minutes": 8,
+      "file_ko": "ko/practice/02.md",
+      "file_en": "en/practice/02.md"
     },
     {
-      "id": "course-3",
+      "id": "practice-03",
       "order": 3,
-      "title_ko": "내 작업 공간",
-      "title_en": "My Workspace",
-      "description_ko": "CLAUDE.md에 나를 알려 주기, 반복 요청을 스킬로, 기록 남기고 다음 대화에서 이어 하기",
-      "description_en": "Teach CLAUDE.md about you, turn a repeated request into a skill, leave a log the next chat picks up",
-      "minutes": 20,
-      "file_ko": "ko/practice/course-3.md",
-      "file_en": "en/practice/course-3.md"
+      "level": 1,
+      "title_ko": "영수증 PDF로 정산표",
+      "title_en": "Receipts to a sheet",
+      "description_ko": "영수증 PDF 6장을 엑셀로 열리는 정산표로, 합계 대조",
+      "description_en": "Six receipt PDFs to a spreadsheet, totals checked",
+      "minutes": 8,
+      "file_ko": "ko/practice/03.md",
+      "file_en": "en/practice/03.md"
+    },
+    {
+      "id": "practice-04",
+      "order": 4,
+      "level": 2,
+      "title_ko": "공장 데이터로 보고서와 대시보드",
+      "title_en": "Factory report and dashboard",
+      "description_ko": "가상 공장 CSV로 1분기 보고서와 한 화면 대시보드, 숫자마다 출처",
+      "description_en": "A quarterly report and one-page dashboard from factory CSVs, with a source for every number",
+      "minutes": 12,
+      "file_ko": "ko/practice/04.md",
+      "file_en": "en/practice/04.md"
+    },
+    {
+      "id": "practice-05",
+      "order": 5,
+      "level": 2,
+      "title_ko": "오늘 이슈 한 장 자료",
+      "title_en": "One-page brief on today's news",
+      "description_ko": "웹에서 오늘 화제 3개를 찾고 하나를 골라 출처 달린 HTML 한 장",
+      "description_en": "Find three topics on the web and turn one into a sourced one-page HTML",
+      "minutes": 10,
+      "file_ko": "ko/practice/05.md",
+      "file_en": "en/practice/05.md"
+    },
+    {
+      "id": "practice-06",
+      "order": 6,
+      "level": 3,
+      "title_ko": "나를 알려 주기",
+      "title_en": "Tell CLAUDE.md about you",
+      "description_ko": "질문 8개에 답해 CLAUDE.md \"나에 대해\"를 채우고 새 대화에서 확인",
+      "description_en": "Answer eight questions, fill \"About me\" in CLAUDE.md, check it in a new chat",
+      "minutes": 10,
+      "file_ko": "ko/practice/06.md",
+      "file_en": "en/practice/06.md"
+    },
+    {
+      "id": "practice-07",
+      "order": 7,
+      "level": 3,
+      "title_ko": "반복 요청을 스킬로 (skillers-suda 플러그인)",
+      "title_en": "Make a skill with skillers-suda",
+      "description_ko": "주간 보고를 다듬고 skillers-suda 플러그인으로 /weekly 스킬 만들기",
+      "description_en": "Polish a weekly report and have the skillers-suda plugin build a /weekly skill",
+      "minutes": 15,
+      "file_ko": "ko/practice/07.md",
+      "file_en": "en/practice/07.md"
+    },
+    {
+      "id": "practice-08",
+      "order": 8,
+      "level": 4,
+      "title_ko": "검토 팀에게 맡기기 (kkirikkiri 플러그인)",
+      "title_en": "A review team with kkirikkiri",
+      "description_ko": "kkirikkiri 플러그인으로 세 관점 검토 팀을 꾸려 보고서 검토, 고쳐서 v2",
+      "description_en": "Build a three-view review team with the kkirikkiri plugin and revise the report",
+      "minutes": 15,
+      "file_ko": "ko/practice/08.md",
+      "file_en": "en/practice/08.md"
+    },
+    {
+      "id": "practice-09",
+      "order": 9,
+      "level": 4,
+      "title_ko": "만들고 싶은 도구 기획하기 (show-me-the-prd 플러그인)",
+      "title_en": "Plan a tool with show-me-the-prd",
+      "description_ko": "show-me-the-prd 플러그인으로 매주 보고서 도구 기획 문서, 확인할 가정 3개",
+      "description_en": "Draft a planning doc for a weekly-report tool with show-me-the-prd, pick three assumptions to check",
+      "minutes": 12,
+      "file_ko": "ko/practice/09.md",
+      "file_en": "en/practice/09.md"
+    },
+    {
+      "id": "practice-10",
+      "order": 10,
+      "level": 4,
+      "title_ko": "공식 문서로 훅 만들기, /wrap 으로 이어 하기 (docs-guide 플러그인)",
+      "title_en": "Hooks from the docs, then /wrap",
+      "description_ko": "docs-guide로 공식 문서 확인, 파일 변경을 기록하는 훅, /wrap 기록과 이어 하기",
+      "description_en": "Check the official docs with docs-guide, build a change-logging hook, then /wrap and pick up in a new chat",
+      "minutes": 15,
+      "file_ko": "ko/practice/10.md",
+      "file_en": "en/practice/10.md"
     }
   ]
 }

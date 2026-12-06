@@ -1,10 +1,13 @@
 import { Suspense } from 'react'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { getSectionMetas } from '@/lib/content'
+import { getPracticeNav } from '@/lib/practice'
 import { PageClient } from '@/components/PageClient'
+import { Hero } from '@/components/Hero'
+import { SectionList } from '@/components/SectionList'
 import { HashRedirect } from '@/components/HashRedirect'
+import { NextPageLink } from '@/components/NextPageLink'
 import type { Lang } from '@/types'
 
 const SUPPORTED_LANGS = ['ko', 'en'] as const
@@ -74,49 +77,14 @@ export default async function Page({ params }: PageProps) {
   const lang = langParam as Lang
 
   const sections = getSectionMetas()
-  const ko = lang === 'ko'
-  const groups = [
-    { tier: 'core', label: ko ? '기초 필수' : 'Core Essentials' },
-    { tier: 'advanced', label: ko ? '고급 확장' : 'Advanced' },
-  ] as const
+  const advancedIds = sections.filter((s) => s.tier === 'advanced').map((s) => s.id)
 
   return (
     <Suspense fallback={<div className="min-h-screen" />}>
-      <HashRedirect lang={lang} ids={sections.map((s) => s.id)} />
-      <PageClient lang={lang} sections={sections} showHero>
-        <div id="contents" className="scroll-mt-20">
-          {groups.map((g) => (
-            <section key={g.tier} className="mb-10">
-              <h2 className="mb-4 text-xl font-bold">{g.label}</h2>
-              <div className="grid gap-3 sm:grid-cols-2">
-                {sections
-                  .filter((s) => s.tier === g.tier)
-                  .map((s) => (
-                    <Link
-                      key={s.id}
-                      href={`/${lang}/guide/${s.id}`}
-                      className="rounded-xl border border-zinc-200 p-4 transition-colors hover:border-orange-400 dark:border-zinc-800 dark:hover:border-orange-500"
-                    >
-                      <div className="flex items-baseline gap-2">
-                        <span className="font-mono text-sm text-orange-500">{String(s.order).padStart(2, '0')}</span>
-                        <span className="font-semibold">{ko ? s.title_ko : s.title_en}</span>
-                      </div>
-                      <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">{ko ? s.description_ko : s.description_en}</p>
-                    </Link>
-                  ))}
-              </div>
-            </section>
-          ))}
-          <Link
-            href={`/${lang}/practice`}
-            className="block rounded-xl border border-orange-500 p-5 transition-colors hover:bg-orange-500/10"
-          >
-            <span className="font-semibold text-orange-500">{ko ? '실습 코스 →' : 'Practice courses →'}</span>
-            <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-              {ko ? '실습 폴더를 열고 /lab 하나로 따라 하는 코스 3개' : 'Three hands-on courses: open the folder and send /lab'}
-            </p>
-          </Link>
-        </div>
+      <HashRedirect lang={lang} advancedIds={advancedIds} />
+      <PageClient lang={lang} sections={sections} practice={getPracticeNav(lang)} hero={<Hero lang={lang} />}>
+        <SectionList lang={lang} tier="core" />
+        <NextPageLink href={`/${lang}/advanced`} label={lang === 'ko' ? '다음: 고급 확장 →' : 'Next: Advanced →'} />
       </PageClient>
     </Suspense>
   )

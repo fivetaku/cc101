@@ -1,13 +1,14 @@
 import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
-import type { Lang } from '@/types'
+import type { Lang, NavItem } from '@/types'
 
 const contentDir = path.join(process.cwd(), 'content')
 
-export interface PracticeCourse {
+export interface Practice {
   id: string
   order: number
+  level: number
   title_ko: string
   title_en: string
   description_ko: string
@@ -17,14 +18,39 @@ export interface PracticeCourse {
   file_en: string
 }
 
-export function getPracticeCourses(): PracticeCourse[] {
-  const raw = fs.readFileSync(path.join(contentDir, 'practice.json'), 'utf-8')
-  const { courses } = JSON.parse(raw) as { courses: PracticeCourse[] }
-  return courses.sort((a, b) => a.order - b.order)
+interface PracticeConfig {
+  levels: Record<string, { ko: string; en: string }>
+  practices: Practice[]
 }
 
-export function getPracticeMarkdown(course: PracticeCourse, lang: Lang): string {
-  for (const file of lang === 'ko' ? [course.file_ko] : [course.file_en, course.file_ko]) {
+export function getPracticeConfig(): PracticeConfig {
+  const raw = fs.readFileSync(path.join(contentDir, 'practice.json'), 'utf-8')
+  const config = JSON.parse(raw) as PracticeConfig
+  config.practices.sort((a, b) => a.order - b.order)
+  return config
+}
+
+export function levelLabel(level: number, lang: Lang) {
+  const name = getPracticeConfig().levels[String(level)]
+  return `Lv.${level}${name ? ` ${lang === 'ko' ? name.ko : name.en}` : ''}`
+}
+
+// 목차 실습 묶음: 맨 앞에 '시작 준비', 이어서 실습들
+export function getPracticeNav(lang: Lang): NavItem[] {
+  const ko = lang === 'ko'
+  return [
+    { id: 'practice-start', num: '▸', title: ko ? '시작 준비' : 'Getting ready' },
+    ...getPracticeConfig().practices.map((p) => ({
+      id: p.id,
+      num: String(p.order).padStart(2, '0'),
+      title: ko ? p.title_ko : p.title_en,
+      badge: `Lv.${p.level}`,
+    })),
+  ]
+}
+
+function readMarkdown(files: string[], lang: Lang): string {
+  for (const file of files) {
     try {
       return matter(fs.readFileSync(path.join(contentDir, file), 'utf-8')).content
     } catch {
@@ -32,4 +58,12 @@ export function getPracticeMarkdown(course: PracticeCourse, lang: Lang): string 
     }
   }
   return lang === 'ko' ? '콘텐츠 준비 중입니다.' : 'Coming soon.'
+}
+
+export function getPracticeMarkdown(p: Practice, lang: Lang): string {
+  return readMarkdown(lang === 'ko' ? [p.file_ko] : [p.file_en, p.file_ko], lang)
+}
+
+export function getPracticeIntro(lang: Lang): string {
+  return readMarkdown(lang === 'ko' ? ['ko/practice/index.md'] : ['en/practice/index.md', 'ko/practice/index.md'], lang)
 }
