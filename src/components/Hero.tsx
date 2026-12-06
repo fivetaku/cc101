@@ -200,6 +200,13 @@ export function Hero({ lang }: HeroProps) {
             {ko ? '가이드 시작 →' : 'Start Guide →'}
           </a>
           <a
+            href={`/${lang}/practice`}
+            onClick={() => trackCtaClick({ cta_id: 'practice', destination: `/${lang}/practice`, lang })}
+            className="min-w-[10rem] rounded-lg border border-orange-500 px-6 py-3 text-center text-sm font-semibold text-orange-600 transition-colors hover:bg-orange-500 hover:text-white dark:text-orange-400"
+          >
+            {ko ? '실습 코스' : 'Practice'}
+          </a>
+          <a
             href="https://code.claude.com/docs/en/overview"
             target="_blank"
             rel="noopener noreferrer"

@@ -1,0 +1,37 @@
+{
+  "courses": [
+    {
+      "id": "course-1",
+      "order": 1,
+      "title_ko": "첫걸음",
+      "title_en": "First Steps",
+      "description_ko": "폴더 둘러보기, 다운로드 폴더 정리로 5단계 한 바퀴, 지우기 거절, 되돌리기",
+      "description_en": "Explore a folder, tidy a downloads folder through the 5-step loop, refuse a delete, roll back",
+      "minutes": 20,
+      "file_ko": "ko/practice/course-1.md",
+      "file_en": "en/practice/course-1.md"
+    },
+    {
+      "id": "course-2",
+      "order": 2,
+      "title_ko": "자료 만들기",
+      "title_en": "Making Materials",
+      "description_ko": "공개 데이터 그래프와 숫자 대조, 회의록에서 할 일, 영수증 PDF로 정산표, 오늘 이슈 한 장",
+      "description_en": "Chart public data and check numbers, extract to-dos from minutes, receipts to a sheet, a one-page brief",
+      "minutes": 25,
+      "file_ko": "ko/practice/course-2.md",
+      "file_en": "en/practice/course-2.md"
+    },
+    {
+      "id": "course-3",
+      "order": 3,
+      "title_ko": "내 작업 공간",
+      "title_en": "My Workspace",
+      "description_ko": "CLAUDE.md에 나를 알려 주기, 반복 요청을 스킬로, 기록 남기고 다음 대화에서 이어 하기",
+      "description_en": "Teach CLAUDE.md about you, turn a repeated request into a skill, leave a log the next chat picks up",
+      "minutes": 20,
+      "file_ko": "ko/practice/course-3.md",
+      "file_en": "en/practice/course-3.md"
+    }
+  ]
+}
