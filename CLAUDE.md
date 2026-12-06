@@ -70,7 +70,10 @@ sections.json → lib/content.ts → [lang]/page.tsx → SectionBlock + MDXRemot
 
 ### Routing
 
-- `/ko`, `/en`: `generateStaticParams`로 SSG
+- `/ko`, `/en`: 첫 화면(Hero + 장 목록). 예전 `/ko#장id` 주소는 `HashRedirect`가 장별 페이지로 보냄
+- `/ko/guide/[id]`: 장별 페이지(사이드바 + 이전·다음). 본문의 `](#NN-id)` 링크는 `lib/content.ts`가 장별 주소로 바꿈
+- `/ko/practice`, `/ko/practice/[course]`: 실습 코스(`content/practice.json`, `content/ko/practice/`)
+- 모두 `generateStaticParams`로 SSG
 - 지원하지 않는 언어 경로 → `notFound()` (404)
 - 언어 전환: `router.push('/{lang}', { scroll: false })`
 

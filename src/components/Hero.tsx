@@ -193,8 +193,8 @@ export function Hero({ lang }: HeroProps) {
         {/* CTA */}
         <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
           <a
-            href="#01-what-is-cc"
-            onClick={() => trackCtaClick({ cta_id: 'start_guide', destination: '#01-what-is-cc', lang })}
+            href={`/${lang}/guide/00-before-you-start`}
+            onClick={() => trackCtaClick({ cta_id: 'start_guide', destination: `/${lang}/guide/00-before-you-start`, lang })}
             className="min-w-[10rem] rounded-lg bg-orange-500 px-6 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-orange-400"
           >
             {ko ? '가이드 시작 →' : 'Start Guide →'}

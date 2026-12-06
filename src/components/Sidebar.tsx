@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import type { SectionMeta, Lang } from '@/types'
 import { trackTocClick } from '@/lib/analytics'
@@ -9,10 +10,11 @@ interface SidebarProps {
   lang: Lang
   onLinkClick?: () => void
   isMobile?: boolean
+  currentId?: string
 }
 
-export function Sidebar({ sections, lang, onLinkClick, isMobile = false }: SidebarProps) {
-  const [activeId, setActiveId] = useState<string>('')
+export function Sidebar({ sections, lang, onLinkClick, isMobile = false, currentId = '' }: SidebarProps) {
+  const activeId = currentId
   const [showAdvanced, setShowAdvanced] = useState(true)
   const navRef = useRef<HTMLElement>(null)
 
@@ -20,7 +22,7 @@ export function Sidebar({ sections, lang, onLinkClick, isMobile = false }: Sideb
   // NOTE: Do NOT use scrollIntoView here — it scrolls the window too, causing page jump feedback loop
   useEffect(() => {
     if (!activeId || !navRef.current) return
-    const activeEl = navRef.current.querySelector(`a[href="#${activeId}"]`) as HTMLElement | null
+    const activeEl = navRef.current.querySelector(`a[data-id="${activeId}"]`) as HTMLElement | null
     if (!activeEl) return
 
     const scrollContainer = navRef.current.parentElement
@@ -34,26 +36,6 @@ export function Sidebar({ sections, lang, onLinkClick, isMobile = false }: Sideb
       scrollContainer.scrollBy({ top: offset, behavior: 'smooth' })
     }
   }, [activeId])
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveId(entry.target.id)
-          }
-        })
-      },
-      { rootMargin: '-20% 0% -70% 0%' }
-    )
-
-    sections.forEach((section) => {
-      const el = document.getElementById(section.id)
-      if (el) observer.observe(el)
-    })
-
-    return () => observer.disconnect()
-  }, [sections])
 
   const coreSections = sections.filter((s) => s.tier === 'core')
   const advancedSections = sections.filter((s) => s.tier === 'advanced')
@@ -109,8 +91,9 @@ function SidebarItem({
   }
 
   return (
-    <a
-      href={`#${section.id}`}
+    <Link
+      href={`/${lang}/guide/${section.id}`}
+      data-id={section.id}
       onClick={handleClick}
       className={`flex items-center gap-2 rounded-md px-2 py-1.5 text-sm transition-colors ${
         isActive
@@ -127,6 +110,6 @@ function SidebarItem({
           {lang === 'ko' ? section.badge : (section.badge_en ?? section.badge)}
         </span>
       )}
-    </a>
+    </Link>
   )
 }

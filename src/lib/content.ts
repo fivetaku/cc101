@@ -33,7 +33,12 @@ export function getSectionMarkdown(section: SectionMeta, lang: Lang): string {
   }
 
   const { content } = matter(raw)
-  return content
+  // 장 사이 링크(#09-core-concepts)를 장별 페이지 주소로 바꾼다
+  return content.replace(/\]\(#(\d{2}-[a-z0-9-]+)\)/g, `](/${lang}/guide/$1)`)
+}
+
+export function getSectionById(id: string): SectionMeta | undefined {
+  return getSectionMetas().find((s) => s.id === id)
 }
 
 export function getAllSectionMarkdowns(lang: Lang): Array<{ meta: SectionMeta; markdown: string }> {
