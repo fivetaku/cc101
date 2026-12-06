@@ -110,11 +110,14 @@ disable-model-invocation: true  # true면 사용자만 실행 가능 (Claude 자
 user-invocable: false    # false면 메뉴에 안 보임 (Claude만 자동 실행 가능)
 allowed-tools: Read, Grep, Glob  # 실행 중 이 도구들을 사전 승인 (다른 도구 차단 아님)
 context: fork            # 독립된 서브에이전트 컨텍스트에서 실행
+background: false        # context: fork일 때, 백그라운드로 돌리지 않고 결과를 기다림
 model: sonnet            # 이 스킬에서 사용할 모델 지정
 ---
 ```
 
 `allowed-tools`는 목록 밖 도구를 제거하지 않습니다. 다른 도구는 세션의 일반 권한 규칙에 따라 호출될 수 있으므로, 읽기 전용 보안 경계가 필요하면 별도의 거부 규칙과 제한된 서브에이전트·실행 환경을 구성하세요. — [공식 Skills 문서](https://code.claude.com/docs/en/skills)
+
+Desktop·클라우드·Remote Control 세션에서는 실행 중인 스킬을 "Run in background"로 백그라운드에 보낼 수 있습니다(v2.1.337, 서드파티 제공자 제외). 스킬이 대화 안에서 끝까지 돌게 하려면 frontmatter에 `background: false`를 넣으세요.
 
 | Frontmatter | 사용자 실행 | Claude 자동 실행 | 언제 씀 |
 |-------------|-----------|----------------|--------|
@@ -310,6 +313,10 @@ Claude가 이 스킬을 실행하면:
 | 플러그인 | `<플러그인>/skills/<이름>/SKILL.md` | 플러그인 활성화 시 |
 
 같은 이름의 스킬이 여러 위치에 있으면 **엔터프라이즈 > 개인 > 프로젝트** 순으로 우선순위가 적용됩니다.
+
+- 폴더 이름과 `SKILL.md`의 `name`이 달라도(예: 한글 폴더 이름) 두 이름 모두로 스킬을 찾습니다(v2.1.290).
+- MCP 서버도 스킬을 제공할 수 있습니다(베타, v2.1.332). `/` 메뉴에 `서버:스킬` 형태로 보입니다.
+- 개발자 팁: 개인·프로젝트 스킬 중 이름이 `verify`인 스킬이 있으면, Claude는 커밋 직전에 그 스킬을 실행합니다. 문서만·테스트만 바꾼 커밋은 제외됩니다(v2.1.286).
 
 ---
 

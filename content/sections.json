@@ -4,8 +4,8 @@
     "url": "cc101.axwith.com",
     "description": "Claude Code 한국어 입문 가이드",
     "description_en": "Claude Code Korean Beginner's Guide",
-    "version": "1.4.0",
-    "lastUpdated": "2026-09-23"
+    "version": "1.5.0",
+    "lastUpdated": "2026-12-06"
   },
   "sections": [
     {
@@ -351,6 +351,19 @@
       "icon": "arrow-right",
       "file_ko": "ko/25-next-steps.md",
       "file_en": "en/25-next-steps.md"
+    },
+    {
+      "id": "26-remote-cloud",
+      "order": 26,
+      "tier": "advanced",
+      "slug": "remote-cloud",
+      "title_ko": "어디서든 이어서 — Remote Control·클라우드 세션·데스크톱 앱",
+      "title_en": "Work From Anywhere — Remote Control, Cloud Sessions, Desktop App",
+      "description_ko": "휴대폰에서 이어 보기, 컴퓨터를 꺼도 클라우드에서 돌리기, 터미널 세션을 데스크톱 앱으로 옮기는 법을 배웁니다.",
+      "description_en": "Continue from your phone, keep tasks running in the cloud with your computer off, and move terminal sessions into the desktop app.",
+      "icon": "link",
+      "file_ko": "ko/26-remote-cloud.md",
+      "file_en": "en/26-remote-cloud.md"
     }
   ],
   "tiers": {
@@ -364,9 +377,9 @@
     "advanced": {
       "label_ko": "고급 확장",
       "label_en": "Advanced",
-      "description_ko": "더 강력하게 활용하기 위한 8개 심화 섹션",
-      "description_en": "8 in-depth sections for power users",
-      "count": 8
+      "description_ko": "더 강력하게 활용하기 위한 9개 심화 섹션",
+      "description_en": "9 in-depth sections for power users",
+      "count": 9
     }
   }
 }

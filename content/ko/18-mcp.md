@@ -113,6 +113,12 @@ claude mcp add --transport http secure-api https://api.example.com/mcp \
   --header "Authorization: Bearer your-token"
 ```
 
+> 💡 토큰을 명령줄에 남기고 싶지 않다면 서버 설정 JSON을 파일로 만들어 표준입력으로 넘길 수 있습니다 (v2.1.327). Claude Code 세션 안이 아니라 일반 터미널에서 실행하세요.
+>
+> ```bash
+> cat server.json | claude mcp add-json <이름> -
+> ```
+
 ### 방법 2: 로컬 stdio 서버
 
 내 컴퓨터에서 실행되는 서버입니다. 시스템 직접 접근이나 커스텀 스크립트에 적합합니다.
@@ -243,6 +249,12 @@ Claude.ai 계정으로 Claude Code에 로그인한 경우, [claude.ai/customize/
 - **Slack**: 채널 메시지 읽기/쓰기
 - **Google Chrome**: 브라우저 자동화 (Playwright 기반)
 
+터미널에서 원격 MCP 서버를 claude.ai 커넥터로 바로 추가할 수도 있습니다 (v2.1.330, Pro·Max·Ultra 유료 플랜, Team·Enterprise는 v2.1.332 이상). 브라우저에서 claude.ai가 열리면 연결을 마무리합니다. 커넥터는 claude.ai 계정에 저장되므로 Claude Code 설정 파일은 바뀌지 않습니다.
+
+```bash
+claude mcp add --web notion https://mcp.notion.com/mcp
+```
+
 ---
 
 ## OAuth 인증이 필요한 서버 연결 방법
@@ -275,6 +287,16 @@ MCP 서버가 프롬프트를 제공하는 경우, Claude Code에서 `/mcp__서�
 
 ---
 
+## MCP 서버가 주는 스킬 (beta)
+
+MCP 서버가 도구와 함께 [스킬](#20-skills)을 제공할 수도 있습니다 (v2.1.331, 공개 베타). `/` 메뉴나 `/skills`에서 `서버이름:스킬이름` 형식으로 보이며, Claude에게 부탁하거나 명령처럼 입력해 실행합니다.
+
+```
+> /docs:pdf report.pdf
+```
+
+---
+
 ## @로 MCP 리소스 참조하기
 
 연결된 서버가 **리소스**를 제공하면 `@`로 자료를 대화에 넣을 수 있습니다. 도구만 제공하는 서버에는 리소스가 없을 수 있습니다.
@@ -294,6 +316,7 @@ MCP 서버가 프롬프트를 제공하는 경우, Claude Code에서 `/mcp__서�
 - 특히 <strong>외부 콘텐츠를 가져오는 MCP 서버</strong>는 프롬프트 인젝션 위험이 있습니다
 - 레지스트리 등재는 보안 보증이 아닙니다. 게시자·권한·데이터 처리 방식을 직접 확인하세요
 - 출처가 불명확한 서버는 설치 전 소스 코드를 반드시 확인하세요
+- 한 서버의 도구를 모두 허용하는 권한 규칙은 `mcp__서버이름__*` 형식으로, 서버의 전체 이름을 씁니다 (v2.1.299). `mcp__a`는 이제 `a__b` 같은 다른 서버까지 허용하지 않습니다
 
 ```bash
 # 프로젝트 스코프 서버는 팀원들에게 확인 요청이 표시됩니다

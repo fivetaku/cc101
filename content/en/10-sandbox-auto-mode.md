@@ -10,7 +10,7 @@ When Claude Code pauses before editing a file or running a command to ask "Is th
 
 The catch: when those prompts pile up, you get worn out and start rubber-stamping them — or give up entirely. So Claude Code offers ways to **keep the safety while reducing the number of prompts.**
 
-The permission modes from [09. Core Concepts](#09-core-concepts) (Manual / Auto-Accept / Auto / Plan) are your starting point. This section covers three layered solutions you build on top of them.
+The permission modes from [09. Core Concepts](#09-core-concepts) (Manual / Accept edits / Auto / Plan) are your starting point. If you haven't set a permission mode, the terminal and VS Code now **start in Auto mode** (v2.1.284). This section covers three layered solutions you build on top of them.
 
 | Step | Method | In one line |
 |:---:|--------|-------------|
@@ -57,6 +57,8 @@ There are three permission rules (precedence: **deny > ask > allow**).
 - `Bash(npm run *)` — allows any command starting with `npm run` (`*` matches any string)
 - `Bash(git push *)` — put `git push` in the deny list to always block it
 
+> **Want stricter limits?** Turn on `permissions.blockWritesOutsideWorkingDirectories` to refuse file writes and edits outside your working directories in every permission mode (v2.1.314). Turn on `permissions.denyInsteadOfPrompting` to deny a call instead of showing a prompt, and keep the turn going (v2.1.319).
+
 > **File locations**: `~/.claude/settings.json` (all your projects) / `.claude/settings.json` (shared with your team) / `.claude/settings.local.json` (just you, not committed to git).
 > Source: [Claude Code official docs — Permissions](https://code.claude.com/docs/en/permissions)
 
@@ -72,7 +74,7 @@ A <strong>sandbox</strong> is like a <strong>fenced playground</strong>. Just as
 
 | Isolated | Default behavior |
 |----------|------------------|
-| **File writes** | Working directory + temp directory only. Anything else (e.g. `~/.bashrc`, system files) is blocked |
+| **File writes** | Working directory + temp directory only. Anything else (e.g. `~/.bashrc`, system files) is blocked. Some sensitive folders in your home directory are also blocked by default (v2.1.326) |
 | **File reads** | The whole computer is readable by default. Specific paths like credentials can be blocked via settings |
 | **Network** | No domains pre-allowed. Reaching a new address triggers an approval prompt |
 
@@ -88,7 +90,7 @@ Running `/sandbox` opens a settings panel. On the **Mode tab**, pick one of two:
 - **auto-allow**: commands running inside the sandbox run automatically without prompting → **the key to reducing prompt fatigue**
 - **regular permissions**: still sandboxed, but you keep the prompts (when you want more control)
 
-To keep it on across all projects, add `"sandbox": { "enabled": true }` to `~/.claude/settings.json`.
+To keep it on across all projects, add `"sandbox": { "enabled": true }` to `~/.claude/settings.json`. Turning the sandbox on by itself now leaves shell commands on the **normal permission prompts** (v2.1.325). To run them without prompts, pick auto-allow in `/sandbox` or add `"autoAllowBashIfSandboxed": true` inside `sandbox`.
 
 ### Platform support (check carefully)
 
@@ -108,7 +110,7 @@ Sandbox support **differs by operating system.**
 Inside the fence, dangerous actions are still blocked.
 
 - **deny rules** always apply
-- `rm`/`rmdir` targeting critical paths like `/` or your home directory still prompt
+- `rm`/`rmdir` targeting critical paths like `/` or your home directory still prompt. More `rm` commands aimed at the root, home, a top-level folder, or the working folder now ask, and where nobody can answer, they're refused (v2.1.330)
 - content-scoped **ask** rules like `Bash(git push *)` still prompt
 
 ### Limits — it's not "perfect isolation"
@@ -135,23 +137,27 @@ Just before Claude takes an action, a **separate classifier** reviews it. If the
 
 ### How to turn it on
 
-- When your account meets the requirements, **Auto** appears in the `Shift+Tab` cycle
-- Or at startup: `claude --permission-mode auto`
-- As the default: add `"permissions": { "defaultMode": "auto" }` to `~/.claude/settings.json`
+- If you haven't set a permission mode, terminal and VS Code sessions **start in Auto on every plan and provider** (v2.1.284). If Auto isn't available, they start in Manual mode, which asks first (v2.1.323)
+- To start in a different mode: set it in `~/.claude/settings.json`, e.g. `"permissions": { "defaultMode": "default" }` (Manual)
+- When your account meets the requirements, **Auto** appears in the `Shift+Tab` cycle. To pick it at startup: `claude --permission-mode auto`
+- `/auto-mode-setup`: a guided setup that reads your project and recent sessions to teach Auto Mode about your environment (v2.1.304). You review each suggested allow rule before it's saved
 
 ### Requirements (per official docs)
 
 | Item | Requirement |
 |------|-------------|
-| **Plan** | Available on all plans; default starting mode on Pro, Max, and Team, subject to administrator restrictions |
+| **Plan** | Available on all plans; default starting mode for terminal and VS Code sessions with no mode set, subject to administrator restrictions |
 | **Version** | Claude Code v2.1.83 or later |
-| **Model** | Anthropic API: Opus 4.6+, Sonnet 4.6+, Fable. Other providers have different requirements; Haiku is unsupported |
+| **Model** | Anthropic API: Opus 4.6+, Sonnet 4.6+, Haiku 5.5, Fable. Other providers have different requirements; older models such as Haiku 4.5 are unsupported |
 
 > On company/team accounts, availability may depend on administrator settings. Check the available mode list and organization policy.
 
 ### Good to know
 
 - It cuts prompts sharply but doesn't guarantee safety 100%. Use it for work whose direction you trust, not as a replacement for reviewing sensitive operations.
+- The **Recently blocked** tab in `/permissions` lets you review recently blocked actions (v2.1.314).
+- A dangerous `rm` on a critical path asks in the terminal and, **if nobody answers within 2 minutes, is denied** with a hint telling Claude what to do instead (v2.1.281). This keeps unattended sessions from stalling.
+- In VS Code and the desktop app, when the safety check can't run, Claude now asks you to approve most actions instead of refusing them (v2.1.337).
 - If the classifier blocks **3 times in a row or 20 times total**, Auto Mode pauses and starts prompting again in interactive sessions. In non-interactive `-p` sessions, the action can remain blocked while Claude continues.
 
 > Who is it for? Users who are comfortable with the read-write flow and would rather **hand off a long task and review the result** than approve each step.
@@ -172,7 +178,7 @@ That's exactly why the sandbox and Auto Mode are the better alternatives.
 | **Auto Mode** | Auto-approves only safe actions | A classifier blocks risky actions | Review classifier decisions |
 | **--dangerously-skip-permissions** | Skips every check | **Nothing** | Low (isolated environments only) |
 
-The official docs give the same recommendation. Because `--dangerously-skip-permissions` offers no protection against prompt injection or unintended actions, they advise that if you want **far fewer prompts while keeping safety checks, use Auto Mode instead.** Reserve this flag for containers and VMs isolated from the internet.
+The official docs give the same recommendation. Because `--dangerously-skip-permissions` offers no protection against prompt injection or unintended actions, they advise that if you want **far fewer prompts while keeping safety checks, use Auto Mode instead.** Reserve this flag for containers and VMs isolated from the internet. Note that even in this mode, a dangerous `rm`/`rmdir` on a critical path still asks in the terminal and is denied at once in the desktop app and VS Code (v2.1.309).
 
 > Source: [Claude Code official docs — Permission modes](https://code.claude.com/docs/en/permission-modes)
 
@@ -184,7 +190,7 @@ Don't turn everything on at once. Loosening things gradually, as you get comfort
 
 | Step | Situation | Setup |
 |:---:|-----------|-------|
-| **1** | Just starting out | Default (Manual) mode — confirm each action, learn what it does |
+| **1** | Just starting out | Manual mode — confirm each action, learn what it does (sessions start in Auto, so pick it with `Shift+Tab` or `defaultMode`) |
 | **2** | Repeat commands feel familiar | Register your frequent safe commands as **allow rules** |
 | **3** | Ready to hand off real work | **Sandbox auto-allow + Auto Mode** together |
 

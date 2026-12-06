@@ -30,6 +30,8 @@ Claude Code is powerful. It creates, edits, deletes files, and runs Git commands
 | `SessionStart` | When a session starts or resumes | Inject context |
 | `UserPromptSubmit` | When you submit a prompt | Pre-process input |
 | `PreCompact` | Before context compaction | Preserve critical info |
+| `PreSkillShellCommand` | Before a shell command runs while a skill or command loads (v2.1.332) | Block shell commands inside skills (`PreToolUse` doesn't fire for these) |
+| `Interrupt` | When a turn is interrupted (v2.1.335) | See whether a person, another session, or the system stopped it |
 
 > Key: `exit 0` = allow, `exit 2` = **block** (stderr message is sent to Claude)
 >
@@ -133,6 +135,16 @@ Add to `~/.claude/settings.json`:
   }
 }
 ```
+
+> ⚠️ If the hook script's path is wrong or the script crashes, by default the command is **not blocked and runs anyway.** To block the action when the hook fails or times out, add `"onFailure": "block"` to the hook (v2.1.295).
+>
+> ```json
+> {
+>   "type": "command",
+>   "command": "python3 ~/.claude/hooks/block_dangerous.py",
+>   "onFailure": "block"
+> }
+> ```
 
 ### How it works
 

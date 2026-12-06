@@ -95,7 +95,7 @@ Claude Code는 대화만 하는 게 아닙니다. 실제로 여러 <strong>도�
 
 Claude Code는 강력한 도구인 만큼, <strong>무엇을 허용할지 직접 제어</strong>할 수 있습니다.
 
-파일 읽기는 기본적으로 허용되지만, 파일 수정이나 셸 명령어 실행은 여러분의 확인을 요청합니다.
+파일 읽기는 기본적으로 허용됩니다. 파일 수정이나 셸 명령어 실행을 매번 물을지는 권한 모드에 따라 다릅니다. 권한 모드를 정하지 않았다면 터미널·VS Code는 Auto 모드로 시작해, 검사기가 안전하다고 본 행동은 묻지 않고 실행합니다(v2.1.284).
 
 권한 규칙은 크게 세 가지입니다:
 
@@ -162,19 +162,20 @@ Claude Code가 작업 중에 멈추고 확인을 요청하는 건 <strong>의도
 
 ## 초보자가 알아야 할 권한 모드 4가지
 
-`Shift+Tab` 을 누르면 권한 모드를 전환할 수 있습니다.
+`Shift+Tab` 을 누르면 권한 모드를 전환할 수 있습니다. 따로 정하지 않으면 **Auto 모드로 시작**하고, Auto를 쓸 수 없는 환경이면 Manual로 시작합니다.
 
 | 모드 | 동작 방식 | 언제 쓰나요? |
 |------|----------|------------|
 | **Manual (`default`)** | 파일 수정과 셸 명령어 실행 전에 확인을 요청 | 처음 사용하거나 중요한 작업을 할 때 |
-| **Auto-Accept (자동 수락)** | 파일 수정은 자동으로 허용, 셸 명령어는 여전히 확인 요청 | 빠르게 코딩 작업을 진행할 때 |
-| **Auto** | 검사기가 행동을 검토해 허용하거나 차단. 일부 작업은 확인 필요 | Pro·Max·Team 새 세션의 기본 시작 모드 |
+| **Accept edits (편집 자동 수락)** | 파일 수정은 자동으로 허용, 셸 명령어는 여전히 확인 요청 | 빠르게 코딩 작업을 진행할 때 |
+| **Auto** | 검사기가 행동을 검토해 허용하거나 차단. 일부 작업은 확인 필요 | 모드를 정하지 않은 터미널·VS Code 세션의 기본 시작 모드 |
 | **Plan Mode (계획 모드)** | 파일을 읽고 분석만 하고, 아무것도 수정하지 않음 | 먼저 계획을 검토하고 싶을 때 |
 
 ### 모드 전환 방법
 
 ```
 # 터미널에서 Shift+Tab을 누르면 모드가 순환됩니다
+# Auto에서 처음 누르면 Manual로, 이후 Manual → Accept edits → Plan 순서
 # 표시되는 모드는 모델·계정·관리자 설정에 따라 달라집니다
 
 # 또는 Plan Mode로 바로 진입
@@ -189,7 +190,7 @@ Claude Code가 작업 중에 멈추고 확인을 요청하는 건 <strong>의도
 Manual 모드:
   → 각 파일 수정 전마다 "이 파일을 수정해도 될까요?" 확인
 
-Auto-Accept 모드:
+Accept edits 모드:
   → 파일은 자동으로 수정, 명령어 실행은 확인 요청
 
 Plan Mode:
@@ -205,7 +206,7 @@ Plan Mode:
 Manual 모드:
   → 각 파일 수정 전마다 "이 파일을 수정해도 될까요?" 확인
 
-Auto-Accept 모드:
+Accept edits 모드:
   → 파일은 자동으로 수정, 명령어(예: git commit)는 확인 요청
 
 Plan Mode:
@@ -214,7 +215,7 @@ Plan Mode:
 
 </details>
 
-> **추천**: 처음에는 <strong>Manual 모드</strong>로 시작해서 Claude Code가 무엇을 하는지 파악하고, 익숙해지면 <strong>Auto-Accept 모드</strong>로 전환하세요.
+> **추천**: 기본 시작은 Auto지만, 처음에는 `Shift+Tab`으로 <strong>Manual 모드</strong>로 바꿔 Claude Code가 무엇을 하는지 파악하고, 익숙해지면 <strong>Accept edits</strong>나 <strong>Auto</strong>로 전환하세요. 항상 Manual로 시작하려면 `settings.json`의 `permissions.defaultMode`를 `"default"`로 지정합니다.
 
 ---
 
@@ -232,4 +233,4 @@ Claude Code는 파일을 수정하기 전에 <strong>자동으로 스냅샷</str
 
 이 개념들을 알고 나면 Claude Code 동작이 예측 가능해집니다. 다음은 권한 확인을 줄이면서 안전하게 작업하는 샌드박스와 Auto Mode입니다.
 
-Auto와 Auto-Accept는 다릅니다. Auto는 검사기가 행동을 검토하고, Auto-Accept는 파일 편집을 자동 허용합니다. Haiku에서는 Auto를 쓸 수 없습니다. [권한 모드 공식 문서](https://code.claude.com/docs/en/permission-modes)를 확인하세요.
+Auto와 Accept edits는 다릅니다. Auto는 검사기가 행동을 검토하고, Accept edits는 파일 편집을 자동 허용합니다. VS Code의 "Edit automatically"도 데스크톱 앱·터미널과 같은 "Accept edits"로 이름이 바뀌었습니다(v2.1.335). Haiku 4.5 등 옛 모델에서는 Auto를 쓸 수 없습니다. [권한 모드 공식 문서](https://code.claude.com/docs/en/permission-modes)를 확인하세요.

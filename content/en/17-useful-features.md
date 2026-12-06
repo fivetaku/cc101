@@ -32,6 +32,14 @@ You can give instructions by speaking instead of typing.
 
 > Especially useful when you have a long explanation and don't feel like typing it out.
 
+### Recover a Cleared Prompt
+
+If you cleared a prompt with **Ctrl+C**, press **Up (↑)** on the empty prompt to bring the draft back, including pasted text and images (v2.1.288).
+
+### Send a Waiting Message Now (send now)
+
+A message you type while Claude is working waits in a queue. Press **Ctrl+Enter** (or Ctrl+X Ctrl+S) to send it right away; running tools move to the background and keep going instead of being cancelled (v2.1.281).
+
 ---
 
 ## Undo Mistakes
@@ -83,7 +91,7 @@ Sets Claude to think more deeply on complex problems.
 - Enabled by default (no setup needed)
 - `/effort high` — Deep thinking for hard problems (may take longer; accuracy is not guaranteed)
 - `/effort low` — Quick responses for simple questions
-- Adding "ultrathink" to your prompt nudges Claude to think more deeply for that turn
+- Adding `ultrathink` to your prompt runs that turn at xhigh effort (v2.1.311). Typed while Claude is working, it raises the rest of that turn
 
 ---
 
@@ -136,7 +144,15 @@ To remove it, just say `/statusline delete`.
 
 **Computer Use** — Controls the screen, mouse, and keyboard. **CLI support is a macOS Research Preview for interactive Pro/Max sessions**, not Team/Enterprise or `-p` automation. Desktop support is a separate macOS/Windows feature with its own settings and permissions. Review app consent and close sensitive windows. [Official documentation](https://code.claude.com/docs/en/computer-use)
 
-**Remote Control** — Continue work started in the terminal from your phone or another device. Connect by scanning a QR code.
+**Remote Control** — Continue work started in the terminal from your phone or another device. See [26. Remote & Cloud](#26-remote-cloud) for details.
+
+**Click a file path to view it** — In fullscreen, click a file path in a reply or tool row to see the file beside the chat, at the line named (v2.1.335). Works inside a git repository with a window 110 columns or wider, outside VS Code.
+
+**Charts (easel)** — A built-in mod that draws charts when you ask (v2.1.330). Available on Pro and Max (and, where available, Team and Enterprise) on macOS and Linux; turn automatic charts off in `/config`.
+
+**Web search budget** — In interactive sessions, WebSearch refills at 100 calls per hour (v2.1.290) instead of ending after 200 calls.
+
+**Code Mode** — An experimental, opt-in feature in which Claude writes JavaScript to call its tools (v2.1.323). [Official documentation](https://code.claude.com/docs/en/code-mode)
 
 **Chrome Integration** — Claude directly controls the Chrome browser. Useful for web testing, data extraction, and automated form filling.
 
@@ -145,6 +161,6 @@ To remove it, just say `/statusline delete`.
 **Image Generation (/pumasi:image)** — With gptaku's pumasi plugin installed, generate images right from the terminal, e.g. `/pumasi:image make a thumbnail for my talk` (uses Codex image generation).
 
 
-**Desktop workspace** — Use the built-in Browser to inspect local apps and external sites, and detach diff or terminal panes into separate windows (this layout requires Desktop v1.2581.0+). Its browser profile is separate from your personal browser. Find CLI sessions with `/resume` in Desktop, or transfer with `/desktop` from a subscription-authenticated CLI on macOS or x64 Windows. [Desktop documentation](https://code.claude.com/docs/en/desktop)
+**Desktop workspace** — Use the built-in Browser to inspect local apps and external sites, and detach diff or terminal panes into separate windows (this layout requires Desktop v1.2581.0+). Its browser profile is separate from your personal browser. Find CLI sessions with `/resume` in Desktop, or transfer with `/desktop` from a subscription-authenticated CLI on macOS or Windows (Linux too since v2.1.335). [Desktop documentation](https://code.claude.com/docs/en/desktop)
 
 > Artifacts upload output to an external service. Check visibility and sensitive content before creating or sharing one.

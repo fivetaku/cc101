@@ -111,6 +111,8 @@ claude
 
 처음 실행하면 <strong>브라우저가 자동으로 열리면서 OAuth 로그인 화면</strong>이 나타납니다. Claude.ai 계정(Pro 또는 Max 구독)으로 로그인하면 자동으로 인증이 완료됩니다.
 
+> 첫 실행 때 나오는 테마 선택은 기본값이 <strong>Auto(터미널 색에 맞춤)</strong>로 바뀌었습니다 (v2.1.326). 그대로 Enter를 눌러도 됩니다.
+
 ### 인증 흐름 요약
 
 <img src="/images/auth-flow-ko.svg" alt="터미널에서 claude 실행 → 브라우저 OAuth 로그인 → Claude.ai 계정 로그인 → 인증 완료" style={{width:'100%', borderRadius:'12px', margin:'1rem 0'}} />
@@ -192,6 +194,13 @@ source ~/.zshrc
 **원인**: 로컬 세션 실행에 Git이 필요합니다.
 
 **해결법**: [git-scm.com](https://git-scm.com/downloads/win)에서 Git for Windows 설치 후 재시도.
+
+---
+
+## IDE·데스크톱 앱과 함께 쓰기
+
+- **IDE 확장**: VS Code 같은 IDE의 내장 터미널에서 `claude`를 실행해도 이제 IDE 확장을 자동으로 설치·업데이트하지 않습니다 (v2.1.318). 확장이 필요하면 IDE 밖 터미널에서 `/ide`를 입력하거나, 에디터의 확장(Extensions) 화면에서 설치하세요.
+- **데스크톱 앱으로 열기**: `claude --desktop`을 실행하면 지금 폴더를 Claude 데스크톱 앱에서 엽니다 (v2.1.285). `--continue`나 `--resume <id>`를 붙이면 해당 세션을 앱에서 이어 갑니다. Linux 데스크톱(v2.1.335)과 Arm 기반 Windows(v2.1.334)에서도 쓸 수 있습니다.
 
 ---
 

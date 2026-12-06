@@ -82,7 +82,7 @@ The easiest way is to just ask in conversation:
  5-line-summary style."
 ```
 
-Claude writes the file for you in the format shown below. (The old `/agents` interactive creation wizard has been removed — typing `/agents` now just prints a reminder to ask Claude or edit `.claude/agents/` directly.)
+Claude writes the file for you in the format shown below. (The old `/agents` interactive creation wizard has been removed. It is also gone from the command menu and `/help` (v2.1.281), but typing `/agents` still prints a reminder to ask Claude or edit `.claude/agents/` directly.)
 
 ### Option 2: Write the file directly
 
@@ -259,6 +259,9 @@ These role names are examples: create the corresponding agents first or ask Clau
 # Switch a running task to background
 Ctrl+B
 ```
+
+- The desktop app and VS Code now always run the main conversation's subagents in the background, as the terminal does (v2.1.302). Fork subagents, which inherit the conversation's context, are also on by default; set `CLAUDE_CODE_FORK_SUBAGENT=0` to turn them off.
+- You can reopen a finished subagent and message it from the "Earlier in this session" row in `/tasks`, even after it leaves the list or you restart (v2.1.319).
 
 If a background sub-agent fails due to missing permissions, you can resume it in the foreground to retry with interactive prompts.
 

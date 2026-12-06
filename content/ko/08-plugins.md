@@ -99,6 +99,12 @@ Claude Code 안에서 다음 명령어를 입력하세요:
 /plugin marketplace add https://github.com/fivetaku/gptaku_plugins.git
 ```
 
+> **Claude Code를 켜지 않고 터미널(셸)에서 한 번에**: `claude plugin install`에 `--marketplace`를 붙이면 마켓플레이스 등록과 플러그인 설치를 한 번에 합니다 (v2.1.292). 이미 등록된 마켓플레이스면 그대로 재사용합니다.
+>
+> ```bash
+> claude plugin install show-me-the-prd --marketplace fivetaku/gptaku_plugins
+> ```
+
 ### 2단계: 플러그인 설치
 
 마켓플레이스를 등록했으면 원하는 플러그인을 설치합니다:
@@ -131,7 +137,7 @@ Claude Code 안에서 다음 명령어를 입력하세요:
 /plugin update
 ```
 
-> **중요**: 플러그인 설치 또는 업데이트 후에는 Claude Code를 재시작하세요.
+> **참고**: `/plugin`에서 설치하면 대부분 바로 쓸 수 있습니다. 업데이트 뒤 "Run /reload-plugins to apply" 안내가 나오면 `/reload-plugins`를 실행하거나 Claude Code를 재시작하세요. 다른 터미널에서 `claude plugin install`로 설치한 플러그인도 열려 있는 세션이 `/reload-plugins` 없이 불러옵니다 (v2.1.337).
 
 ### 5단계: 플러그인 사용해보기
 
@@ -166,17 +172,23 @@ Claude Code 안에서 다음 명령어를 입력하세요:
 
 | 명령어 | 설명 |
 |--------|------|
-| `/plugin` | 플러그인 매니저 열기 (Discover/Installed/Marketplaces/Errors 탭) |
+| `/plugin` | 플러그인 매니저 열기 (Discover/Installed/Marketplaces/Errors 탭, 내장 플러그인을 모아 보는 Built-in 탭 (v2.1.333)) |
 | `/plugin list` | 설치된 플러그인 목록 확인 |
 | `/plugin disable 플러그인명` | 플러그인 임시 비활성화 |
 | `/plugin enable 플러그인명` | 비활성화된 플러그인 다시 활성화 |
 | `/plugin uninstall 플러그인명` | 플러그인 완전 삭제 |
 
+> 입력창이 비어 있을 때 흐리게 보이는 "Try …" 예시 문구가 거슬리면 `/plugin`의 <strong>Example prompts</strong> 스위치로 끌 수 있습니다.
+
+### Claude Mods
+
+플러그인이 Claude Code의 더 깊은 동작까지 바꿀 수 있게 되었습니다 (v2.1.287). 이런 플러그인을 mod라고 부르며, 화면에 창을 띄우거나 명령을 추가할 수 있습니다. 내장 mod인 <strong>You should know</strong>는 보조 에이전트가 옆에서 지켜보다가 나나 Claude가 놓친 것을 짚어 줍니다. `/plugin enable cc-plugin-you-should-know@builtin`으로 켭니다(Anthropic 퍼스트파티 세션에서 텔레메트리가 켜진 경우).
+
 ---
 
 ## 커뮤니티 플러그인 더 보기
 
-공식 마켓플레이스 외에 Anthropic이 관리하는 커뮤니티 마켓플레이스(`claude-community`, [anthropics/claude-plugins-community](https://github.com/anthropics/claude-plugins-community))도 있고, GitHub 저장소에서 직접 설치할 수도 있습니다. 기능이 다양한 만큼, 설치 전 코드를 확인하고 신뢰할 수 있는 저장소인지 먼저 살펴보세요.
+공식 마켓플레이스 외에 Anthropic이 관리하는 커뮤니티 마켓플레이스(`claude-community`, [anthropics/claude-plugins-community](https://github.com/anthropics/claude-plugins-community))도 있고, GitHub 저장소에서 직접 설치할 수도 있습니다. 터미널 세션에서 `/plugin install <git 주소>` 형태로 `git@`, `https://`, `owner/repo` 주소를 붙여 넣으면 플러그인을 설치하고 바로 쓸 수 있습니다 (v2.1.337). 기능이 다양한 만큼, 설치 전 코드를 확인하고 신뢰할 수 있는 저장소인지 먼저 살펴보세요.
 
 ### oh-my-claudecode
 

@@ -129,6 +129,8 @@ When you want a teammate to review your changes:
 
 Automatically: creates a branch, commits, pushes, creates a PR, provides the PR link, returns you to your original state.
 
+> **Get a review from Claude before you push**: Type `/code-review` inside Claude Code to review all changes on your current branch (including uncommitted ones) against the default branch for bugs and CLAUDE.md violations (v2.1.329). For cleanup suggestions, use `/simplify`.
+
 ---
 
 ## Natural Language Command Reference
@@ -205,6 +207,20 @@ To create one manually:
 node_modules/
 .DS_Store
 ```
+
+---
+
+## Turn Off Claude's Mark on Commits
+
+When Claude Code commits or opens a PR for you, it adds a note that Claude helped (such as a `Co-Authored-By` line in the commit). To remove all of it, add this to `settings.json` (v2.1.281):
+
+```json
+{
+  "attribution": false
+}
+```
+
+Older Claude Code versions skip a settings file that contains this value entirely. In a settings file shared by a team on mixed versions, keep the existing object form instead.
 
 ---
 

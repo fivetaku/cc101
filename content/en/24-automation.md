@@ -12,12 +12,15 @@
 |--------|------------|------------------------------|----------|
 | `/loop` | Current local session | Session must be running | Periodic checks while working |
 | Desktop scheduled tasks | Your computer | Computer and Desktop must be running | Recurring reports using local files |
-| Cloud Routines (`/schedule`) | Anthropic cloud by default | Your computer can be off | Recurring work on a connected repository |
+| Cloud scheduled tasks (`/schedule`) | Anthropic cloud by default | Your computer can be off | Recurring work on a connected repository |
 
 - `/loop` and Desktop support a minimum one-minute interval; cloud schedules have a one-hour minimum. Runs may be delayed, so do not treat them as precise timers.
-- Recurring `/loop` tasks expire after seven days. Current official CLI docs describe restoring unexpired fixed schedules with `--resume`/`--continue`, but behavior depends on the version and harness. Dynamic loops and background processes are not restored this way.
+- Recurring scheduled tasks and `/loop` run for up to 30 days while their session keeps running, and say when they end (v2.1.330; tasks made in earlier versions still end at 7 days). Current official CLI docs describe restoring unexpired fixed schedules with `--resume`/`--continue`, but behavior depends on the version and harness. Dynamic loops and background processes are not restored this way.
 - Desktop and cloud schedules outlive a conversation. Cloud runs normally start from a fresh repository clone, not your local uncommitted files.
-- Routines is a Research Preview. Check eligibility, usage, and permissions; approve sending, deployment, and paid APIs separately.
+- A self-paced `/loop` (no interval, Claude sets the pace) ends when a turn finishes without scheduling the next run (v2.1.319). Set `CLAUDE_CODE_LOOP_KEEPALIVE=1` to keep the old behavior.
+- Scheduled tasks and `/loop` ask before running a skill that declares `allowed-tools` or hooks (v2.1.325). To run it unattended, add `Skill(name)` to `permissions.allow`.
+- On the web (claude.ai/code), the New scheduled task dialog also offers One-time and Custom (cron schedule) frequencies (v2.1.334).
+- Cloud scheduled tasks used to be called Routines. The name is now unified as "cloud scheduled task" (v2.1.332), and the `/routines` command still works. It is a Research Preview. Check eligibility, usage, and permissions; approve sending, deployment, and paid APIs separately.
 
 [Official scheduling comparison](https://code.claude.com/docs/en/scheduled-tasks)
 

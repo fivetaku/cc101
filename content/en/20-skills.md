@@ -109,11 +109,14 @@ disable-model-invocation: true    # true = only you can run it, Claude won't aut
 user-invocable: false             # false = hidden from / menu, Claude-only auto-trigger
 allowed-tools: Read, Grep, Glob   # Preapprove these tools; does not block other tools
 context: fork                     # Run in an isolated subagent context
+background: false                 # With context: fork, wait for the result instead of running in the background
 model: sonnet                     # Model to use for this skill
 ---
 ```
 
 `allowed-tools` does not remove tools outside the list. Other tools remain callable under the session's normal permission rules. For a read-only security boundary, configure separate deny rules and a restricted subagent or execution environment. — [Official Skills documentation](https://code.claude.com/docs/en/skills)
+
+In Desktop, cloud, and Remote Control sessions, you can send a running skill to the background with "Run in background" (v2.1.337, not on third-party providers). To keep a skill in the conversation, add `background: false` to its frontmatter.
 
 | Frontmatter | User can run | Claude auto-runs | When to use |
 |-------------|-------------|-----------------|-------------|
@@ -288,6 +291,10 @@ When this skill runs:
 | Plugin | `<plugin>/skills/<name>/SKILL.md` | When plugin is enabled |
 
 When the same skill name exists in multiple locations, priority is: **enterprise > personal > project**.
+
+- If the folder name differs from the `name` in `SKILL.md` (for example, a non-English folder name), the skill is found by either name (v2.1.290).
+- MCP servers can also provide skills (beta, v2.1.332). They show as `server:skill` in the `/` menu.
+- Developer tip: if one of your personal or project skills is named `verify`, Claude runs it right before committing, except for docs-only and tests-only commits (v2.1.286).
 
 ---
 

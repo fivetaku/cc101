@@ -106,7 +106,7 @@ Sources: [Data Usage docs](https://code.claude.com/docs/en/data-usage), [Securit
 
 ## Q5. Five habits for using it safely
 
-Claude Code permissions <strong>depend on the selected mode.</strong> New Pro, Max, and Team sessions start in Auto, where a classifier can approve actions automatically. Choose Manual if you want to review permissions yourself (see the permission model in [09. Core Concepts](#09-core-concepts)). Layer these habits on top.
+Claude Code permissions <strong>depend on the selected mode.</strong> Terminal and VS Code sessions with no permission mode set start in Auto on every plan (v2.1.284), where a classifier can approve actions automatically. Choose Manual if you want to review permissions yourself (see the permission model in [09. Core Concepts](#09-core-concepts)). Layer these habits on top.
 
 **1. Deny tool access to sensitive files and add isolation.**
 `permissions.deny` rejects matching tool calls and takes precedence over allow rules. A `Read` deny rule does not block every access path: indirect reads through Python or Node scripts and some recursive shell commands are outside its protection.
@@ -121,12 +121,14 @@ Claude Code permissions <strong>depend on the selected mode.</strong> New Pro, M
 ```
 
 **2. Don't paste `.env` files or secrets (secret keys) directly into prompts.**
+When you choose "don't ask again", an allow rule that looks like it holds a secret lasts for the session only and isn't saved to a file (v2.1.323). When committing, Claude is also told not to commit files that likely contain secrets (v2.1.327).
 Remove secrets the task does not need from its environment, and manage required values with a secret manager. For secrets kept in files, do not rely on the rule above alone: use an enabled sandbox with `sandbox.filesystem.denyRead` or separate OS/container isolation to restrict process access too. Tools and MCP servers running outside that sandbox need separate controls. Pasting a value into chat includes it in model requests. — [Permission-rule scope](https://code.claude.com/docs/en/permissions#read-and-edit) · [Sandboxing](https://code.claude.com/docs/en/sandboxing)
 
 **3. Don't casually attach untrusted MCP servers.**
 MCP (the external-tool connection standard) lets Claude reach your files, databases, and outside services. Servers that fetch external content especially carry a risk of <strong>prompt injection (an attack that secretly plants malicious instructions inside content).</strong> Anthropic does not security-audit MCP servers, so use <strong>only ones you built or from providers you trust.</strong> — see [18. MCP](#18-mcp) for the full cautions.
 
 **4. Read the proposed command before it runs.**
+The first time you open a folder, a folder trust prompt appears. It names the project settings files Claude Code will load and marks the files that run commands (v2.1.326). `/add-dir` shows the same prompt for a folder you haven't trusted yet, and VS Code also asks before the first session in a folder you haven't trusted (v2.1.323). Read what will run before you accept. Installing a plugin also shows a warning: plugins can run code on your computer, with access to your files and shell (v2.1.325).
 The interactive CLI can require trust verification for a new project or MCP connection, but this does not mean a person approves every later command. <strong>In Auto, the classifier can approve actions automatically.</strong> Select Manual when you need human review, and check existing allow rules too. Do not expect interactive trust verification in non-interactive `-p` runs.
 
 **5. Keep a reversible safety net.**
@@ -140,6 +142,7 @@ Defenses built into Claude Code:
 - **Isolated context window**: web fetches are processed in a separate context so malicious instructions don't bleed into your main conversation.
 - **Network command approval**: Manual does not automatically approve `curl` and `wget` by default. Auto, allow rules, and sandbox settings change how approvals work. Denying a particular command is not a firewall against all network access.
 - **Command injection detection**: suspicious commands receive additional checks. Distinguish Manual's human approval from Auto's classifier decisions; do not assume every risky action is sent back to a person.
+- **Account email protection**: when a command, script, web fetch, or MCP call would send your account email to the network as a client's identity (such as a User-Agent), Claude Code refuses it (v2.1.317).
 - **Credential storage**: API keys and tokens are stored in the macOS Keychain when available, and protected by file permissions on Windows and Linux.
 
 Source: [Security docs](https://code.claude.com/docs/en/security)

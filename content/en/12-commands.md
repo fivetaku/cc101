@@ -31,6 +31,7 @@ These commands launch or control Claude Code from your terminal prompt.
 | `claude --version` or `claude -v` | Show installed version | `claude -v` |
 | `claude --help` | Show help | `claude --help` |
 | `claude update` | Update to the latest version | `claude update` |
+| `claude purge [path]` | Delete a project's local Claude Code data on this computer (transcripts, prompt history, etc.). Preview with `--dry-run` (v2.1.288; formerly `claude project purge`) | `claude purge ~/work/repo --dry-run` |
 
 ### Specifying a Model
 
@@ -67,7 +68,7 @@ Type `/` at the prompt inside Claude Code to access built-in commands.
 
 | Command | Description |
 |---------|-------------|
-| `/help` | Show all available commands |
+| `/help` | Show all available commands. `/help <command>` shows one command's usage (v2.1.326); the lists are searchable (v2.1.336) |
 | `/compact` | Compress the conversation (essential for long sessions!) |
 | `/clear` | Clear conversation history and start fresh |
 | `/usage` | Check session cost + plan usage + activity stats (`/cost` and `/stats` are aliases of this command) |
@@ -77,7 +78,12 @@ Type `/` at the prompt inside Claude Code to access built-in commands.
 | `/quit` or `/exit` | Exit Claude Code |
 | `/plan` | Enter Plan Mode |
 | `/init` | Generate a CLAUDE.md file for the project |
-| `/doctor` (`/checkup`) | Diagnose setup and suggest fixes; asks before changes |
+| `/doctor` (`/checkup`) | Diagnose setup and suggest fixes; asks before changes. `/doctor prompt-audit` checks CLAUDE.md and other instruction files |
+| `/effort` | Adjust effort (thinking depth). Ultracode is a separate toggle here (Tab, or `/effort ultracode on`, v2.1.284) |
+| `/tasks` | View and manage background work, including scheduled tasks, `/loop`, the goal, and forks (v2.1.329) |
+| `/code-review` | Find bugs and CLAUDE.md violations in your branch's changes (v2.1.328) |
+| `/simplify` | Find and apply reuse, simplification, and efficiency cleanups (does not look for bugs) |
+| `/mcp` | Manage MCP server connections. `/mcp reconnect all` retries every failed server at once (v2.1.284) |
 | `/theme` | Change the color theme |
 | `/branch [name]` | Clone the current conversation into an independent branch — the original stays available via `/resume` (great for experiments) |
 | `/fork <directive>` | Copy this conversation into a separate background session |
@@ -297,6 +303,7 @@ Terminal (before starting):
   claude -c              → Continue last conversation
   claude --resume [name] → Resume a named session
   claude --add-dir [path]→ Include an extra directory
+  claude purge [path]    → Delete a project's local data
 
 Aliases (after setup):
   cc                  → claude (basic)
@@ -304,7 +311,7 @@ Aliases (after setup):
   ccr                 → select and resume a session
 
 Inside a session:
-  /help               → All commands
+  /help               → All commands (/help <command> → usage)
   /compact            → Compress conversation (use often!)
   /clear              → Reset conversation
   /branch [name]      → Create a conversation branch (original preserved)
@@ -312,6 +319,9 @@ Inside a session:
   /context            → Check context usage
   /usage              → Check cost & usage (/cost, /stats same)
   /model              → Change model
+  /effort             → Adjust effort (toggle Ultracode)
+  /tasks              → View background work
+  /code-review        → Bug review (cleanups: /simplify)
   /rename [name]      → Name the session
   /feedback           → Send feedback / bug report
   /quit               → Exit

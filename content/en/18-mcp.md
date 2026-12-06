@@ -96,6 +96,12 @@ claude mcp add --transport http secure-api https://api.example.com/mcp \
   --header "Authorization: Bearer your-token"
 ```
 
+> 💡 To keep tokens off the command line, put the server's JSON in a file and pipe it in on standard input (v2.1.327). Run this in a regular terminal, not inside a Claude Code session.
+>
+> ```bash
+> cat server.json | claude mcp add-json <name> -
+> ```
+
 ### Option 2: Local stdio server
 
 Runs as a local process on your machine. Ideal for tools that need direct system access or custom scripts.
@@ -190,6 +196,12 @@ Officially supported connectors include:
 - **Slack**: read and write channel messages
 - **Google Chrome**: browser automation (Playwright-based)
 
+You can also add a remote MCP server to your claude.ai account as a connector straight from the terminal (v2.1.330 on paid Pro, Max, or Ultra plans; v2.1.332 or later on Team or Enterprise). claude.ai opens in your browser to finish connecting. The connector lives on your claude.ai account, so your Claude Code configuration doesn't change.
+
+```bash
+claude mcp add --web notion https://mcp.notion.com/mcp
+```
+
 ---
 
 ## Authenticating with OAuth-protected servers
@@ -222,6 +234,16 @@ When an MCP server exposes prompts, you can run them directly as `/mcp__serverna
 
 ---
 
+## Skills from MCP servers (beta)
+
+An MCP server can provide [skills](#20-skills) alongside its tools (v2.1.331, public beta). They show in the `/` menu or `/skills` as `server:skill`; ask Claude to use one, or type its name as a command.
+
+```
+> /docs:pdf report.pdf
+```
+
+---
+
 ## MCP resources with @ mentions
 
 MCP servers can expose resources you reference with `@`:
@@ -243,6 +265,7 @@ Type `@` in your prompt to see all available resources from connected servers.
 - Servers that fetch external content are particularly risky — they can expose you to **prompt injection attacks**
 - A registry listing is not a security guarantee. Verify the publisher, permissions, and data handling yourself
 - Always review the source code of third-party servers before installing
+- To allow all of one server's tools, write the permission rule as `mcp__server-name__*` with the server's whole name (v2.1.299). `mcp__a` no longer allows a different server such as `a__b`
 
 ```bash
 # Project-scoped servers prompt teammates for approval before use

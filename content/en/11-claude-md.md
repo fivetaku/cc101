@@ -47,6 +47,8 @@ touch CLAUDE.md
 
 > Running `/init` makes Claude Code analyze your project and automatically draft a CLAUDE.md for you.
 
+> **Already have an AGENTS.md?** In a repository with an `AGENTS.md` (written for other coding agents) and no CLAUDE.md, Claude Code reads `AGENTS.md` as your project instructions (v2.1.277). If both exist, it reads only CLAUDE.md. From v2.1.281 this also works on environments such as Amazon Bedrock and Google Vertex AI.
+
 ---
 
 ## What Should You Write?
@@ -324,6 +326,18 @@ For available scripts, see @package.json.
 ## Additional Rules
 - Git workflow: @docs/git-guide.md
 ```
+
+### Audit Your Instruction Files with `/doctor prompt-audit`
+Over time, CLAUDE.md files collect outdated rules and conflicting instructions. Run this in a session to check them (v2.1.283):
+
+```shell
+/doctor prompt-audit
+```
+
+It looks for prompting patterns written for older models, references to files or commands that don't exist, and instruction files that contradict each other, then reports findings with proposed edits. Nothing changes until you ask Claude to apply them. Besides CLAUDE.md, it also checks AGENTS.md, skills, agents, and commands.
+
+### Put Review-Only Rules in REVIEW.md
+CLAUDE.md guides every task; `REVIEW.md` holds rules for code review only. From v2.1.333, `/code-review` follows the root `REVIEW.md` on your repository's default branch, and from v2.1.334 it also follows `REVIEW.md` files in folders above a changed file. Put review rules there, such as what to flag and what to skip.
 
 ### Start Every New Project with CLAUDE.md
 

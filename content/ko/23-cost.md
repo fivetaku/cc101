@@ -10,10 +10,10 @@ Claude Code의 비용 방식은 크게 두 가지입니다.
 
 | 구분 | 방식 | 특징 |
 |------|------|------|
-| **Claude.ai Pro / Max** | 정액제 구독 | 월 고정 요금, API 비용 별도 없음 |
+| **Claude.ai Pro / Max / Ultra** | 정액제 구독 | 월 고정 요금, API 비용 별도 없음 |
 | **Anthropic API** | 종량제 | 사용한 토큰 수만큼 요금 발생 |
 
-<strong>Claude.ai Pro/Max 구독자</strong>는 구독료 안에 Claude Code 사용이 포함되어 있어 API 비용이 따로 청구되지 않습니다. `/cost` 명령어가 표시하는 숫자는 API 사용자를 위한 것이므로 구독자는 참고용으로만 보면 됩니다.
+<strong>Claude.ai Pro/Max/Ultra 구독자</strong>는 구독료 안에 Claude Code 사용이 포함되어 있어 API 비용이 따로 청구되지 않습니다. `/cost` 명령어가 표시하는 숫자는 API 사용자를 위한 것이므로 구독자는 참고용으로만 보면 됩니다.
 
 <strong>API 사용자</strong>는 사용량에 따라 요금이 발생합니다. 공식 문서에 따르면 평균적으로 개발자 1인당 활동일 기준 하루 약 $13(월 $150~250), 90%의 사용자는 하루 $30 이하의 비용이 발생합니다.
 
@@ -120,7 +120,7 @@ claude --model haiku
 
 ### 팁 4: Fast Mode 이해하고 활용하기
 
-`/fast` 명령어로 Fast Mode를 켜면 Opus 모델(기본 Opus 5.5, Opus 5·4.8도 지원)이 최대 약 2.5배 빠르게 응답합니다.
+`/fast` 명령어로 Fast Mode를 켜면 Opus 모델(기본 Opus 5.5, Opus 5도 지원)이 최대 약 2.5배 빠르게 응답합니다. Opus 4.8의 Fast Mode는 2026-11-30에 없어졌습니다(v2.1.316).
 
 ```
 /fast
@@ -148,7 +148,7 @@ Total duration (wall): 6h 33m 10.2s
 Total code changes:    0 lines added, 0 lines removed
 ```
 
-구독자는 상단 세션 비용은 참고용으로만 보고, 같은 화면의 <strong>플랜 사용량 바와 활동 통계</strong>를 확인하면 됩니다. 스킬·서브에이전트·플러그인·MCP 서버별 사용 비중도 나옵니다.
+구독자는 상단 세션 비용은 참고용으로만 보고, 같은 화면의 <strong>플랜 사용량 바와 활동 통계</strong>를 확인하면 됩니다. 전체 화면 모드에서는 구독자에게 플랜 한도 막대가 세션 비용보다 먼저 보입니다(v2.1.326). 경고마다 원인과 한 줄 해결책이 붙고, `f`를 누르면 해결책을 적용합니다(v2.1.305). 스킬·서브에이전트·플러그인·MCP 서버별 사용 비중도 나옵니다.
 
 상태 표시줄(status line)을 설정하면 아래처럼 비용과 컨텍스트 사용량을 실시간으로 볼 수도 있습니다:
 
@@ -237,12 +237,13 @@ Claude Code는 기본적으로 <strong>확장 사고</strong>(답하기 전에 �
 
 ## Claude.ai Max 플랜의 장점
 
-Claude.ai Pro 또는 Max 구독자는 **API 종량제 비용 없이** Claude Code를 사용할 수 있습니다.
+Claude.ai Pro·Max·Ultra 구독자는 **API 종량제 비용 없이** Claude Code를 사용할 수 있습니다.
 
 - 월정액 안에 Claude Code 사용 포함
 - 추가 API 키 불필요
 - 비용 걱정 없이 다양한 실험 가능
-- Max 플랜의 경우 더 높은 사용량 한도
+- Max·Ultra 플랜은 더 높은 사용량 한도
+- 사용량은 5시간 한도(“5-hour limit”)와 주간 한도로 관리되며, Fable은 주간 한도가 따로 있습니다(v2.1.312)
 
 > **단, Fast Mode와 1M 컨텍스트 초과 분은 추가 사용(extra usage)으로 청구될 수 있습니다.**
 
@@ -277,16 +278,16 @@ API를 팀 단위로 사용하는 경우:
 
 ## 현재 모델과 API 표준 단가
 
-**2026-09-23 확인, 입력/출력 100만 토큰당 USD. 구독료와 별개이며 캐시·배치 등 할인은 제외합니다.**
+**2026-12-06 확인, 입력/출력 100만 토큰당 USD. 구독료와 별개이며 캐시·배치 등 할인은 제외합니다.**
 
 | 모델 | Anthropic API ID | 입력 | 출력 |
 |---|---|---:|---:|
 | Opus 5.5 | `claude-opus-5-5` | $4 | $20 |
-| Sonnet 5 | `claude-sonnet-5` | $2 | $10 |
-| Fable 5.1 | `claude-fable-5-1` | $10 | $50 |
-| Haiku 4.5 | `claude-haiku-4-5-20251001` | $1 | $5 |
+| Sonnet 5.5 | `claude-sonnet-5-5` | $2 | $10 |
+| Fable 5.2 | `claude-fable-5-2` | $8 | $40 |
+| Haiku 5.5 | `claude-haiku-5-5` | $0.10 | $0.50 |
 
-Anthropic 계정에서는 v2.1.280부터 Opus 5.5가 기본입니다. `/model` 별칭은 제공자와 설정에 따라 달라지므로 `/status`로 실제 선택을 확인하세요. Opus 5.5 Fast Mode는 $8/$40이며 구독 포함 사용량이 아니라 사용 크레딧으로 청구됩니다. Fast Mode는 현재 연구 프리뷰입니다.
+Sonnet 5.5(v2.1.284), Haiku 5.5(v2.1.293), Fable 5.2(v2.1.321)가 각각 Anthropic API의 기본 Sonnet·Haiku·Fable 모델입니다. Haiku 5.5는 100K 토큰을 넘는 프롬프트에 $0.50/$2.50이 적용됩니다. Sonnet 5.5의 캐시 읽기는 100만 토큰당 $0.10입니다(v2.1.296). Anthropic 계정에서는 v2.1.280부터 Opus 5.5가 기본입니다. `/model` 별칭은 제공자와 설정에 따라 달라지므로 `/status`로 실제 선택을 확인하세요. Opus 5.5 Fast Mode는 $8/$40, API 기준 Fable 5.2 Fast Mode는 $16/$80이며 구독 포함 사용량이 아니라 사용 크레딧으로 청구됩니다. Opus 5.5의 Fast Mode는 연구 프리뷰 표시가 빠졌습니다(v2.1.304).
 
 `/effort`는 `low`, `medium`, `high`, `xhigh`, `max`를 지원하는 모델에서 사고 깊이를 조절합니다. Opus 5.5 기본은 `medium`이고 thinking을 끌 수 없습니다. `ultracode`는 API 사고 단계가 아니라 `xhigh`와 워크플로우 구성을 결합하는 Claude Code 옵션입니다. 비용과 병렬 작업이 늘 수 있으므로 입문 기본값으로 켤 필요는 없습니다.
 

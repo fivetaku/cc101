@@ -30,6 +30,8 @@ Claude Code는 강력합니다. 파일을 만들고, 수정하고, 삭제하고,
 | `SessionStart` | 세션 시작/재개 시 | 컨텍스트 주입 |
 | `UserPromptSubmit` | 프롬프트 제출 시 | 입력 전처리 |
 | `PreCompact` | 컨텍스트 압축 전 | 중요 정보 보존 |
+| `PreSkillShellCommand` | 스킬·명령이 로드되며 셸 명령을 실행하기 직전 (v2.1.332) | 스킬 안의 셸 명령 차단 (`PreToolUse`는 이 명령에 발동하지 않음) |
+| `Interrupt` | 턴이 중단될 때 (v2.1.335) | 사람·다른 세션·시스템 중 누가 멈췄는지 확인 |
 
 > 핵심: `exit 0` = 허용, `exit 2` = **차단** (stderr 메시지가 Claude에게 전달됨)
 >
@@ -132,6 +134,16 @@ chmod +x ~/.claude/hooks/block_dangerous.py
   }
 }
 ```
+
+> ⚠️ 훅 스크립트 경로가 틀렸거나 스크립트가 오류로 죽으면, 기본적으로는 **차단되지 않고 명령이 그대로 실행됩니다.** 실패하거나 시간이 초과될 때도 막고 싶다면 훅에 `"onFailure": "block"`을 추가하세요 (v2.1.295).
+>
+> ```json
+> {
+>   "type": "command",
+>   "command": "python3 ~/.claude/hooks/block_dangerous.py",
+>   "onFailure": "block"
+> }
+> ```
 
 ### 동작 원리
 
