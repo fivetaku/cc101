@@ -127,7 +127,7 @@ export function SectionBlock({
           prose-table:text-sm
           prose-hr:border-zinc-200 dark:prose-hr:border-zinc-800
           prose-img:rounded-xl prose-img:border prose-img:border-zinc-200 dark:prose-img:border-zinc-700
-          ${wrapCode ? '[&_pre]:whitespace-pre-wrap [&_pre_code]:whitespace-pre-wrap [&_pre_code]:break-words' : ''}`}>
+          ${wrapCode ? '[&_pre]:whitespace-pre-wrap [&_pre_code]:whitespace-pre-wrap [&_pre_code]:break-words [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_pre_code]:text-zinc-800 dark:[&_pre_code]:text-zinc-100' : ''}`}>
           {children}
         </div>
       )}

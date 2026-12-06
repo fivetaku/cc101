@@ -41,9 +41,11 @@ def parse(path):
     stuck = re.search(r'### 막히면\n(\|.*?)\n\n', s, re.S)
     return title, intro[1:], steps, stuck.group(1) if stuck else ''
 
-def shot(n, key):
-    f = IMG / f'p{n:02d}-{key}.jpg'
-    return f'/images/practice/{f.name}' if f.exists() else None
+def shots(n, key):
+    # 선택 창·팀 작업 같은 중간 화면(pNN-K-*.jpg)을 먼저, 결과 화면(pNN-K.jpg)을 마지막에
+    extra = sorted(f for f in IMG.glob(f'p{n:02d}-{key}-*.jpg') if not f.stem.endswith('typed'))
+    main = IMG / f'p{n:02d}-{key}.jpg'
+    return [f'/images/practice/{f.name}' for f in extra + ([main] if main.exists() else [])]
 
 OUT.mkdir(parents=True, exist_ok=True)
 practices = []
@@ -66,9 +68,9 @@ for n, (fname, level, minutes, title_en, desc_ko, desc_en) in PRACTICES.items():
                 req = first.group(1) if first else None
         if req:
             L += ['```text', req, '```', '']
-        img = shot(n, key)
-        if img:
-            L += [f'![{esc(label)} 결과 화면]({img})', '']
+        for img in shots(n, key):
+            what = '선택 창' if '-card' in img else '작업 중 화면' if '-team' in img else '결과 화면'
+            L += [f'![{esc(label)} {what}]({img})', '']
         if chk:
             L += [f'**확인할 것** — {esc(chk)}', '']
     if stuck:
