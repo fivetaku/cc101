@@ -59,7 +59,7 @@ If a conversation over 200K tokens sits idle for about 54 minutes, Claude Code c
 claude --continue
 ```
 
-Picks up exactly where you left off in the most recent session.
+Picks up exactly where you left off in the most recent conversation in the current directory.
 
 - When you close the terminal and come back
 - When you want to continue work the next day
@@ -75,7 +75,7 @@ Shows a list of previous sessions to choose from.
 - When working on multiple projects in parallel
 - When you want to return to a specific session from days ago
 
-> **Resuming a conversation after a long break**: On Pro and Max plans, you get a warning when resuming an inactive conversation would use a noticeable share of your 5-hour usage limit (v2.1.304). Resume anyway, or start a new conversation and Claude can look up the previous one if you refer to it.
+> **Resuming a conversation after a long break**: On Pro, Max, and Ultra plans, resuming a long conversation after a break can show a "Resume this conversation?" dialog estimating the share of your 5-hour usage limit it would use (v2.1.304). Resume anyway, or start a new conversation and Claude can look up the previous one if you refer to it.
 
 > **`claude rm` doesn't delete**: Removing a session with `claude rm` or in the agents view only takes it off the list; the conversation is kept (v2.1.323) and `claude --resume` still lists it.
 

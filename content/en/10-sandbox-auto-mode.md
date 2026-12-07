@@ -36,7 +36,7 @@ There are three permission rules (precedence: **deny > ask > allow**).
 
 ### Two ways to register
 
-**Option 1 — register on the fly**: When a prompt appears, choose "Yes, don't ask again" and that command is permanently registered for that project.
+**Option 1 — register on the fly**: When a prompt appears, choose "Yes, and don't ask again" and that command is permanently registered for that repository (saved to `.claude/settings.local.json` at the repository root).
 
 **Option 2 — write it in settings ahead of time**: Open the manager with the `/permissions` command, or edit `settings.json` directly.
 
@@ -132,7 +132,7 @@ Just before Claude takes an action, a **separate classifier** reviews it. If the
 | File operations inside the working directory | Downloading and executing code, like `curl \| bash` |
 | Installing dependencies declared in lock files | Sending sensitive data to external endpoints |
 | Read-only HTTP requests | Production deploys and DB migrations |
-| Pushing to the branch you started on | Force push, or pushing directly to `main` |
+| Pushing to any branch of the repository you're working in (including the default branch; deploy branches such as `production` or `gh-pages` are judged separately) | Force push |
 | | Mass cloud deletion and granting IAM permissions |
 
 ### How to turn it on

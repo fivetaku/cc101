@@ -1,5 +1,10 @@
 # CC101 변경 기록 / Changelog
 
+## 1.5.2 (2026-12-07)
+
+- 기초 필수 00~17장을 공식 문서(v2.1.337 기준)와 대조해 수정(ko/en): 클라우드 예약 작업 이름, 실행 환경 표(JetBrains·모바일), 요금제 표(Max 5배·Ultra 주간 10배·API 크레딧·Fable 포함 범위), 설치(Git for Windows 선택), 보안(Ultra·오류 보고 끄기), Ctrl+D·Plan Mode, /plugin update 대체 방법, CLAUDE.md 컨텍스트, Auto Mode push 규칙·Yes, and don't ask again, CLAUDE.local.md·.claude/rules, 단축키(Ctrl+L·Ctrl+T·Ctrl+J), /rewind 범위, /undo·/voice tap·effort 저장
+- OG 이미지 새로 만듦: 메인·고급 확장(og-v15.png, 27개 장·실습 10개), 실습 코스(og-practice.png)
+
 ## 1.5.1 (2026-12-07)
 
 - 페이지 구조: 기초 필수(/ko)·고급 확장(/ko/advanced)·실습(/ko/practice) 같은 셸, 실습은 /ko/practice/practice-NN 개별 페이지

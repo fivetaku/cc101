@@ -25,8 +25,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { lang } = await params
   const n = getPracticeConfig().practices.length
   return lang === 'en'
-    ? { title: 'Practice — CC101', description: `Open one folder in Claude Code and send /lab to follow ${n} level-graded exercises.` }
-    : { title: '실습 코스 — CC101', description: `실습 폴더를 Claude Code로 열고 /lab 하나로 따라 하는 레벨별 실습 ${n}개` }
+    ? { title: 'Practice — CC101', description: `Open one folder in Claude Code and send /lab to follow ${n} level-graded exercises.`, openGraph: { images: [{ url: 'https://cc101.axwith.com/og-practice.png' }] }, twitter: { card: 'summary_large_image', images: ['https://cc101.axwith.com/og-practice.png'] } }
+    : { title: '실습 코스 — CC101', description: `실습 폴더를 Claude Code로 열고 /lab 하나로 따라 하는 레벨별 실습 ${n}개`, openGraph: { images: [{ url: 'https://cc101.axwith.com/og-practice.png' }] }, twitter: { card: 'summary_large_image', images: ['https://cc101.axwith.com/og-practice.png'] } }
 }
 
 const mdx = { mdxOptions: { remarkPlugins: [remarkGfm] } }

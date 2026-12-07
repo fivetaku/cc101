@@ -211,7 +211,7 @@ or:
 
 This restores both the conversation and the code to the previous state.
 
-> Note: Files changed by Bash commands such as `sed -i` are not restored by `/rewind` (v2.1.309). Use git recovery below in that case.
+> Note: Files changed only by Bash commands such as `sed -i` are not restored by `/rewind` (v2.1.309). If Claude had already edited the file with its file-editing tools, later Bash changes to it are rewound too. When a file isn't restored, use git recovery below.
 
 **Option 2: Recover with git**
 

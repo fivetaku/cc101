@@ -95,7 +95,7 @@ pnpm build
 node scripts/check-rendered.mjs         # 빌드 HTML(/ko, /ko/advanced)의 앵커·장 간 링크·저자·인용
 ```
 
-현재 문서 버전은 **1.5.1 (2026-12-07)**입니다. 변경 내용은 [CHANGELOG.md](CHANGELOG.md)에 기록합니다. 콘텐츠를 바꾸면 두 언어를 함께 확인하세요.
+현재 문서 버전은 **1.5.2 (2026-12-07)**입니다. 변경 내용은 [CHANGELOG.md](CHANGELOG.md)에 기록합니다. 콘텐츠를 바꾸면 두 언어를 함께 확인하세요.
 
 ---
 

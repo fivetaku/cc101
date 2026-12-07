@@ -14,7 +14,7 @@ Claude Code CLI <strong>works with files on your computer and asks a cloud AI mo
 
 It depends on <strong>a setting you turn on and off yourself</strong>. It isn't decided automatically.
 
-For consumer plans like Free, Pro, and Max, whether "my conversations can be used to improve Claude (model training)" is <strong>a choice the user makes directly</strong>. New users choose during signup; existing users choose via a pop-up. As of October 8, 2025, you must make this selection to keep using Claude. — [Anthropic Consumer Terms update](https://www.anthropic.com/news/updates-to-our-consumer-terms)
+For consumer plans like Free, Pro, Max, and Ultra, whether "my conversations can be used to improve Claude (model training)" is <strong>a choice the user makes directly</strong>. New users choose during signup; existing users choose via a pop-up. As of October 8, 2025, you must make this selection to keep using Claude. — [Anthropic Consumer Terms update](https://www.anthropic.com/news/updates-to-our-consumer-terms)
 
 | Setting | Result |
 |---------|--------|
@@ -44,7 +44,7 @@ Source: [Data Usage docs](https://code.claude.com/docs/en/data-usage)
 
 ## Q2. How long are my conversations kept?
 
-Retention depends on <strong>your Q1 training setting.</strong> These figures are for consumer plans (Free, Pro, Max).
+Retention depends on <strong>your Q1 training setting.</strong> These figures are for consumer plans (Free, Pro, Max, Ultra).
 
 | Training setting | Server retention |
 |------------------|------------------|
@@ -90,13 +90,13 @@ CLI file reads and commands run <strong>on your computer</strong>, but AI infere
 ### What goes out (sent to Anthropic servers)
 
 - <strong>Your instructions, conversation context, and content returned by tools</strong> enter model requests, and responses come back. File contents returned by `Read`, shell command output, and fetched web content can become context. Transmission is protected by TLS 1.2+.
-- <strong>Telemetry (operational metrics)</strong> is separate. The docs say these metrics contain no code or file paths; you can turn them off with `DISABLE_TELEMETRY`. That does not describe model requests, which can contain code.
+- <strong>Telemetry (operational metrics)</strong> is separate. The docs say these metrics contain no code or file paths; you can turn them off with `DISABLE_TELEMETRY`. Error reports (on by default for Pro, Max, and Ultra sign-ins) are turned off separately with `DISABLE_ERROR_REPORTING=1`. That does not describe model requests, which can contain code.
 - The <strong>WebFetch safety preflight</strong> sends only the hostname to `api.anthropic.com`. The statement that full URLs, paths, and content are not sent applies to this preflight only. Fetching the page and processing its content with a model are separate steps.
 
 ### Automatic uploads and permission boundaries are separate concerns
 
 - The entire repository is not automatically uploaded, but <strong>content read from files can be transmitted.</strong> If a tool returns a complete file, the complete content can enter model context.
-- In <strong>Manual mode</strong>, writes outside the starting directory require additional approval. Auto mode and existing permission rules change the approval path, so do not assume every write outside that folder requires a person to approve it.
+- In <strong>Manual mode</strong>, file reads and writes outside the starting directory require additional approval. Auto mode and existing permission rules change the approval path, so do not assume every write outside that folder requires a person to approve it.
 
 > **In short**: local execution is not local-only processing. You can disable non-essential telemetry, but you cannot disable model requests while continuing to use the cloud model.
 
@@ -128,7 +128,7 @@ Remove secrets the task does not need from its environment, and manage required 
 MCP (the external-tool connection standard) lets Claude reach your files, databases, and outside services. Servers that fetch external content especially carry a risk of <strong>prompt injection (an attack that secretly plants malicious instructions inside content).</strong> Anthropic does not security-audit MCP servers, so use <strong>only ones you built or from providers you trust.</strong> — see [18. MCP](#18-mcp) for the full cautions.
 
 **4. Read the proposed command before it runs.**
-The first time you open a folder, a folder trust prompt appears. It names the project settings files Claude Code will load and marks the files that run commands (v2.1.326). `/add-dir` shows the same prompt for a folder you haven't trusted yet, and VS Code also asks before the first session in a folder you haven't trusted (v2.1.323). Read what will run before you accept. Installing a plugin also shows a warning: plugins can run code on your computer, with access to your files and shell (v2.1.325).
+The first time you open a folder, a folder trust prompt appears. It names the project settings files Claude Code will load and marks the files that run commands (v2.1.326). `/add-dir` shows the same prompt for a folder you haven't trusted yet (v2.1.326), and VS Code also asks before the first session in a folder you haven't trusted (v2.1.323). Read what will run before you accept. Installing a plugin also shows a warning: plugins can run code on your computer, with access to your files and shell (v2.1.325).
 The interactive CLI can require trust verification for a new project or MCP connection, but this does not mean a person approves every later command. <strong>In Auto, the classifier can approve actions automatically.</strong> Select Manual when you need human review, and check existing allow rules too. Do not expect interactive trust verification in non-interactive `-p` runs.
 
 **5. Keep a reversible safety net.**
@@ -139,10 +139,10 @@ Manage sensitive repositories with [Git](#14-git-with-teacher) so you can roll b
 
 Defenses built into Claude Code:
 
-- **Isolated context window**: web fetches are processed in a separate context so malicious instructions don't bleed into your main conversation.
+- **Web page summaries**: for most WebFetch fetches, a separate model call reads the page and Claude receives that call's answer instead of the raw page, which limits malicious instructions reaching your main conversation.
 - **Network command approval**: Manual does not automatically approve `curl` and `wget` by default. Auto, allow rules, and sandbox settings change how approvals work. Denying a particular command is not a firewall against all network access.
 - **Command injection detection**: suspicious commands receive additional checks. Distinguish Manual's human approval from Auto's classifier decisions; do not assume every risky action is sent back to a person.
-- **Account email protection**: when a command, script, web fetch, or MCP call would send your account email to the network as a client's identity (such as a User-Agent), Claude Code refuses it (v2.1.317).
+- **Account email protection**: when a command, script, web fetch, or MCP call would send your account email to the network as a client's identity (such as a User-Agent), Claude Code refuses it (v2.1.325).
 - **Credential storage**: API keys and tokens are stored in the macOS Keychain when available, and protected by file permissions on Windows and Linux.
 
 Source: [Security docs](https://code.claude.com/docs/en/security)

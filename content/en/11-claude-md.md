@@ -32,7 +32,7 @@ The location of CLAUDE.md determines its scope.
 |---------------|-------|-------------------|
 | `./CLAUDE.md` | Current project | ✅ Committable to git |
 | `./.claude/CLAUDE.md` | Current project (hidden folder) | ✅ Committable to git |
-| `./CLAUDE.local.md` | Current project (you only) | ❌ Auto-added to .gitignore |
+| `./CLAUDE.local.md` | Current project (you only) | ❌ Add it to .gitignore yourself |
 | `~/.claude/CLAUDE.md` | All your projects (global) | ❌ Personal only |
 
 **Most common location**: `CLAUDE.md` at your project root.
@@ -45,9 +45,11 @@ touch CLAUDE.md
 /init
 ```
 
-> Running `/init` makes Claude Code analyze your project and automatically draft a CLAUDE.md for you.
+> Running `/init` makes Claude Code analyze your project and automatically draft a CLAUDE.md for you. If a CLAUDE.md already exists, it suggests improvements instead of overwriting it.
 
-> **Already have an AGENTS.md?** In a repository with an `AGENTS.md` (written for other coding agents) and no CLAUDE.md, Claude Code reads `AGENTS.md` as your project instructions (v2.1.277). If both exist, it reads only CLAUDE.md. From v2.1.281 this also works on environments such as Amazon Bedrock and Google Vertex AI.
+> **Splitting rules by topic**: put topic files such as `testing.md` in `.claude/rules/` and they load alongside CLAUDE.md. Add `paths` frontmatter to load a rule only when Claude works with matching files. Personal rules go in `~/.claude/rules/`.
+
+> **Already have an AGENTS.md?** In a repository with an `AGENTS.md` (written for other coding agents) and no CLAUDE.md, Claude Code reads `AGENTS.md` as your project instructions (v2.1.277). If both exist, it reads only CLAUDE.md (change this with the Project instructions setting in `/config`). From v2.1.281 this also works on environments such as Amazon Bedrock and Google Vertex AI.
 
 ---
 
@@ -295,11 +297,11 @@ Priority tendency among personal settings (specific → general):
 3. ~/.claude/CLAUDE.md (global settings)
 
 ※ The organization-managed CLAUDE.md is the exception — deployed by
-   your company's IT, it can't be turned off by personal settings and
-   is always enforced alongside the rest.
+   your company's IT, it can't be excluded by personal settings
+   (claudeMdExcludes) and always loads alongside the rest.
 ```
 
-For example, if your global settings say "2-space indent" but your project's CLAUDE.md says "use tabs," the project setting wins.
+The files are concatenated rather than overriding each other, and files closer to your working directory are read last. The official docs note, however, that when two instructions contradict each other Claude may pick either one. If your global settings say "2-space indent" but your project's CLAUDE.md says "use tabs," fix one of them to remove the conflict.
 
 ---
 
@@ -312,7 +314,9 @@ To edit CLAUDE.md during a session:
 /memory
 ```
 
-A file picker opens so you can edit your CLAUDE.md directly.
+A file picker opens so you can edit your CLAUDE.md directly. It is also where you turn auto memory on or off and open its folder.
+
+> **Auto memory**: on by default, it lets Claude record your corrections and preferences in `~/.claude/projects/<project>/memory/` on its own. Each session loads the first 200 lines (or 25KB) of `MEMORY.md`. Say "remember to always use pnpm" and it goes to auto memory; say "add this to CLAUDE.md" and it goes to CLAUDE.md.
 
 ### File Imports
 You can reference other files from within CLAUDE.md:
@@ -326,6 +330,8 @@ For available scripts, see @package.json.
 ## Additional Rules
 - Git workflow: @docs/git-guide.md
 ```
+
+Relative paths resolve from the CLAUDE.md that contains the import, and imported files can import others up to four hops deep. The first time a project imports files from outside it, Claude Code asks you to approve them.
 
 ### Audit Your Instruction Files with `/doctor prompt-audit`
 Over time, CLAUDE.md files collect outdated rules and conflicting instructions. Run this in a session to check them (v2.1.283):

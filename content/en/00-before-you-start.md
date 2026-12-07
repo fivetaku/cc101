@@ -31,9 +31,9 @@ Here is an example of monitoring several terminal sessions. You can split panes 
 - **Scripts and CI**: run predefined tasks non-interactively
 - **SSH**: work inside a remote server environment
 
-Scheduling is not terminal-only: Desktop scheduled tasks and cloud routines also exist. Closing a local terminal can stop its process, so check execution and persistence requirements for long-running tasks.
+Scheduling is not terminal-only: Desktop scheduled tasks and cloud scheduled tasks (formerly routines) also exist. Cloud scheduled tasks run on Anthropic-managed infrastructure, so they keep working when your laptop is closed. Closing a local terminal can stop its process, so check execution and persistence requirements for long-running tasks.
 
-Sources: [Desktop](https://code.claude.com/docs/en/desktop), [Scheduled tasks](https://code.claude.com/docs/en/scheduled-tasks)
+Sources: [Desktop](https://code.claude.com/docs/en/desktop), [Scheduled tasks](https://code.claude.com/docs/en/scheduled-tasks), [Cloud scheduled tasks](https://code.claude.com/docs/en/routines)
 
 ---
 

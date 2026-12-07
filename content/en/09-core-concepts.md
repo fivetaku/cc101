@@ -62,7 +62,7 @@ Context has a **token limit**. If a conversation gets very long or you load many
 /compact focus on the API changes
 ```
 
-> **Tip**: Put important rules and project info in CLAUDE.md. Claude reads it at the start of every session without consuming your active context budget.
+> **Tip**: Put important rules and project info in CLAUDE.md. It does take up context, but Claude reads it automatically at the start of every session and reloads it after compaction, so it isn't forgotten.
 
 ---
 
@@ -196,7 +196,7 @@ If something goes wrong:
 - With the input box empty, press `Esc` twice or type `/rewind` → the **rewind menu** opens, and you choose the point to return to and the scope (code / conversation / both) to restore
 - Or just tell Claude: "undo what you just did"
 
-> Note: files changed by terminal commands (bash) are not restored by rewind. This is covered in more detail in [17. Useful Features](#17-useful-features).
+> Note: a file changed only by terminal commands (bash), never by Claude's file editing tools, is not restored by rewind. This is covered in more detail in [17. Useful Features](#17-useful-features).
 
 ---
 

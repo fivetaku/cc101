@@ -117,6 +117,8 @@ Select the plugin you want from the list, or specify it by name:
 /plugin install show-me-the-prd
 ```
 
+In a session this doesn't install right away: it opens the plugin's details, where you choose a scope (you in every project = user, all collaborators on this repo = project, you in this repo only = local), and then it installs.
+
 > **Note**: One plugin installs at a time. Repeat for multiple installations.
 
 ### Step 3: Verify Installation
@@ -129,11 +131,13 @@ Or type `/plugin` and navigate to the **Installed tab**.
 
 ### Step 4: Update
 
-When new versions are available, update with:
+When new versions are available, open the plugin on the **Installed tab** in `/plugin` and select **Update now**, or run this in your shell:
 
-```shell
-/plugin update
+```bash
+claude plugin update show-me-the-prd@gptaku-plugins
 ```
+
+To update every plugin from one marketplace, select it on the **Marketplaces tab** and choose **Update marketplace**. There's no command that updates all plugins at once.
 
 > **Note**: Plugins installed from `/plugin` are usually ready to use right away. If you see "Run /reload-plugins to apply" after an update, run `/reload-plugins` or restart Claude Code. Plugins installed with `claude plugin install` in another terminal are now picked up by an open session without `/reload-plugins` (v2.1.337).
 

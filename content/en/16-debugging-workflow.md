@@ -46,9 +46,9 @@ When nothing works and there's no error message — that's the most frustrating.
 > /rewind
 ```
 
-The rewind menu opens: pick a point from the list of prompts you sent during the session, then choose to restore the code, the conversation, or both. If "it worked before but not now," this is the fastest fix. Pressing `Esc` `Esc` (Esc key twice) with an empty input box opens the same menu.
+The rewind menu opens: pick a point from the list of prompts you sent during the session, then choose to restore the code, the conversation, or both. If "it worked before but not now," this is the fastest fix. Pressing `Esc` `Esc` (Esc key twice) with an empty input box, or typing `/undo`, opens the same menu.
 
-> ⚠️ Rewind only undoes what Claude changed with its file-editing tools. Files changed by terminal commands (bash) are not restored.
+> ⚠️ Rewind only restores files Claude edited with its file-editing tools. Files changed only by terminal commands (bash) are not restored.
 
 ### Check what was changed
 

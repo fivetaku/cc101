@@ -27,7 +27,7 @@ These commands launch or control Claude Code from your terminal prompt.
 | `claude` | Start interactive mode | `claude` |
 | `claude "question"` | Start with an initial prompt | `claude "explain this project"` |
 | `claude -p "question"` | Print response and exit (good for scripting) | `claude -p "explain this function"` |
-| `claude -c` | Continue the most recent conversation | `claude -c` |
+| `claude -c` | Continue the most recent conversation in the current directory | `claude -c` |
 | `claude --version` or `claude -v` | Show installed version | `claude -v` |
 | `claude --help` | Show help | `claude --help` |
 | `claude update` | Update to the latest version | `claude update` |
@@ -70,7 +70,7 @@ Type `/` at the prompt inside Claude Code to access built-in commands.
 |---------|-------------|
 | `/help` | Show all available commands. `/help <command>` shows one command's usage (v2.1.326); the lists are searchable (v2.1.336) |
 | `/compact` | Compress the conversation (essential for long sessions!) |
-| `/clear` | Clear conversation history and start fresh |
+| `/clear` | Start a new conversation with empty context. Reopen the previous one with `/resume` |
 | `/usage` | Check session cost + plan usage + activity stats (`/cost` and `/stats` are aliases of this command) |
 | `/model` | Change the AI model |
 | `/permissions` | View and manage tool permissions |
@@ -80,7 +80,7 @@ Type `/` at the prompt inside Claude Code to access built-in commands.
 | `/init` | Generate a CLAUDE.md file for the project |
 | `/doctor` (`/checkup`) | Diagnose setup and suggest fixes; asks before changes. `/doctor prompt-audit` checks CLAUDE.md and other instruction files |
 | `/effort` | Adjust effort (thinking depth). Ultracode is a separate toggle here (Tab, or `/effort ultracode on`, v2.1.284) |
-| `/tasks` | View and manage background work, including scheduled tasks, `/loop`, the goal, and forks (v2.1.329) |
+| `/tasks` (`/bashes`) | View and manage background work, including scheduled tasks, `/loop`, the goal, and forks (v2.1.329) |
 | `/code-review` | Find bugs and CLAUDE.md violations in your branch's changes (v2.1.328) |
 | `/simplify` | Find and apply reuse, simplification, and efficiency cleanups (does not look for bugs) |
 | `/mcp` | Manage MCP server connections. `/mcp reconnect all` retries every failed server at once (v2.1.284) |
@@ -89,10 +89,12 @@ Type `/` at the prompt inside Claude Code to access built-in commands.
 | `/fork <directive>` | Copy this conversation into a separate background session |
 | `/context` | Visualize context-window token usage |
 | `/rename [name]` | Name the current session (resume with `--resume name`) |
+| `/resume [session]` | Resume a conversation by ID or name, or pick one from the list |
+| `/btw [question]` | Ask a side question about the current session without adding it to the conversation |
 | `/feedback` | Send feedback / a bug report to Anthropic (`/bug` is the same command) |
 | `/login` | Log in to Anthropic account |
 | `/logout` | Log out of Anthropic account |
-| `/rewind` | Restore conversation and code to a previous state |
+| `/rewind` (`/checkpoint`, `/undo`) | Restore conversation and code to a previous point, or summarize from a selected message |
 
 ### How to Use Slash Commands
 
@@ -174,17 +176,18 @@ Control Claude Code quickly without leaving the keyboard.
 |----------|-------------|
 | `Ctrl+C` | Cancel the current operation (stop Claude mid-task) |
 | `Ctrl+D` | Exit Claude Code |
-| `Ctrl+L` | Clear the terminal screen (conversation history is kept) |
+| `Ctrl+L` | Redraw the screen (input and conversation history are kept; use when the display is garbled) |
 | `Ctrl+R` | Search through command history |
 | `Ctrl+G` | Open current input in your default text editor |
-| `Ctrl+T` | Toggle the task list |
+| `Ctrl+T` | Toggle Claude's to-do checklist (background work is in `/tasks`) |
 
 ### Input Shortcuts
 
 | Shortcut | Description |
 |----------|-------------|
 | `Shift+Enter` | Insert a newline (for multi-line prompts) |
-| `Option+Enter` (macOS) | Insert a newline (macOS default) |
+| `Option+Enter` (macOS) | Insert a newline (after setting Option as Meta in your terminal) |
+| `Ctrl+J` | Insert a newline (works in any terminal without configuration) |
 | `\` + `Enter` | Insert a newline (works in all terminals) |
 | `↑` / `↓` arrow keys | Navigate command history |
 | `Esc` + `Esc` (double) | Opens the rewind menu — pick a point to restore conversation/code (when the input box is empty) |

@@ -119,6 +119,8 @@ Claude Code 안에서 다음 명령어를 입력하세요:
 /plugin install show-me-the-prd
 ```
 
+세션 안에서는 바로 설치되지 않고 플러그인 상세 화면이 열립니다. 여기서 설치 범위(나만 모든 프로젝트 = user, 이 저장소의 모든 협업자 = project, 나만 이 저장소 = local)를 고르면 설치됩니다.
+
 > **참고**: 플러그인은 한 번에 하나씩 설치됩니다. 여러 개를 설치하려면 반복하세요.
 
 ### 3단계: 설치 확인
@@ -131,11 +133,13 @@ Claude Code 안에서 다음 명령어를 입력하세요:
 
 ### 4단계: 업데이트
 
-새 버전이 나오면 다음 명령어로 업데이트할 수 있습니다:
+새 버전이 나오면 `/plugin`의 <strong>Installed 탭</strong>에서 플러그인을 고르고 <strong>Update now</strong>를 누르거나, 터미널(셸)에서 다음 명령어로 업데이트합니다:
 
-```shell
-/plugin update
+```bash
+claude plugin update show-me-the-prd@gptaku-plugins
 ```
+
+한 마켓플레이스의 플러그인을 한꺼번에 업데이트하려면 <strong>Marketplaces 탭</strong>에서 마켓플레이스를 고르고 <strong>Update marketplace</strong>를 누릅니다. 모든 플러그인을 한 번에 업데이트하는 명령은 없습니다.
 
 > **참고**: `/plugin`에서 설치하면 대부분 바로 쓸 수 있습니다. 업데이트 뒤 "Run /reload-plugins to apply" 안내가 나오면 `/reload-plugins`를 실행하거나 Claude Code를 재시작하세요. 다른 터미널에서 `claude plugin install`로 설치한 플러그인도 열려 있는 세션이 `/reload-plugins` 없이 불러옵니다 (v2.1.337).
 

@@ -23,6 +23,7 @@
 ### Hardware Requirements
 
 - RAM: 4 GB or more
+- Processor: x64 or ARM64
 - Active internet connection required
 
 ### Do I Need Node.js?
@@ -48,6 +49,8 @@ Or, if you use Homebrew:
 ```bash
 brew install --cask claude-code
 ```
+
+> Homebrew's `claude-code` cask tracks the stable channel (about a week behind); `claude-code@latest` tracks the latest channel. Homebrew and WinGet installs do not auto-update.
 
 ### Windows
 
@@ -81,15 +84,17 @@ irm https://claude.ai/install.ps1 | iex
 winget install Anthropic.ClaudeCode
 ```
 
-> On Windows, [Git for Windows](https://git-scm.com/downloads/win) must be installed for local sessions to work.
+> [Git for Windows](https://git-scm.com/downloads/win) is optional but recommended. With it, Claude Code uses Git Bash for the Bash tool; without it, commands run through PowerShell. WSL does not need it.
 
 ### Alpine Linux Additional Packages
 
+Alpine doesn't include `bash` or `curl` by default, so install them before running the install command:
+
 ```bash
-apk add libgcc libstdc++ ripgrep
+apk add bash curl
 ```
 
-You also need the following setting in `settings.json` (without it, file search won't work):
+If file search doesn't work, install the system ripgrep with `apk add ripgrep` and add this to `settings.json`:
 
 ```json
 {
@@ -109,7 +114,7 @@ Once installation is complete, run the following in your terminal:
 claude
 ```
 
-On first launch, **your browser opens automatically to an OAuth login page**. Log in with your Claude.ai account (Pro or Max subscription) and authentication completes automatically.
+On first launch, **your browser opens automatically to an OAuth login page**. Log in with your Claude.ai account (Pro, Max, Ultra, Team, or Enterprise) or a Console account to finish. The free plan does not include Claude Code. If the browser doesn't open, press `c` to copy the login URL and paste it into your browser.
 
 > The first-run theme choice now defaults to **Auto (match terminal)** (v2.1.326). You can just press Enter.
 
@@ -120,6 +125,7 @@ On first launch, **your browser opens automatically to an OAuth login page**. Lo
 ### Credential Security
 
 - **macOS**: API keys and OAuth tokens are stored securely in the **encrypted macOS Keychain**.
+- **Linux/Windows**: stored in `~/.claude/.credentials.json` (mode 0600 on Linux, readable only by you).
 - To re-authenticate: run `claude` and type `/login`
 
 ---
@@ -144,7 +150,7 @@ This command shows your installation type, version, and environment health in on
 
 ## Automatic Updates
 
-Claude Code **updates itself automatically**. It checks for updates at startup, downloads in the background, and applies the new version the next time you launch it.
+A native install of Claude Code **updates itself automatically**. It checks for updates at startup and while running, downloads in the background, and applies the new version the next time you launch it.
 
 To update manually:
 
@@ -175,25 +181,27 @@ Then re-run the installation command.
 
 ### Problem 2: `claude: command not found` after installation
 
-**Cause**: The installation path is not registered in your shell's PATH.
+**Cause**: The installation path (`~/.local/bin`) is not registered in your shell's PATH.
 
 **Fix** (PATH is "the list of directories your terminal searches for programs," and the shell is the program inside the terminal that interprets your commands):
 ```bash
-# Reload your shell config immediately
-source ~/.bashrc
-# Or for zsh users
+# zsh (macOS default): add the install path, then reload
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc
 source ~/.zshrc
+# For bash
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+source ~/.bashrc
 ```
 
 If that does not work, close the terminal completely and reopen it.
 
 ---
 
-### Problem 3: Git not found error on Windows
+### Problem 3: Bash commands don't work on Windows
 
-**Cause**: Local sessions require Git to be installed.
+**Cause**: Without Git for Windows, Claude Code runs commands through PowerShell instead of Bash.
 
-**Fix**: Download and install [Git for Windows](https://git-scm.com/downloads/win), then try again.
+**Fix**: If you need Bash, install [Git for Windows](https://git-scm.com/downloads/win), then try again.
 
 ---
 
