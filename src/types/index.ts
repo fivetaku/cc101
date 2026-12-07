@@ -16,6 +16,8 @@ export interface SectionMeta {
   badge_en?: string
   file_ko: string
   file_en: string
+  /** 이 장과 이어지는 실습 id(practice-NN) */
+  practice?: string[]
 }
 
 // 목차의 실습 항목
