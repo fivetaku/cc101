@@ -1,11 +1,12 @@
 import { Suspense } from 'react'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import { MDXRemote } from 'next-mdx-remote/rsc'
-import remarkGfm from 'remark-gfm'
-import { getSectionMetas, getAllSectionMarkdowns } from '@/lib/content'
+import { getSectionMetas } from '@/lib/content'
 import { PageClient } from '@/components/PageClient'
-import { SectionBlock } from '@/components/SectionBlock'
+import { Hero } from '@/components/Hero'
+import { SectionList } from '@/components/SectionList'
+import { HashRedirect } from '@/components/HashRedirect'
+import { NextPageLink } from '@/components/NextPageLink'
 import type { Lang } from '@/types'
 
 const SUPPORTED_LANGS = ['ko', 'en'] as const
@@ -75,38 +76,14 @@ export default async function Page({ params }: PageProps) {
   const lang = langParam as Lang
 
   const sections = getSectionMetas()
-  const sectionContents = getAllSectionMarkdowns(lang)
+  const advancedIds = sections.filter((s) => s.tier === 'advanced').map((s) => s.id)
 
   return (
     <Suspense fallback={<div className="min-h-screen" />}>
-      <PageClient lang={lang} sections={sections}>
-        {sectionContents.map(({ meta, markdown }) => {
-          const title = lang === 'ko' ? meta.title_ko : meta.title_en
-          const description = lang === 'ko' ? meta.description_ko : meta.description_en
-          const badge = lang === 'ko' ? meta.badge : (meta.badge_en ?? meta.badge)
-
-          return (
-            <SectionBlock
-              key={meta.id}
-              id={meta.id}
-              order={meta.order}
-              tier={meta.tier}
-              title={title}
-              description={description}
-              badge={badge}
-              lang={lang}
-            >
-              <MDXRemote
-                source={markdown}
-                options={{
-                  mdxOptions: {
-                    remarkPlugins: [remarkGfm],
-                  },
-                }}
-              />
-            </SectionBlock>
-          )
-        })}
+      <HashRedirect lang={lang} advancedIds={advancedIds} />
+      <PageClient lang={lang} sections={sections} hero={<Hero lang={lang} />}>
+        <SectionList lang={lang} tier="core" />
+        <NextPageLink href={`/${lang}/advanced`} label={lang === 'ko' ? '다음: 고급 확장 →' : 'Next: Advanced →'} />
       </PageClient>
     </Suspense>
   )

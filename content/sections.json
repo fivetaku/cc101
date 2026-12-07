@@ -4,8 +4,8 @@
     "url": "cc101.axwith.com",
     "description": "Claude Code 한국어 입문 가이드",
     "description_en": "Claude Code Korean Beginner's Guide",
-    "version": "1.4.0",
-    "lastUpdated": "2026-09-23"
+    "version": "1.5.0",
+    "lastUpdated": "2026-12-06"
   },
   "sections": [
     {
@@ -45,7 +45,12 @@
       "description_en": "Claude Code beyond coding — research, documents, data processing, and personal AI workspaces.",
       "icon": "sparkles",
       "file_ko": "ko/02-use-cases.md",
-      "file_en": "en/02-use-cases.md"
+      "file_en": "en/02-use-cases.md",
+      "practice": [
+        "practice-03",
+        "practice-04",
+        "practice-05"
+      ]
     },
     {
       "id": "03-plans-pricing",
@@ -99,7 +104,10 @@
       "description_en": "Learn practical workflows from your first session to writing effective prompts.",
       "icon": "git-branch",
       "file_ko": "ko/06-workflow.md",
-      "file_en": "en/06-workflow.md"
+      "file_en": "en/06-workflow.md",
+      "practice": [
+        "practice-01"
+      ]
     },
     {
       "id": "07-prompt-playbook",
@@ -114,7 +122,11 @@
       "badge": "NEW",
       "badge_en": "NEW",
       "file_ko": "ko/07-prompt-playbook.md",
-      "file_en": "en/07-prompt-playbook.md"
+      "file_en": "en/07-prompt-playbook.md",
+      "practice": [
+        "practice-02",
+        "practice-04"
+      ]
     },
     {
       "id": "08-plugins",
@@ -127,7 +139,12 @@
       "description_en": "Install and use plugins including gptaku_plugins.",
       "icon": "plug",
       "file_ko": "ko/08-plugins.md",
-      "file_en": "en/08-plugins.md"
+      "file_en": "en/08-plugins.md",
+      "practice": [
+        "practice-07",
+        "practice-08",
+        "practice-09"
+      ]
     },
     {
       "id": "09-core-concepts",
@@ -140,7 +157,10 @@
       "description_en": "Understand key concepts: Context, Tools, Permissions, Memory, and Session.",
       "icon": "book-open",
       "file_ko": "ko/09-core-concepts.md",
-      "file_en": "en/09-core-concepts.md"
+      "file_en": "en/09-core-concepts.md",
+      "practice": [
+        "practice-01"
+      ]
     },
     {
       "id": "10-sandbox-auto-mode",
@@ -155,7 +175,10 @@
       "badge": "NEW",
       "badge_en": "NEW",
       "file_ko": "ko/10-sandbox-auto-mode.md",
-      "file_en": "en/10-sandbox-auto-mode.md"
+      "file_en": "en/10-sandbox-auto-mode.md",
+      "practice": [
+        "practice-01"
+      ]
     },
     {
       "id": "11-claude-md",
@@ -168,7 +191,10 @@
       "description_en": "Master CLAUDE.md — Claude's long-term memory system.",
       "icon": "file-text",
       "file_ko": "ko/11-claude-md.md",
-      "file_en": "en/11-claude-md.md"
+      "file_en": "en/11-claude-md.md",
+      "practice": [
+        "practice-06"
+      ]
     },
     {
       "id": "12-commands",
@@ -194,7 +220,10 @@
       "description_en": "From context window basics to /compact, --resume, Plan Mode, and parallel sessions.",
       "icon": "layers",
       "file_ko": "ko/13-session-management.md",
-      "file_en": "en/13-session-management.md"
+      "file_en": "en/13-session-management.md",
+      "practice": [
+        "practice-10"
+      ]
     },
     {
       "id": "14-git-with-teacher",
@@ -272,7 +301,10 @@
       "description_en": "Customize Claude Code with event-driven automation using Hooks.",
       "icon": "zap",
       "file_ko": "ko/19-hooks.md",
-      "file_en": "en/19-hooks.md"
+      "file_en": "en/19-hooks.md",
+      "practice": [
+        "practice-10"
+      ]
     },
     {
       "id": "20-skills",
@@ -285,7 +317,10 @@
       "description_en": "Create Skills to automate repetitive tasks and share them as plugins.",
       "icon": "code",
       "file_ko": "ko/20-skills.md",
-      "file_en": "en/20-skills.md"
+      "file_en": "en/20-skills.md",
+      "practice": [
+        "practice-07"
+      ]
     },
     {
       "id": "21-subagents",
@@ -298,7 +333,10 @@
       "description_en": "Leverage advanced multi-agent systems where multiple Claude agents collaborate.",
       "icon": "users",
       "file_ko": "ko/21-subagents.md",
-      "file_en": "en/21-subagents.md"
+      "file_en": "en/21-subagents.md",
+      "practice": [
+        "practice-08"
+      ]
     },
     {
       "id": "22-workspace-design",
@@ -311,7 +349,12 @@
       "description_en": "Combine CLAUDE.md, Skills, and Hooks to build your personal automated AI office.",
       "icon": "layout",
       "file_ko": "ko/22-workspace-design.md",
-      "file_en": "en/22-workspace-design.md"
+      "file_en": "en/22-workspace-design.md",
+      "practice": [
+        "practice-06",
+        "practice-07",
+        "practice-10"
+      ]
     },
     {
       "id": "23-cost",
@@ -351,6 +394,19 @@
       "icon": "arrow-right",
       "file_ko": "ko/25-next-steps.md",
       "file_en": "en/25-next-steps.md"
+    },
+    {
+      "id": "26-remote-cloud",
+      "order": 26,
+      "tier": "advanced",
+      "slug": "remote-cloud",
+      "title_ko": "어디서든 이어서 — Remote Control·클라우드 세션·데스크톱 앱",
+      "title_en": "Work From Anywhere — Remote Control, Cloud Sessions, Desktop App",
+      "description_ko": "휴대폰에서 이어 보기, 컴퓨터를 꺼도 클라우드에서 돌리기, 터미널 세션을 데스크톱 앱으로 옮기는 법을 배웁니다.",
+      "description_en": "Continue from your phone, keep tasks running in the cloud with your computer off, and move terminal sessions into the desktop app.",
+      "icon": "link",
+      "file_ko": "ko/26-remote-cloud.md",
+      "file_en": "en/26-remote-cloud.md"
     }
   ],
   "tiers": {
@@ -364,9 +420,9 @@
     "advanced": {
       "label_ko": "고급 확장",
       "label_en": "Advanced",
-      "description_ko": "더 강력하게 활용하기 위한 8개 심화 섹션",
-      "description_en": "8 in-depth sections for power users",
-      "count": 8
+      "description_ko": "더 강력하게 활용하기 위한 9개 심화 섹션",
+      "description_en": "9 in-depth sections for power users",
+      "count": 9
     }
   }
 }

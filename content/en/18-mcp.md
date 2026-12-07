@@ -96,6 +96,12 @@ claude mcp add --transport http secure-api https://api.example.com/mcp \
   --header "Authorization: Bearer your-token"
 ```
 
+> 💡 To keep tokens off the command line, put the server's JSON in a file and pipe it in on standard input (v2.1.327). Run this in a regular terminal, not inside a Claude Code session.
+>
+> ```bash
+> cat server.json | claude mcp add-json <name> -
+> ```
+
 ### Option 2: Local stdio server
 
 Runs as a local process on your machine. Ideal for tools that need direct system access or custom scripts.
@@ -120,6 +126,12 @@ claude mcp get github
 
 # Remove a server
 claude mcp remove github
+
+# Import servers you set up in Claude Desktop (macOS and WSL)
+claude mcp add-from-claude-desktop
+
+# Sign in to a server's OAuth from your terminal, without opening a session
+claude mcp login sentry
 
 # Check server status inside Claude Code
 /mcp
@@ -184,11 +196,21 @@ claude mcp add --transport http sentry https://mcp.sentry.dev/mcp
 
 ## Official Claude Code connectors
 
-If you sign into Claude Code with a Claude.ai account, any MCP servers configured at [claude.ai/customize/connectors](https://claude.ai/customize/connectors) are automatically available in Claude Code.
+If you sign into Claude Code with a Claude.ai account, any MCP servers (connectors, such as Slack) configured at [claude.ai/customize/connectors](https://claude.ai/customize/connectors) are automatically available in Claude Code.
 
-Officially supported connectors include:
-- **Slack**: read and write channel messages
-- **Google Chrome**: browser automation (Playwright-based)
+Connectors load only when you're signed in with a claude.ai subscription. If you use `ANTHROPIC_API_KEY`, a `claude setup-token` token, or a third-party provider such as Amazon Bedrock, they won't appear. Run `/status` to check how you're signed in.
+
+Browser automation is not a connector: it comes from the **Claude in Chrome** extension. Install it, then start with `claude --chrome` or run `/chrome` in a session. It needs a paid plan (Pro, Max, Ultra, Team, or Enterprise) and a `/login` sign-in.
+
+You can also add a remote MCP server to your claude.ai account as a connector straight from the terminal (v2.1.330 on paid Pro, Max, or Ultra plans; v2.1.332 or later on Team or Enterprise). claude.ai opens in your browser to finish connecting. The connector lives on your claude.ai account, so your Claude Code configuration doesn't change.
+
+```bash
+claude mcp add --web notion https://mcp.notion.com/mcp
+```
+
+When it's connected, run `/reload-plugins` in an open session or start a new one to load its tools. You can't remove a connector added this way with `claude mcp remove`; remove it in your claude.ai connector settings.
+
+If a connector accepts files, you can send one from your computer by naming it, for example "Attach ./reports/q3-summary.pdf to the ticket I opened today" (beta, v2.1.333 or later).
 
 ---
 
@@ -212,12 +234,24 @@ Authentication tokens are stored securely and refresh automatically.
 
 ## Using MCP prompts as slash commands
 
-When an MCP server exposes prompts, you can run them directly as `/mcp__servername__promptname`:
+When an MCP server exposes prompts, they show in the `/` menu as `/servername:promptname (MCP)`. Typing `/mcp__servername__promptname` also runs them:
 
 ```
 > /mcp__github__list_prs
 > /mcp__github__pr_review 456
-> /mcp__jira__create_issue "Login bug" high
+> /mcp__jira__create_issue login-bug high
+```
+
+Arguments are split on spaces, so keep each argument free of spaces.
+
+---
+
+## Skills from MCP servers (beta)
+
+An MCP server can provide [skills](#20-skills) alongside its tools (v2.1.331, public beta). They show in the `/` menu or `/skills` as `server:skill`; ask Claude to use one, or type its name as a command.
+
+```
+> /docs:pdf report.pdf
 ```
 
 ---
@@ -243,6 +277,8 @@ Type `@` in your prompt to see all available resources from connected servers.
 - Servers that fetch external content are particularly risky — they can expose you to **prompt injection attacks**
 - A registry listing is not a security guarantee. Verify the publisher, permissions, and data handling yourself
 - Always review the source code of third-party servers before installing
+- To allow all of one server's tools, write the permission rule as `mcp__server-name__*` with the server's whole name (v2.1.299). `mcp__a` no longer allows a different server such as `a__b`
+- In deny and ask rules, though, `mcp__a` still covers the tools of an `a__b` server too. To block only one server, list its tools one by one
 
 ```bash
 # Project-scoped servers prompt teammates for approval before use

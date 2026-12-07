@@ -193,11 +193,18 @@ export function Hero({ lang }: HeroProps) {
         {/* CTA */}
         <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
           <a
-            href="#01-what-is-cc"
-            onClick={() => trackCtaClick({ cta_id: 'start_guide', destination: '#01-what-is-cc', lang })}
+            href={`/${lang}#00-before-you-start`}
+            onClick={() => trackCtaClick({ cta_id: 'start_guide', destination: `/${lang}#00-before-you-start`, lang })}
             className="min-w-[10rem] rounded-lg bg-orange-500 px-6 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-orange-400"
           >
             {ko ? '가이드 시작 →' : 'Start Guide →'}
+          </a>
+          <a
+            href={`/${lang}/practice`}
+            onClick={() => trackCtaClick({ cta_id: 'practice', destination: `/${lang}/practice`, lang })}
+            className="min-w-[10rem] rounded-lg border border-orange-500 px-6 py-3 text-center text-sm font-semibold text-orange-600 transition-colors hover:bg-orange-500 hover:text-white dark:text-orange-400"
+          >
+            {ko ? '실습 코스' : 'Practice'}
           </a>
           <a
             href="https://code.claude.com/docs/en/overview"
@@ -213,7 +220,7 @@ export function Hero({ lang }: HeroProps) {
         {/* Stats */}
         <div className="mt-12 flex flex-wrap items-center justify-center gap-8 text-sm text-zinc-400 dark:text-zinc-500">
           <div className="flex items-center gap-2">
-            <span className="text-orange-500 dark:text-orange-400">26</span>
+            <span className="text-orange-500 dark:text-orange-400">27</span>
             <span>{ko ? '섹션' : 'Sections'}</span>
           </div>
           <div className="flex items-center gap-2">

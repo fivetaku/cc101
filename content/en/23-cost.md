@@ -10,10 +10,10 @@ Claude Code has two main pricing models:
 
 | Type | Model | Details |
 |------|-------|---------|
-| **Claude.ai Pro / Max** | Flat-rate subscription | Fixed monthly fee, no separate API costs |
+| **Claude.ai Pro / Max / Ultra** | Flat-rate subscription | Fixed monthly fee, no separate API costs |
 | **Anthropic API** | Pay-as-you-go | Charges based on tokens consumed |
 
-**Claude.ai Pro/Max subscribers** have Claude Code usage included in their subscription — no additional API charges. The number shown by `/cost` is intended for API users, so subscribers can treat it as informational only.
+**Claude.ai Pro/Max/Ultra subscribers** have Claude Code usage included in their subscription — no additional API charges. The Session block in `/usage` (`/cost` is now an alias of `/usage`) is intended for API users, so subscribers can treat it as informational only.
 
 **API users** are charged based on usage. According to official documentation, the average cost is about $13 per developer per active day ($150–250/month), with 90% of users staying under $30 per day.
 
@@ -71,7 +71,9 @@ You can also set compaction behavior in advance in your CLAUDE.md (the snippet b
 When you are using compact, please focus on test output and code changes
 ```
 
-> **Also useful**: `/clear` resets context entirely. Great when switching to a completely different task.
+> **Also useful**: `/clear` resets context entirely. Great when switching to a completely different task. `/compact` reads the whole conversation it summarizes, so compacting a large context is itself a large request, while `/clear` costs nothing. Run `/context` to see what's filling your context.
+>
+> Your first message after a long break misses the expired cache and reprocesses your full context. After a long break, starting fresh with `/clear` can be cheaper than continuing.
 
 ---
 
@@ -120,7 +122,7 @@ claude --model haiku
 
 ### Tip 4: Use Fast Mode Wisely
 
-The `/fast` command enables Fast Mode, making Opus models (Opus 5.5 by default; Opus 5 and 4.8 also supported) respond up to ~2.5x faster.
+The `/fast` command enables Fast Mode, making the model respond up to ~2.5x faster. On the Anthropic API it supports Fable 5.2, Opus 5.5 (the default), and Opus 5, which is in research preview. Fast mode on Opus 4.8 was removed on November 30, 2026 (v2.1.316).
 
 ```
 /fast
@@ -128,13 +130,15 @@ The `/fast` command enables Fast Mode, making Opus models (Opus 5.5 by default; 
 
 However, Fast Mode has **higher per-token pricing**. Use it when speed matters (rapid iteration, live debugging) and turn it off for long autonomous tasks where latency is less critical.
 
-> **Note**: Fast Mode is billed as extra usage and is not included in your subscription's standard rate limits.
+> **Note**: On subscription plans, Fast Mode is not included in your plan's rate limits and is billed only from **usage credits**. Turn usage credits on first with `/usage-credits` (previously `/extra-usage`); fast mode draws from them even if you have plan usage left.
+>
+> The first time you turn it on mid-conversation, you pay the uncached fast mode input price for the entire conversation so far. If you'll use it, enable it at the start of a session.
 
 ---
 
 ### Tip 5: Check Regularly with `/usage`
 
-Check the current session's token usage and your plan limits (`/cost` and `/stats` are aliases that open the same view):
+Check the current session's token usage and your plan limits (`/cost` and `/stats` are aliases that open the same view). The Session block is intended for API users:
 
 ```
 /usage
@@ -142,13 +146,16 @@ Check the current session's token usage and your plan limits (`/cost` and `/stat
 
 Example output (session block):
 ```
-Total cost:            $0.55
-Total duration (API):  6m 19.7s
-Total duration (wall): 6h 33m 10.2s
+Estimated cost:        $0.55
+Total duration (API):  6m 20s
+Total duration (wall): 6h 33m 10s
 Total code changes:    0 lines added, 0 lines removed
+Usage by model:
+   claude-sonnet-4-6:  1.2k input, 5.3k output, 940.0k cache read, 50.0k cache write ($0.55)
+Prompt cache (main):   14 requests · 91% of input tokens from cache · 2 misses (last 6m 10s ago, 310.2k tokens re-cached) · 1 expected rebuild (compaction or tool-result clearing) · warm (1h TTL, last activity 40s ago)
 ```
 
-Subscribers should treat the session cost at the top as informational and read the **plan usage bars and activity stats** on the same screen instead. It also breaks down usage by skill, sub-agent, plugin, and MCP server.
+Subscribers should treat the session cost at the top as informational and read the **plan usage bars and activity stats** on the same screen instead. In fullscreen mode, subscribers see plan limit bars before the session cost (v2.1.326). Each warning names its source with a one-line fix, and pressing `f` applies the fixes (v2.1.305). It also breaks down usage by skill, sub-agent, plugin, and MCP server.
 
 Set up a status line and you can watch cost and context usage in real time, like this:
 
@@ -162,9 +169,9 @@ Set up a status line and you can watch cost and context usage in real time, like
 
 ### Tip 6: Put CLAUDE.md on a Diet
 
-CLAUDE.md is read by Claude on **every response**. The longer it is, the more tokens it costs each time.
+CLAUDE.md is **loaded into context at session start**. Its tokens stay there even when you're doing unrelated work, so the longer it is, the more it costs.
 
-**Real impact**: trimming a bloated CLAUDE.md (~19,000 tokens) down to a core-only version (~9,000 tokens) can nearly halve the cost of the same task.
+**Official tip**: keep CLAUDE.md under about 200 lines with only the essentials, and move instructions for specific workflows (like PR reviews or database migrations) into Skills, which load only when invoked.
 
 **What to cut**
 
@@ -239,14 +246,15 @@ Claude Code has **extended thinking** (thinking deeply before answering) on by d
 
 ## The Advantage of Claude.ai Max
 
-Claude.ai Pro and Max subscribers can use Claude Code **without pay-as-you-go API charges**.
+Claude.ai Pro, Max, and Ultra subscribers can use Claude Code **without pay-as-you-go API charges**.
 
 - Claude Code usage is included in the monthly subscription
 - No API key required
 - Freedom to experiment without watching per-token costs
-- Max plan includes higher usage limits
+- Max and Ultra plans include higher usage limits
+- Usage is managed by a 5-hour limit and a weekly limit; Fable has its own weekly limit (v2.1.312)
 
-> **Note**: Fast Mode and usage beyond the 1M-token context window may be billed as extra usage even on subscription plans.
+> **Note**: Fast Mode and usage beyond the 1M-token context window may be billed from usage credits even on subscription plans.
 
 ---
 
@@ -279,17 +287,17 @@ For teams using the API:
 
 ## Current models and standard API rates
 
-**Checked September 23, 2026. USD per million input/output tokens, separate from subscriptions; excludes caching and batch discounts.**
+**Checked December 6, 2026. USD per million input/output tokens, separate from subscriptions; excludes caching and batch discounts.**
 
 | Model | Anthropic API ID | Input | Output |
 |---|---|---:|---:|
 | Opus 5.5 | `claude-opus-5-5` | $4 | $20 |
-| Sonnet 5 | `claude-sonnet-5` | $2 | $10 |
-| Fable 5.1 | `claude-fable-5-1` | $10 | $50 |
-| Haiku 4.5 | `claude-haiku-4-5-20251001` | $1 | $5 |
+| Sonnet 5.5 | `claude-sonnet-5-5` | $2 | $10 |
+| Fable 5.2 | `claude-fable-5-2` | $8 | $40 |
+| Haiku 5.5 | `claude-haiku-5-5` | $0.10 | $0.50 |
 
-Opus 5.5 is the Anthropic-account default from v2.1.280. Alias resolution varies by provider and settings; check `/status`. Opus 5.5 Fast Mode costs $8/$40 and draws from usage credits, not included subscription limits. Fast Mode remains a research preview.
+Sonnet 5.5 (v2.1.284), Haiku 5.5 (v2.1.293), and Fable 5.2 (v2.1.321) are the default Sonnet, Haiku, and Fable models on the Anthropic API. Haiku 5.5 costs $0.50/$2.50 for prompts over 100K tokens. Sonnet 5.5 cache reads cost $0.10 per million tokens (v2.1.296). Opus 5.5 is the Anthropic-account default from v2.1.280. Alias resolution varies by provider and settings; check `/status`. Opus 5.5 Fast Mode costs $8/$40 and Fable 5.2 Fast Mode costs $16/$80 on the API; both draw from usage credits, not included subscription limits. The research preview label was removed from Fast Mode on Opus 5.5 (v2.1.304).
 
-`/effort` offers `low`, `medium`, `high`, `xhigh`, and `max` on supported models. Opus 5.5 defaults to `medium` and cannot disable thinking. `ultracode` is a Claude Code orchestration option combining `xhigh` and workflows, not a separate API reasoning level. It can increase parallel work and costs; beginners do not need to enable it.
+`/effort` offers `low`, `medium`, `high`, `xhigh`, and `max` on supported models. Opus 5.5, Sonnet 5.5, Haiku 5.5, and Fable 5.2 default to `medium`, and thinking can't be turned off on Opus 5.5, Sonnet 5.5, Haiku 5.5, or the Fable models. `ultracode` is a Claude Code setting, not a model reasoning level: with it on, Claude runs dynamic workflows for substantive tasks at whichever effort level the session runs at (`claude --effort ultracode` starts at `xhigh` with it on). It can increase parallel work and costs; beginners do not need to enable it.
 
-Sources: [Models](https://platform.claude.com/docs/en/about-claude/models/overview), [Pricing](https://platform.claude.com/docs/en/about-claude/pricing), [Model configuration](https://code.claude.com/docs/en/model-config), [Fast mode](https://code.claude.com/docs/en/fast-mode)
+Sources: [Models](https://platform.claude.com/docs/en/about-claude/models/overview), [Pricing](https://platform.claude.com/docs/en/about-claude/pricing), [Model configuration](https://code.claude.com/docs/en/model-config), [Fast mode](https://code.claude.com/docs/en/fast-mode), [Costs](https://code.claude.com/docs/en/costs)

@@ -84,7 +84,7 @@ Claude Code doesn't just talk — it uses **tools** to take real actions.
 
 Claude Code is powerful, so you have full control over **what it's allowed to do**.
 
-Reading files is allowed by default, but editing files or running shell commands requires your approval.
+Reading files is allowed by default. Whether file edits and shell commands ask every time depends on the permission mode. If you haven't set one, the terminal and VS Code start in Auto mode, where actions the classifier judges safe run without asking (v2.1.284).
 
 There are three permission rule types:
 
@@ -149,19 +149,20 @@ Before modifying files or running commands, it checks that the action is what yo
 
 ## 4 Permission Modes Every Beginner Should Know
 
-Press `Shift+Tab` to cycle through permission modes.
+Press `Shift+Tab` to cycle through permission modes. With no mode set, sessions **start in Auto**; if Auto isn't available, they start in Manual.
 
 | Mode | Behavior | Best For |
 |------|----------|----------|
 | **Manual (`default`)** | Asks before file edits and shell commands | When you're new or working on critical tasks |
-| **Auto-Accept** | Automatically accepts file edits; still asks for shell commands | When you want to move faster on coding tasks |
-| **Auto** | A classifier reviews actions; some actions still require consent | Default starting mode for new Pro, Max, and Team sessions |
+| **Accept edits** | Automatically accepts file edits; still asks for shell commands | When you want to move faster on coding tasks |
+| **Auto** | A classifier reviews actions; some actions still require consent | Default starting mode for terminal and VS Code sessions with no mode set |
 | **Plan Mode** | Read-only — analyzes but never modifies anything | When you want to review the plan before committing |
 
 ### How to Switch Modes
 
 ```
 # Press Shift+Tab in the terminal to cycle through modes:
+# From Auto, the first press goes to Manual, then Manual → Accept edits → Plan
 # Available modes depend on model, account, and administrator settings
 
 # Or enter Plan Mode directly
@@ -176,14 +177,14 @@ Press `Shift+Tab` to cycle through permission modes.
 Manual mode:
   → Asks "Can I modify this file?" before each file edit
 
-Auto-Accept mode:
+Accept edits mode:
   → Edits files automatically; still asks before running git commit
 
 Plan mode:
   → Shows "I plan to remove line 42 in src/utils.js" — but makes no actual changes
 ```
 
-> **Recommendation**: Start with **Manual mode** to observe what Claude does. Switch to **Auto-Accept** once you're comfortable with how it works.
+> **Recommendation**: Sessions start in Auto, but at first switch to **Manual mode** with `Shift+Tab` to observe what Claude does. Move to **Accept edits** or **Auto** once you're comfortable. To always start in Manual, set `permissions.defaultMode` to `"default"` in `settings.json`.
 
 ---
 
@@ -205,4 +206,4 @@ Next, learn about sandboxing and Auto Mode. CLAUDE.md follows in Section 11.
 
 → **[11. Mastering CLAUDE.md](#11-claude-md)**
 
-Auto and Auto-Accept are different: Auto uses a classifier; Auto-Accept automatically allows file edits. Haiku does not support Auto. See [official permission modes](https://code.claude.com/docs/en/permission-modes).
+Auto and Accept edits are different: Auto uses a classifier; Accept edits automatically allows file edits. VS Code's "Edit automatically" is now called "Accept edits", as in the desktop app and the terminal (v2.1.335). Older models such as Haiku 4.5 do not support Auto. See [official permission modes](https://code.claude.com/docs/en/permission-modes).

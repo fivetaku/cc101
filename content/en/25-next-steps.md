@@ -31,7 +31,7 @@ This isn't just learning a new tool. You've picked up a new way of developing so
 ```
 ✅ Install & authenticate Claude Code
 ✅ Write a CLAUDE.md file
-✅ Core commands (/help, /cost, /compact, /model)
+✅ Core commands (/help, /usage, /compact, /model)
 ✅ Read files, edit code, run tests
 ✅ Basic plugin usage
 ```

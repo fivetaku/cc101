@@ -32,6 +32,14 @@
 
 > 긴 설명을 타이핑하기 귀찮을 때 특히 유용합니다.
 
+### 지운 프롬프트 되살리기
+
+입력하던 프롬프트를 **Ctrl+C**로 지웠다면, 빈 입력창에서 **Up(↑)** 키를 누르면 붙여넣은 텍스트·이미지까지 그대로 돌아옵니다 (v2.1.288).
+
+### 기다리는 메시지 바로 보내기 (send now)
+
+Claude가 일하는 중에 입력한 메시지는 대기열에 들어갑니다. **Ctrl+Enter**(또는 Ctrl+X Ctrl+S)로 바로 보내면, 실행 중인 도구는 취소되지 않고 백그라운드로 옮겨져 계속 돌아갑니다 (v2.1.281).
+
 ---
 
 ## 실수 복구
@@ -83,7 +91,7 @@ Claude가 작업 중 중요한 정보를 자동으로 기억합니다.
 - 기본적으로 활성화되어 있음 (별도 설정 불필요)
 - `/effort high` — 어려운 문제에 깊이 생각 (느리지만 정확)
 - `/effort low` — 간단한 질문에 빠르게 응답
-- 프롬프트에 "ultrathink"를 넣으면 해당 턴만 더 깊이 생각하도록 요청하는 효과
+- 프롬프트에 `ultrathink`를 넣으면 그 턴만 xhigh effort로 실행 (v2.1.311). Claude가 일하는 중에 입력하면 그 턴의 남은 부분부터 올라갑니다
 
 ---
 
@@ -136,7 +144,15 @@ git 작업이 많다면 브랜치·변경 상태를 함께 띄울 수도 있습�
 
 **Computer Use** — 화면을 보고 마우스·키보드를 조작합니다. **CLI는 macOS의 Research Preview로 Pro·Max의 대화형 세션에서 지원**하며, Team·Enterprise나 `-p` 자동화에는 사용할 수 없습니다. Desktop은 별도의 macOS·Windows 기능이므로 설정과 권한을 따로 확인하세요. 앱별 동의를 검토하고 민감한 창은 닫아두세요. [공식 문서](https://code.claude.com/docs/en/computer-use)
 
-**Remote Control** — 터미널에서 시작한 작업을 폰이나 다른 기기에서 이어할 수 있습니다. QR 코드 스캔으로 연결합니다.
+**Remote Control** — 터미널에서 시작한 작업을 폰이나 다른 기기에서 이어할 수 있습니다. 자세한 내용은 [26. 원격·클라우드](#26-remote-cloud)에서 다룹니다.
+
+**파일 경로 클릭해 보기** — 전체 화면 모드에서 답변이나 도구 줄의 파일 경로를 클릭하면 채팅 옆에 그 파일이 해당 줄 위치로 열립니다 (v2.1.335). git 저장소 안, 창 너비 110칸 이상에서 동작하며 VS Code 안에서는 해당하지 않습니다.
+
+**차트 (easel)** — 차트를 그려 달라고 하면 그려 주는 내장 mod입니다 (v2.1.330). macOS·Linux의 Pro·Max에서(가능한 곳에서는 Team·Enterprise도) 쓸 수 있고, 자동 차트는 `/config`에서 끌 수 있습니다.
+
+**웹 검색 한도** — 대화형 세션의 WebSearch는 시간당 100회씩 다시 채워집니다 (v2.1.290). 예전처럼 200회를 쓰면 끝나는 방식이 아닙니다.
+
+**Code Mode** — Claude가 JavaScript를 작성해 도구를 호출하는 실험 기능으로, 직접 켜야 동작합니다 (v2.1.323). [공식 문서](https://code.claude.com/docs/en/code-mode)
 
 **Chrome 연동** — Claude가 Chrome 브라우저를 직접 제어합니다. 웹 테스트, 데이터 추출, 폼 자동 입력에 유용합니다.
 
@@ -145,6 +161,6 @@ git 작업이 많다면 브랜치·변경 상태를 함께 띄울 수도 있습�
 **이미지 생성 (/pumasi:image)** — gptaku의 품앗이 플러그인을 설치했다면, `/pumasi:image 발표용 썸네일 만들어줘`처럼 터미널에서 바로 이미지를 생성할 수 있습니다 (Codex 이미지 생성 연동).
 
 
-**Desktop 작업 공간** — 내장 Browser에서 로컬 앱과 외부 사이트를 확인하고, diff·터미널 패널을 별도 창으로 분리할 수 있습니다(해당 레이아웃은 Desktop v1.2581.0 이상). 개인 브라우저와 로그인 프로필은 별개입니다. Desktop의 `/resume`으로 CLI 세션을 찾거나, 구독 로그인된 CLI에서 `/desktop`으로 넘길 수 있습니다(macOS·x64 Windows). [Desktop 문서](https://code.claude.com/docs/en/desktop)
+**Desktop 작업 공간** — 내장 Browser에서 로컬 앱과 외부 사이트를 확인하고, diff·터미널 패널을 별도 창으로 분리할 수 있습니다(해당 레이아웃은 Desktop v1.2581.0 이상). 개인 브라우저와 로그인 프로필은 별개입니다. Desktop의 `/resume`으로 CLI 세션을 찾거나, 구독 로그인된 CLI에서 `/desktop`으로 넘길 수 있습니다(macOS·Windows, v2.1.335부터 Linux도 지원). [Desktop 문서](https://code.claude.com/docs/en/desktop)
 
 > Artifacts는 외부 서비스에 결과를 올리는 기능입니다. 생성·공유 전에 공개 범위와 민감정보 포함 여부를 확인하세요.

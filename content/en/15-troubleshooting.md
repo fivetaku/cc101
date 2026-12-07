@@ -2,6 +2,8 @@
 
 > Ten problems beginners run into most often, in Q&A format — with clear solutions for each.
 
+> Note: Most warnings, errors and notices in the conversation start with a ∷ mark, so they are easier to tell apart from Claude's replies (v2.1.337).
+
 ---
 
 ## Q1. "command not found: claude"
@@ -50,7 +52,7 @@ Then run `source ~/.zshrc` (or open a new terminal).
 claude doctor
 ```
 
-This diagnoses common installation problems automatically.
+This diagnoses common installation problems automatically. It also has an API connectivity section that reports whether the API can be reached, with the HTTP status or the error (v2.1.331).
 
 ---
 
@@ -86,6 +88,8 @@ claude
 # Inside Claude Code
 > /doctor
 ```
+
+If a setting doesn't seem to take effect, also check `/status`. It lists broken agent, skill, command and output style files, keybinding errors, an unavailable sandbox, ignored permission settings, and hook matchers that never match (v2.1.327).
 
 **Full reset (last resort)**
 
@@ -207,6 +211,8 @@ or:
 
 This restores both the conversation and the code to the previous state.
 
+> Note: Files changed by Bash commands such as `sed -i` are not restored by `/rewind` (v2.1.309). Use git recovery below in that case.
+
 **Option 2: Recover with git**
 
 ```bash
@@ -281,10 +287,10 @@ Claude asks for approval every time it tries to edit a file or run a command.
 
 In the permissions UI, set specific tools to Always Allow.
 
-**Option 2: Enable Auto-Accept Edits for the session**
+**Option 2: Enable Accept edits for the session**
 
 ```
-Press Shift+Tab to cycle to Auto-Accept Edit Mode
+Press Shift+Tab to cycle to Accept edits mode
 ```
 
 File edits are automatically approved for the duration of the session.
@@ -293,9 +299,10 @@ File edits are automatically approved for the duration of the session.
 
 | Mode | Description | When to use |
 |------|-------------|-------------|
-| Default | Prompts on first use of each tool | Everyday use |
+| Auto | Safe actions run automatically, risky ones ask (sessions start here when no mode is set) | Everyday use |
+| Manual | Prompts on first use of each tool | When you want to check each step |
 | Plan Mode | Read-only — no file edits | Safe exploration |
-| Auto-Accept | File edits auto-approved | Trusted workflows |
+| Accept edits | File edits auto-approved | Trusted workflows |
 | bypassPermissions | Skips all checks | Isolated containers only |
 
 **About `--dangerously-skip-permissions`**

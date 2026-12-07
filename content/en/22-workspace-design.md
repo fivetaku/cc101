@@ -192,6 +192,31 @@ If you're doing the same task 3+ times, make it a Skill.
 
 ---
 
+## Where CLAUDE.md and Settings Files Live
+
+**CLAUDE.md (instructions you write)** — loaded into context at session start.
+
+| Location | Purpose |
+|----------|---------|
+| `~/.claude/CLAUDE.md` | Your personal rules for every project |
+| `./CLAUDE.md` | Project rules shared with your team (committed to git) |
+| `./CLAUDE.local.md` | Your personal rules for this project. Add it to `.gitignore` yourself |
+| `.claude/rules/*.md` | Rules split by topic. With `paths:`, a rule loads only when Claude works with matching files |
+
+Create a first CLAUDE.md with `/init` and edit it with `/memory`. In a repository with only an `AGENTS.md` and no CLAUDE.md, Claude reads that file instead.
+
+**Auto memory (notes Claude writes)** — separate from CLAUDE.md, Claude records your corrections and preferences in `MEMORY.md` itself. Only the first 200 lines (up to 25KB) load each session; toggle it in `/memory`.
+
+**Settings files** — when the same key appears in several places, the higher level wins.
+
+1. Managed settings (deployed by your organization) > 2. `--settings` flag > 3. `.claude/settings.local.json` (just you) > 4. `.claude/settings.json` (shared with team) > 5. `~/.claude/settings.json` (your global)
+
+List settings like `permissions.allow` merge instead of overriding. To see which files are in effect, check the `Setting sources` line in `/status`.
+
+Sources: [Memory](https://code.claude.com/docs/en/memory), [Settings](https://code.claude.com/docs/en/settings)
+
+---
+
 ## Combining with MCP
 
 Connecting MCP to your workspace makes it dramatically more powerful:

@@ -18,12 +18,15 @@
 |------|----------|-----------------|-------------|
 | `/loop` | 현재 로컬 세션 | 세션이 실행 중이어야 함 | 작업 중 주기적 상태 확인 |
 | Desktop 예약 작업 | 내 컴퓨터 | 컴퓨터와 Desktop이 켜져 있어야 함 | 로컬 파일을 읽는 정기 보고서 |
-| 클라우드 Routines (`/schedule`) | 기본적으로 Anthropic 클라우드 | 내 컴퓨터가 꺼져 있어도 실행 | 연결된 저장소의 정기 작업 |
+| 클라우드 예약 작업 (`/schedule`) | 기본적으로 Anthropic 클라우드 | 내 컴퓨터가 꺼져 있어도 실행 | 연결된 저장소의 정기 작업 |
 
-- `/loop`와 Desktop은 최소 1분 간격, 클라우드 일정은 최소 1시간 간격입니다. 실행 지연이 있을 수 있으므로 정확한 시각을 보장하는 타이머로 쓰지 마세요.
-- `/loop`의 반복 작업은 7일 후 만료됩니다. 현재 공식 CLI 문서는 만료되지 않은 고정 일정이 `--resume`/`--continue`로 복원된다고 안내하지만, 버전·하네스에 따라 다릅니다. 동적 루프와 백그라운드 프로세스까지 복원되는 것은 아닙니다.
+- `/loop`는 최소 1분 간격입니다. Desktop 예약 작업은 Claude에게 대화로 맡기면 1분까지 되지만, 입력 양식으로 만들면 최소 1시간입니다. 클라우드 일정은 최소 1시간 간격입니다. 실행 지연이 있을 수 있으므로 정확한 시각을 보장하는 타이머로 쓰지 마세요.
+- 반복 예약 작업과 `/loop`는 세션이 계속 실행 중이면 최대 30일까지 돌고, 끝날 때 알려 줍니다(v2.1.330, 이전 버전에서 만든 작업은 7일). 현재 공식 CLI 문서는 만료되지 않은 고정 일정이 `--resume`/`--continue`로 복원된다고 안내하지만, 버전·하네스에 따라 다릅니다. 동적 루프와 백그라운드 프로세스까지 복원되는 것은 아닙니다.
 - Desktop과 클라우드 일정은 대화보다 오래 유지됩니다. 클라우드는 보통 새 저장소 복제본에서 실행하므로 내 로컬 미커밋 파일에 접근하지 않습니다.
-- Routines는 Research Preview입니다. 자격·사용량·권한을 확인하고, 발송·배포·유료 API는 별도로 승인하세요.
+- 시간 간격 없이 Claude가 속도를 정하는 `/loop`는 다음 실행을 예약하지 않고 턴이 끝나면 종료됩니다(v2.1.319). `CLAUDE_CODE_LOOP_KEEPALIVE=1`을 설정하면 이렇게 끝난 루프를 약 20분 뒤 한 번 더 실행합니다(계속 깨우는 것은 아닙니다).
+- 예약 작업과 `/loop`는 `allowed-tools`나 hooks가 있는 스킬을 실행하기 전에 확인을 받습니다(v2.1.325). 사람 없이 돌리려면 `permissions.allow`에 `Skill(스킬이름)`을 추가하세요.
+- 웹(claude.ai/code)의 새 예약 작업 창에서 빈도로 One-time(한 번만)과 Custom(cron 일정)도 고를 수 있습니다(v2.1.334).
+- 클라우드 예약 작업은 예전에 Routines라고 불렸습니다. 이제 이름이 "cloud scheduled task"로 통일됐고(v2.1.332), `/routines` 명령도 그대로 작동합니다. Research Preview입니다. 자격·사용량·권한을 확인하고, 발송·배포·유료 API는 별도로 승인하세요.
 
 [공식 예약 작업 비교](https://code.claude.com/docs/en/scheduled-tasks)
 
@@ -35,7 +38,7 @@
 
 > **Headless = 사람 없이 자동 실행**
 
-공식 문서에서는 <strong>비대화형(non-interactive) 모드</strong>라고 부릅니다. 이 방식을 프로그래밍 언어(Python·TypeScript)에서 쓸 수 있게 확장한 것이 <strong>Claude Agent SDK</strong>입니다. `-p` 플래그와 모든 CLI 옵션은 동일하게 작동합니다.
+공식 문서에서는 <strong>비대화형(non-interactive) 모드</strong>라고 부릅니다. 이 방식을 프로그래밍 언어(Python·TypeScript)에서 쓸 수 있게 확장한 것이 <strong>Claude Agent SDK</strong>입니다. `-p` 플래그와 대부분의 CLI 옵션을 그대로 쓰지만, 모든 옵션이 `-p`와 함께 되는 것은 아닙니다(예: `--bg`는 오류로 거부). 스크립트·CI에서는 hooks·스킬·MCP·CLAUDE.md 자동 로딩을 건너뛰는 `--bare`를 권장하고, `--max-budget-usd 5.00`처럼 비용 상한을 걸 수 있습니다(`-p` 전용).
 
 ---
 
@@ -165,7 +168,7 @@ Claude Code 터미널에서 다음 명령어를 실행하면 설정을 자동으
 
 1. **Claude GitHub 앱 설치**: [github.com/apps/claude](https://github.com/apps/claude)에서 저장소에 앱을 설치합니다.
 
-2. **API 키 등록**: 저장소 Settings → Secrets에 `ANTHROPIC_API_KEY`를 추가합니다.
+2. **인증 시크릿 등록**: 저장소 Settings → Secrets에 `ANTHROPIC_API_KEY`(API 키)를 추가합니다. Claude 구독(Pro·Max 등)을 쓴다면 로컬에서 `claude setup-token`으로 만든 토큰을 `CLAUDE_CODE_OAUTH_TOKEN`으로 등록하고, 워크플로에서는 `anthropic_api_key` 대신 `claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}`을 씁니다.
 
 3. **워크플로우 파일 추가**: `.github/workflows/` 폴더에 YAML 파일을 만듭니다.
 
@@ -186,7 +189,16 @@ on:
 jobs:
   claude:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      id-token: write
+      actions: read
     steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
       - uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -213,13 +225,25 @@ on:
 jobs:
   review:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+      id-token: write
     steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
       - uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
-          prompt: "/review"
-          claude_args: "--max-turns 5"
+          plugin_marketplaces: "https://github.com/anthropics/claude-plugins-official.git"
+          plugins: "code-review@claude-plugins-official"
+          prompt: "/code-review:code-review --comment ${{ github.repository }}/pull/${{ github.event.pull_request.number }}"
+          claude_args: '--allowedTools "mcp__github_inline_comment__create_inline_comment"'
 ```
+
+`--comment`가 없으면 리뷰를 PR에 올리지 않고 워크플로 실행 로그에만 남깁니다. 워크플로 파일 없이 모든 PR을 자동 리뷰하려면 별도 제품인 [Code Review](https://code.claude.com/docs/en/code-review)를 쓸 수 있습니다.
 
 ---
 
@@ -234,13 +258,21 @@ on:
 jobs:
   report:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: read
+      id-token: write
     steps:
       - uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           prompt: "어제의 커밋과 열린 이슈를 요약해줘"
-          claude_args: "--model sonnet"
+          claude_args: |
+            --model sonnet
+            --allowedTools "mcp__github__list_commits,mcp__github__list_issues"
 ```
+
+스킬이 아닌 일반 문장 프롬프트는 `claude_args`의 `--allowedTools`로 허용해 주기 전까지 셸이나 GitHub API에 접근하지 못합니다. 위 예시는 GitHub MCP 도구로 커밋·이슈를 읽으므로 `actions/checkout`을 생략했습니다.
 
 ---
 
@@ -249,14 +281,15 @@ jobs:
 ```yaml
 - uses: anthropics/claude-code-action@v1
   with:
-    anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}  # 필수
+    anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}  # API 키 또는 아래 OAuth 토큰 중 하나
     prompt: "작업 지시사항"        # 선택 (없으면 @claude 멘션에 반응)
     claude_args: "--max-turns 10"  # 선택 (추가 CLI 인자)
 ```
 
 | 파라미터 | 설명 | 필수 여부 |
 |---------|------|----------|
-| `anthropic_api_key` | Anthropic API 키 | 필수 |
+| `anthropic_api_key` | Anthropic API 키 | 둘 중 하나 필수 |
+| `claude_code_oauth_token` | 구독용 토큰 (`claude setup-token`으로 생성) | 둘 중 하나 필수 |
 | `prompt` | Claude에게 전달할 지시사항 | 선택 |
 | `claude_args` | 추가 CLI 인자 (`--max-turns`, `--model` 등) | 선택 |
 | `trigger_phrase` | 트리거 구문 (기본값: `@claude`) | 선택 |

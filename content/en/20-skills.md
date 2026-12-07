@@ -109,11 +109,15 @@ disable-model-invocation: true    # true = only you can run it, Claude won't aut
 user-invocable: false             # false = hidden from / menu, Claude-only auto-trigger
 allowed-tools: Read, Grep, Glob   # Preapprove these tools; does not block other tools
 context: fork                     # Run in an isolated subagent context
+background: false                 # With context: fork, wait for the result instead of running in the background
 model: sonnet                     # Model to use for this skill
+when_to_use: Trigger phrases       # Extra invocation context, appended to description
 ---
 ```
 
 `allowed-tools` does not remove tools outside the list. Other tools remain callable under the session's normal permission rules. For a read-only security boundary, configure separate deny rules and a restricted subagent or execution environment. — [Official Skills documentation](https://code.claude.com/docs/en/skills)
+
+In Desktop, cloud, and Remote Control sessions, you can send a running skill to the background with "Run in background" (v2.1.337, not on third-party providers). To keep a skill in the conversation, add `background: false` to its frontmatter.
 
 | Frontmatter | User can run | Claude auto-runs | When to use |
 |-------------|-------------|-----------------|-------------|
@@ -260,6 +264,7 @@ Use the `` !`command` `` syntax to run a shell command before the skill content 
 name: pr-summary
 description: Writes a PR summary based on actual diff and comments.
 context: fork
+background: false
 allowed-tools: Bash(gh *)
 ---
 
@@ -289,6 +294,10 @@ When this skill runs:
 
 When the same skill name exists in multiple locations, priority is: **enterprise > personal > project**.
 
+- If the folder name differs from the `name` in `SKILL.md` (for example, a non-English folder name), the skill is found by either name (v2.1.290).
+- MCP servers can also provide skills (beta, v2.1.331 or later). They show as `server:skill` in the `/` menu.
+- Developer tip: if one of your enterprise, personal, or project skills is named `verify` or `simplify`, Claude runs it right before committing, except for docs-only and tests-only commits (v2.1.286). Plugin skills don't count, and it doesn't apply if you turn off `includeGitInstructions`.
+
 ---
 
 ## Packaging skills as a plugin
@@ -306,9 +315,13 @@ my-plugin/
 │   │   └── SKILL.md
 │   └── commit/
 │       └── SKILL.md
-└── hooks/
-    └── hooks.json         # Plugin-scoped hooks
+├── agents/                # Subagents, one Markdown file each
+├── hooks/
+│   └── hooks.json         # Plugin-scoped hooks
+└── .mcp.json              # MCP server definitions
 ```
+
+Only `plugin.json` goes inside `.claude-plugin/`. Components saved there (such as `skills/` or `agents/`) don't load.
 
 ### plugin.json
 
@@ -332,7 +345,15 @@ claude --plugin-dir ./my-plugin
 # Run skills with the plugin namespace
 /my-plugin:review
 /my-plugin:commit
+
+# Check the manifest and skill frontmatter (in your shell)
+claude plugin validate ./my-plugin
+
+# Apply edits made during the session
+/reload-plugins
 ```
+
+To start from scratch, `claude plugin init my-tool` scaffolds a plugin at `~/.claude/skills/my-tool/`.
 
 ### Standalone vs. plugin — when to choose which
 
@@ -390,7 +411,7 @@ Shorthand: `$0`, `$1`, `$2` instead of `$ARGUMENTS[0]`, etc.
 |---------|-----|
 | Skill doesn't trigger | Add phrases users naturally say to the description |
 | Skill triggers too often | Make the description more specific |
-| Claude can't see the skill | Run `/context` — check for context budget warnings |
+| Claude can't see the skill | With many skills, the listing exceeds its budget (~1% of context) and descriptions get cut first; description + when_to_use is capped at 1,536 chars. Check with `/doctor`, find unused skills with `/skill-doctor`, raise the budget with `skillListingBudgetFraction` |
 | Want to prevent auto-trigger | Add `disable-model-invocation: true` |
 
 ---

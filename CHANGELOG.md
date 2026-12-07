@@ -1,5 +1,32 @@
 # CC101 변경 기록 / Changelog
 
+## 1.5.1 (2026-12-07)
+
+- 페이지 구조: 기초 필수(/ko)·고급 확장(/ko/advanced)·실습(/ko/practice) 같은 셸, 실습은 /ko/practice/practice-NN 개별 페이지
+- 실습 10개(Lv.1~4, 지피타쿠 플러그인 실습 포함), Claude 데스크톱 앱 재촬영, 가이드 12개 장 끝에 관련 실습 링크
+- 고급 확장 18~26장을 공식 문서(v2.1.337 기준)와 대조해 수정: Chrome 연동, /hooks 읽기 전용, 스킬 when_to_use·MCP 스킬 v2.1.331, 서브에이전트 우선순위·/subtask, /usage·usage credits, settings 우선순위, GitHub Actions 권한·code-review 플러그인, 클라우드 세션 조건·/autofix-pr
+
+## 1.5.0 — 2026-12-06 (로컬 업데이트 / local update)
+
+Claude Code v2.1.281~v2.1.337의 변경을 반영하고 따라 하기 실습 코스를 추가했습니다. 근거는 공식 CHANGELOG와 code.claude.com 문서이며, 버전 표기는 본문에 처음 한 번 붙였습니다.
+
+Reflects Claude Code v2.1.281–v2.1.337 and adds hands-on practice courses.
+
+### 실습 코스 / Practice courses
+- `/ko/practice`: 실습 폴더(`cc101-lab.zip`)를 Claude Code로 열고 `/lab` 하나로 코스 1~3(첫걸음, 자료 만들기, 내 작업 공간)을 따라 합니다. 데스크톱 앱 자동 모드로 실제 진행한 화면을 실었습니다.
+- 실습 폴더는 Workspace Builder로 생성한 뒤 재구성했습니다. 코스 본문은 실습 안내 스킬에서 `scripts/gen_practice.py`로 만듭니다.
+
+### 새 장 / New chapter
+- 26. 어디서든 이어서 — Remote Control, 클라우드 세션, 데스크톱 앱(`/desktop`, `claude --desktop`), `claude --bg`.
+
+### 주요 변경 / Key updates
+- 권한: 모드를 정하지 않으면 터미널·VS Code가 Auto로 시작(v2.1.284), "Accept edits" 이름 통일, `/auto-mode-setup`, `rm` 확인 강화, 샌드박스 기본 동작 변경.
+- 모델·가격: Sonnet 5.5, Haiku 5.5, Fable 5.2, Ultra 플랜, Opus 4.8 Fast Mode 종료, "5-hour limit".
+- 세션: 1M 모델 자동 압축 약 400K와 `/autocompact`, idle compaction, `/tasks` 통합.
+- 플러그인·MCP·스킬: `/plugin install <git 주소>`, Claude Mods, `claude mcp add --web`, MCP 서버 스킬, 스킬 백그라운드 실행.
+- 자동화: "cloud scheduled task" 이름 통일, 반복 예약·`/loop` 최대 30일.
+- 명령: `/help 명령어`, `/code-review`·`/simplify` 역할, `/doctor prompt-audit`, `claude purge`, `REVIEW.md`.
+
 ## 1.4.0 — 2026-09-23 (로컬 업데이트 / local update)
 
 이 기록은 콘텐츠 갱신 기준일입니다. 배포 여부를 뜻하지 않습니다. 가격·기능 자격은 국가, 결제 방식, 제공자와 조직 정책에 따라 달라질 수 있으므로 연결된 공식 문서를 우선하세요.

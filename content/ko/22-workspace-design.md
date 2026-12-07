@@ -194,6 +194,31 @@ mkdir -p 01-inbox 02-work 03-output 04-archive
 
 ---
 
+## CLAUDE.md와 settings 파일은 어디에 두나
+
+**CLAUDE.md (사람이 쓰는 지침)** — 세션을 시작할 때 컨텍스트에 실립니다.
+
+| 위치 | 용도 |
+|------|------|
+| `~/.claude/CLAUDE.md` | 모든 프로젝트에 적용되는 내 개인 규칙 |
+| `./CLAUDE.md` | 팀과 공유하는 프로젝트 규칙 (git에 커밋) |
+| `./CLAUDE.local.md` | 이 프로젝트에서 나만 쓰는 규칙. `.gitignore`에 직접 추가하세요 |
+| `.claude/rules/*.md` | 주제별로 나눈 규칙. `paths:`를 지정하면 맞는 파일을 다룰 때만 실립니다 |
+
+`/init`으로 첫 CLAUDE.md를 만들고 `/memory`로 고칩니다. CLAUDE.md 없이 `AGENTS.md`만 있는 저장소라면 그 파일을 대신 읽습니다.
+
+**auto memory (Claude가 쓰는 메모)** — CLAUDE.md와 별개로, Claude가 내 교정·선호를 스스로 `MEMORY.md`에 적어 둡니다. 세션마다 앞 200줄(최대 25KB)까지만 실리며, `/memory`에서 켜고 끕니다.
+
+**settings 파일** — 같은 키가 여러 곳에 있으면 위쪽이 이깁니다.
+
+1. 관리형 설정(managed, 조직 배포) > 2. `--settings` 플래그 > 3. `.claude/settings.local.json`(나만) > 4. `.claude/settings.json`(팀 공유) > 5. `~/.claude/settings.json`(내 전역)
+
+`permissions.allow` 같은 목록 설정은 덮어쓰지 않고 합쳐집니다. 지금 어떤 파일이 적용 중인지는 `/status`의 `Setting sources` 줄에서 확인하세요.
+
+출처: [Memory](https://code.claude.com/docs/en/memory), [Settings](https://code.claude.com/docs/en/settings)
+
+---
+
 ## MCP와의 조합
 
 워크스페이스에 MCP를 연결하면 훨씬 강력해집니다:

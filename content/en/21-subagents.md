@@ -82,7 +82,7 @@ The easiest way is to just ask in conversation:
  5-line-summary style."
 ```
 
-Claude writes the file for you in the format shown below. (The old `/agents` interactive creation wizard has been removed — typing `/agents` now just prints a reminder to ask Claude or edit `.claude/agents/` directly.)
+Claude writes the file for you in the format shown below. (The old `/agents` interactive creation wizard has been removed. It is also gone from the command menu and `/help` (v2.1.281), but typing `/agents` still prints a reminder to ask Claude or edit `.claude/agents/` directly.)
 
 ### Option 2: Write the file directly
 
@@ -127,7 +127,7 @@ description: When to use    # How Claude decides when to delegate (required)
 tools: Read, Grep, Glob     # Allowed tools (inherits all if omitted)
 disallowedTools: Write      # Tools to explicitly block
 model: haiku                # haiku / sonnet / opus / fable / full model ID / inherit (default)
-permissionMode: default     # default / acceptEdits / plan / dontAsk / bypassPermissions
+permissionMode: default     # default / acceptEdits / auto / plan / dontAsk / bypassPermissions (manual = alias for default)
 maxTurns: 20                # Maximum agentic turns before the agent stops
 memory: user                # Persistent memory: user / project / local
 background: false           # true = always run as a background task
@@ -135,16 +135,19 @@ isolation: worktree         # worktree = run in an isolated git worktree
 ---
 ```
 
+Other fields include `effort` (reasoning effort), `skills` (skills preloaded at startup), and `color` (display color in the task list).
+
 ---
 
 ## Where sub-agents are stored
 
 | Location | Path | Priority |
 |----------|------|----------|
-| CLI flag | `--agents '{...}'` | 1 (highest) |
-| Project | `.claude/agents/` | 2 |
-| User | `~/.claude/agents/` | 3 |
-| Plugin | `<plugin>/agents/` | 4 |
+| Managed settings (organization) | Deployed by admins | 1 (highest) |
+| CLI flag | `--agents '{...}'` | 2 |
+| Project | `.claude/agents/` | 3 |
+| User | `~/.claude/agents/` | 4 |
+| Plugin | `<plugin>/agents/` | 5 |
 
 **Project agents** (`.claude/agents/`) are ideal for codebase-specific agents. Commit them to version control so your team can use and improve them collaboratively.
 
@@ -260,6 +263,9 @@ These role names are examples: create the corresponding agents first or ask Clau
 Ctrl+B
 ```
 
+- The desktop app and VS Code now always run the main conversation's subagents in the background, as the terminal does (v2.1.302). Fork subagents, which inherit the conversation's context, are also on by default; set `CLAUDE_CODE_FORK_SUBAGENT=0` to turn them off. To start a fork yourself, use `/subtask <task>`. `/fork` now copies the whole session into a new background session (it starts a fork subagent only when agent view is turned off).
+- You can reopen a finished subagent and message it from the "Earlier in this session" row in `/tasks`, even after it leaves the list or you restart (v2.1.319).
+
 If a background sub-agent fails due to missing permissions, you can resume it in the foreground to retry with interactive prompts.
 
 ---
@@ -268,21 +274,31 @@ If a background sub-agent fails due to missing permissions, you can resume it in
 
 **Agent Teams** take sub-agents a step further. Multiple agents run in fully independent sessions and coordinate with each other by exchanging messages directly — each with its own complete context window.
 
-> ⚠️ **Experimental feature**: Agent Teams is currently experimental and disabled by default. To use it, set `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` in your settings.json or as an environment variable. Without it, requests to create a team won't work.
+> ⚠️ **Experimental feature**: Agent Teams is currently experimental and disabled by default. To use it, set `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` in your settings.json or as an environment variable. Without it, requests to create a team won't work. While it's on, a sub-agent that Claude names launches as a teammate, so teams can form even when you didn't ask for one. Set the variable to `0` to turn this off. Teams use significantly more tokens than a single session.
 
 <img src="/images/subagents-vs-agent-teams-light.png" alt="Comparison: sub-agents only report results back to the main agent, while agent teams collaborate via a shared task list and direct messages" className="dark:hidden" style={{width:'100%', borderRadius:'12px', margin:'1rem 0'}} />
 <img src="/images/subagents-vs-agent-teams-dark.png" alt="Comparison: sub-agents only report results back to the main agent, while agent teams collaborate via a shared task list and direct messages" className="hidden dark:block" style={{width:'100%', borderRadius:'12px', margin:'1rem 0'}} />
 
-*Image source: [Claude Code official docs](https://code.claude.com/docs)*
+*Image source: [Claude Code official docs](https://code.claude.com/docs/en/agent-teams)*
 
 | | Sub-agents | Agent Teams |
 |---|---|---|
 | **Execution unit** | Inside the main session | Fully independent sessions |
 | **Context** | Independent (only a summary returns to main) | Fully isolated per agent |
-| **Communication** | Report to main only, can't talk to each other | Teammates message each other directly + shared task list |
+| **Communication** | Return a result to the caller; sub-agents Claude named can also message each other | Teammates message each other directly + shared task list |
 | **Best for** | Delegation where you only need the result | Complex work that needs discussion and collaboration |
 
-> Sub-agents also each run in an isolated context. The difference is whether they can talk to each other — use Agent Teams when the workers need to coordinate, sub-agents when you just need the results back.
+> Sub-agents also each run in an isolated context. The difference is who coordinates — with sub-agents the main agent manages all the work, while teammates coordinate themselves through messages and a shared task list. Use Agent Teams when the workers need to coordinate, sub-agents when you just need the results back.
+
+### Ways to run work in parallel at a glance
+
+| Approach | What it does | Status |
+|----------|--------------|--------|
+| Sub-agents | Delegate a side task inside one session and get a summary back | — |
+| Agent Teams | A lead splits work across teammate sessions and keeps them in sync | Experimental (off by default) |
+| Agent view (`claude agents`) | Dispatch and monitor background sessions from one screen | Research preview |
+| Dynamic workflows (check with `/workflows`) | A script runs many sub-agents and cross-checks their results | — |
+| Projects | Parallel threads in the cloud from claude.ai/code or the desktop app | Public beta |
 
 ---
 

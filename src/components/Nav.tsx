@@ -27,6 +27,12 @@ export function Nav({ lang, onToggle, mobileMenuOpen, onMobileMenuToggle }: NavP
 
         {/* Actions */}
         <div className="flex items-center gap-2">
+          <Link
+            href={`/${lang}/practice`}
+            className="hidden rounded-md border border-orange-500 px-3 py-1.5 text-sm font-semibold text-orange-600 sm:inline-flex transition-colors hover:bg-orange-500 hover:text-white dark:text-orange-400"
+          >
+            {lang === 'ko' ? '실습 코스' : 'Practice'}
+          </Link>
           <a
             href="https://github.com/fivetaku/cc101"
             target="_blank"

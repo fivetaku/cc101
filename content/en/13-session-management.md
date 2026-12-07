@@ -35,6 +35,15 @@ Summarizes the current conversation to free up context space.
 - Important content is preserved in the summary
 - The session continues without interruption
 - **When to use**: When the conversation feels long, or when answers start getting odd
+- Uploaded files, downloads and saved tool results are no longer re-attached after compaction (v2.1.333); Claude reads them again when it needs them
+
+### Change when auto-compact kicks in — /autocompact
+
+On most current 1M-context models, auto-compact now starts near 400K tokens (v2.1.334, rolling out). To compact earlier or later, change the size with `/autocompact`, or check the Auto-compact window row in `/config`. The setting is saved per model.
+
+### Idle sessions get compacted ahead of time (idle compaction)
+
+If a conversation over 200K tokens sits idle for about 54 minutes, Claude Code compacts it before its one-hour prompt cache expires (v2.1.299), so your next message doesn't reprocess the whole thing. It started in the terminal and now runs in VS Code and Claude Desktop's Code tab too (v2.1.314). To turn it off, use the `Idle compaction` row in `/config` or put `"idleCompaction": false` in settings.json.
 
 ---
 
@@ -65,6 +74,10 @@ Shows a list of previous sessions to choose from.
 
 - When working on multiple projects in parallel
 - When you want to return to a specific session from days ago
+
+> **Resuming a conversation after a long break**: On Pro and Max plans, you get a warning when resuming an inactive conversation would use a noticeable share of your 5-hour usage limit (v2.1.304). Resume anyway, or start a new conversation and Claude can look up the previous one if you refer to it.
+
+> **`claude rm` doesn't delete**: Removing a session with `claude rm` or in the agents view only takes it off the list; the conversation is kept (v2.1.323) and `claude --resume` still lists it.
 
 ---
 

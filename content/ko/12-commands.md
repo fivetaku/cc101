@@ -31,6 +31,7 @@ Claude Code를 시작하거나 제어하는 명령어입니다. 터미널에서 
 | `claude --version` 또는 `claude -v` | 설치된 버전 확인 | `claude -v` |
 | `claude --help` | 도움말 보기 | `claude --help` |
 | `claude update` | 최신 버전으로 업데이트 | `claude update` |
+| `claude purge [경로]` | 이 컴퓨터에 있는 프로젝트의 Claude Code 기록(대화 기록, 프롬프트 기록 등) 삭제. `--dry-run`으로 미리보기 (v2.1.288, 옛 이름 `claude project purge`) | `claude purge ~/work/repo --dry-run` |
 
 ### 모델 지정 실행
 
@@ -67,7 +68,7 @@ Claude Code와 대화하는 도중에 `/`로 시작하는 명령어를 입력하
 
 | 명령어 | 설명 |
 |--------|------|
-| `/help` | 사용 가능한 명령어 전체 목록 보기 |
+| `/help` | 사용 가능한 명령어 전체 목록 보기. `/help 명령어`로 특정 명령 사용법 보기(v2.1.326), 목록 안에서 검색 가능(v2.1.336) |
 | `/compact` | 대화 내용 압축 (긴 세션에서 필수!) |
 | `/clear` | 대화 초기화 (완전히 새로 시작) |
 | `/usage` | 세션 비용 + 플랜 사용량 + 활동 통계 확인 (`/cost`, `/stats`는 이 명령어의 별칭) |
@@ -77,7 +78,12 @@ Claude Code와 대화하는 도중에 `/`로 시작하는 명령어를 입력하
 | `/quit` 또는 `/exit` | Claude Code 종료 |
 | `/plan` | Plan Mode 진입 |
 | `/init` | 프로젝트에 CLAUDE.md 파일 생성 |
-| `/doctor` (`/checkup`) | 설정 진단과 개선 제안. 변경 전 확인 요청 |
+| `/doctor` (`/checkup`) | 설정 진단과 개선 제안. 변경 전 확인 요청. `/doctor prompt-audit`는 CLAUDE.md 등 지시 파일 점검 |
+| `/effort` | 사고 깊이(effort) 조절. Ultracode는 여기서 따로 켜고 끔(Tab 또는 `/effort ultracode on`, v2.1.284) |
+| `/tasks` | 백그라운드 작업 보기·관리. 예약 작업, `/loop`, goal, 포크도 함께 표시 (v2.1.329) |
+| `/code-review` | 브랜치 변경 사항의 버그와 CLAUDE.md 위반 찾기 (v2.1.328) |
+| `/simplify` | 재사용·단순화·효율 정리 거리를 찾아 고침 (버그는 찾지 않음) |
+| `/mcp` | MCP 서버 연결 관리. `/mcp reconnect all`로 실패한 서버 한꺼번에 재연결 (v2.1.284) |
 | `/theme` | 색상 테마 변경 |
 | `/branch [이름]` | 현재 대화를 복제해 독립 분기 생성 — 원본은 `/resume`으로 복귀 가능 (실험에 유용) |
 | `/fork 지시내용` | 현재 대화를 별도 백그라운드 세션으로 복사 |
@@ -299,6 +305,7 @@ PowerShell을 재시작하면 적용됩니다.
   claude -c                 → 마지막 세션 이어서
   claude --resume [이름]    → 이름 붙인 세션 재개
   claude --add-dir [경로]   → 추가 디렉토리 포함
+  claude purge [경로]       → 이 컴퓨터의 프로젝트 기록 삭제
 
 Alias (설정 후):
   cc                        → claude (기본)
@@ -306,7 +313,7 @@ Alias (설정 후):
   ccr                       → 이전 세션 선택·재개
 
 대화 중 입력:
-  /help               → 전체 명령어 목록
+  /help               → 전체 명령어 목록 (/help 명령어 → 사용법)
   /compact            → 대화 압축 (자주 쓰기!)
   /clear              → 대화 초기화
   /branch [이름]       → 대화 분기 생성 (원본 보존)
@@ -314,6 +321,9 @@ Alias (설정 후):
   /context            → 컨텍스트 사용량 확인
   /usage              → 비용·사용량 확인 (/cost, /stats 동일)
   /model              → 모델 변경
+  /effort             → 사고 깊이 조절 (Ultracode 켜고 끄기)
+  /tasks              → 백그라운드 작업 보기
+  /code-review        → 버그 리뷰 (정리는 /simplify)
   /rename [이름]       → 세션 이름 붙이기
   /feedback           → 피드백·버그 리포트 전송
   /quit               → 종료

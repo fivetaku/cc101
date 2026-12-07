@@ -46,6 +46,8 @@ touch CLAUDE.md
 
 > `/init` 명령어를 실행하면 Claude Code가 현재 프로젝트를 분석해서 CLAUDE.md 초안을 자동으로 생성해줍니다.
 
+> **AGENTS.md가 이미 있다면**: 다른 코딩 에이전트용 `AGENTS.md`만 있고 CLAUDE.md가 없는 저장소에서는 Claude Code가 `AGENTS.md`를 프로젝트 지침으로 읽습니다(v2.1.277). 둘 다 있으면 CLAUDE.md만 읽습니다. v2.1.281부터는 Amazon Bedrock, Google Vertex AI 같은 환경에서도 같은 방식으로 동작합니다.
+
 ---
 
 ## 무엇을 써야 하나요?
@@ -316,6 +318,18 @@ CLAUDE.md에서 다른 파일을 참조할 수 있습니다:
 ## 추가 규칙
 - Git 워크플로우: @docs/git-guide.md
 ```
+
+### `/doctor prompt-audit`로 지시 파일 점검하기
+CLAUDE.md를 오래 쓰다 보면 낡은 규칙이나 서로 부딪히는 지시가 쌓입니다. 세션에서 이렇게 입력하면 점검해 줍니다(v2.1.283):
+
+```shell
+/doctor prompt-audit
+```
+
+옛 모델에 맞춰 쓴 프롬프트 문구, 없는 파일·명령을 가리키는 내용, 서로 모순되는 지시 파일을 찾아 수정안과 함께 보고합니다. 고쳐 달라고 하기 전에는 파일을 바꾸지 않습니다. CLAUDE.md뿐 아니라 AGENTS.md, 스킬, 에이전트, 명령도 함께 봅니다.
+
+### 리뷰 전용 규칙은 REVIEW.md에
+CLAUDE.md는 모든 작업에 쓰이는 지침이고, `REVIEW.md`는 코드 리뷰에만 쓰는 규칙 파일입니다. v2.1.333부터 `/code-review`가 저장소 기본 브랜치의 루트 `REVIEW.md`를 따르고, v2.1.334부터는 바뀐 파일보다 위 폴더에 있는 `REVIEW.md`도 따릅니다. "무엇을 지적하고 무엇은 건너뛸지" 같은 리뷰 규칙은 여기에 적으세요.
 
 ### 처음 시작할 때는 CLAUDE.md부터!
 

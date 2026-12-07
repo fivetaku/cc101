@@ -70,9 +70,14 @@ sections.json → lib/content.ts → [lang]/page.tsx → SectionBlock + MDXRemot
 
 ### Routing
 
-- `/ko`, `/en`: `generateStaticParams`로 SSG
+- 세 페이지가 같은 셸(Nav + 머리 + Sidebar + SectionBlock 단일 스크롤, tes-guide와 같은 틀)을 쓴다
+  - `/ko`: Hero + 기초 필수 장. `/ko/advanced`: PageHero + 고급 확장 장. `/ko/practice`: PageHero(레벨 카드·ZIP) + 시작 준비 + 실습 10개
+  - Sidebar는 세 묶음(기초 필수·고급 확장·실습)을 항상 보여 주고, 다른 페이지 항목은 `경로#id`로 이동
+  - 본문의 `](#NN-id)` 링크는 `lib/content.ts`가 그 장이 있는 페이지 주소로 바꿈. 예전 `/ko#고급장id`는 `HashRedirect`가 `/ko/advanced#id`로 보냄
+- 실습 내용 정본은 `~/cc101-lab/.claude/skills/lab/references/`. `python3 scripts/gen_practice.py`가 `content/practice.json`과 `content/ko/practice/NN.md`를 만들고, `public/images/practice/pNN-K.jpg`(K=단계 번호, 새 대화는 n1·n2)가 있으면 붙인다
+- 모두 `generateStaticParams`로 SSG
 - 지원하지 않는 언어 경로 → `notFound()` (404)
-- 언어 전환: `router.push('/{lang}', { scroll: false })`
+- 언어 전환: 현재 경로의 언어 부분만 바꿔 `router.push`
 
 ### Styling
 

@@ -111,6 +111,8 @@ claude
 
 On first launch, **your browser opens automatically to an OAuth login page**. Log in with your Claude.ai account (Pro or Max subscription) and authentication completes automatically.
 
+> The first-run theme choice now defaults to **Auto (match terminal)** (v2.1.326). You can just press Enter.
+
 ### Authentication Flow
 
 <img src="/images/auth-flow-en.svg" alt="Run claude in terminal → browser opens OAuth login → sign in with Claude.ai account → authenticated" style={{width:'100%', borderRadius:'12px', margin:'1rem 0'}} />
@@ -192,6 +194,13 @@ If that does not work, close the terminal completely and reopen it.
 **Cause**: Local sessions require Git to be installed.
 
 **Fix**: Download and install [Git for Windows](https://git-scm.com/downloads/win), then try again.
+
+---
+
+## Using It with Your IDE and the Desktop App
+
+- **IDE extension**: Starting `claude` in an IDE's built-in terminal (such as VS Code) no longer installs or updates the IDE extension automatically (v2.1.318). If you need the extension, type `/ide` in a terminal outside the IDE, or install it from your editor's Extensions view.
+- **Open in the desktop app**: Run `claude --desktop` to open the current folder in the Claude desktop app (v2.1.285). Add `--continue` or `--resume <id>` to continue that session in the app. It also works on Linux desktops (v2.1.335) and Arm-based Windows computers (v2.1.334).
 
 ---
 

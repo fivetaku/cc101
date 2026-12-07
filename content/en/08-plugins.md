@@ -97,6 +97,12 @@ Inside Claude Code, run:
 /plugin marketplace add https://github.com/fivetaku/gptaku_plugins.git
 ```
 
+> **All at once from your shell, without opening Claude Code**: add `--marketplace` to `claude plugin install` to register the marketplace and install the plugin in one step (v2.1.292). If the marketplace is already registered, it is reused.
+>
+> ```bash
+> claude plugin install show-me-the-prd --marketplace fivetaku/gptaku_plugins
+> ```
+
 ### Step 2: Install Plugins
 
 Once the marketplace is registered, install the plugins you want:
@@ -129,7 +135,7 @@ When new versions are available, update with:
 /plugin update
 ```
 
-> **Important**: Restart Claude Code after installation or update.
+> **Note**: Plugins installed from `/plugin` are usually ready to use right away. If you see "Run /reload-plugins to apply" after an update, run `/reload-plugins` or restart Claude Code. Plugins installed with `claude plugin install` in another terminal are now picked up by an open session without `/reload-plugins` (v2.1.337).
 
 ### Step 5: Try a Plugin
 
@@ -164,17 +170,23 @@ Once installed, plugins are ready to use immediately:
 
 | Command | Description |
 |---------|-------------|
-| `/plugin` | Open plugin manager (Discover / Installed / Marketplaces / Errors tabs) |
+| `/plugin` | Open plugin manager (Discover / Installed / Marketplaces / Errors tabs, plus a Built-in tab listing built-in plugins (v2.1.333)) |
 | `/plugin list` | List installed plugins |
 | `/plugin disable plugin-name` | Temporarily disable a plugin |
 | `/plugin enable plugin-name` | Re-enable a disabled plugin |
 | `/plugin uninstall plugin-name` | Completely remove a plugin |
 
+> If the dim "Try …" example line in the empty prompt bothers you, turn it off with the **Example prompts** switch in `/plugin`.
+
+### Claude Mods
+
+Plugins can now change deeper parts of Claude Code's behavior (v2.1.287). A plugin like this is called a mod, and it can draw panes on screen or add commands. The built-in mod **You should know** has a side agent watch your back and flag things you or Claude might miss. Turn it on with `/plugin enable cc-plugin-you-should-know@builtin` (first-party sessions with telemetry on).
+
 ---
 
 ## Community Plugins
 
-Beyond the official marketplace, there's also a community marketplace maintained by Anthropic (`claude-community`, [anthropics/claude-plugins-community](https://github.com/anthropics/claude-plugins-community)), and you can install plugins directly from GitHub repositories too. Because the features are so varied, check the code and confirm the repository is trustworthy before installing.
+Beyond the official marketplace, there's also a community marketplace maintained by Anthropic (`claude-community`, [anthropics/claude-plugins-community](https://github.com/anthropics/claude-plugins-community)), and you can install plugins directly from GitHub repositories too. In a terminal session, type or paste a `git@`, `https://`, or `owner/repo` address as `/plugin install <git address>` to install a plugin and use it right away (v2.1.337). Because the features are so varied, check the code and confirm the repository is trustworthy before installing.
 
 ### oh-my-claudecode
 

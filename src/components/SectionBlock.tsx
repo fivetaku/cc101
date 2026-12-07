@@ -13,6 +13,10 @@ interface SectionBlockProps {
   badge?: string
   isAdvanced?: boolean
   lang: Lang
+  /** 번호 대신 보일 머리 글자(실습 '▸' 등) */
+  num?: string
+  /** 긴 명령문을 줄바꿈해 보여 줄지(실습 '지금 보낼 말') */
+  wrapCode?: boolean
   children: React.ReactNode
 }
 
@@ -24,6 +28,8 @@ export function SectionBlock({
   description,
   badge,
   lang,
+  num,
+  wrapCode = false,
   children,
 }: SectionBlockProps) {
   const isAdvanced = tier === 'advanced'
@@ -72,7 +78,7 @@ export function SectionBlock({
       <div className="mb-8 flex items-start justify-between gap-4">
         <div className="flex items-start gap-4">
           <span className="shrink-0 font-mono text-2xl font-bold text-zinc-300 dark:text-zinc-700">
-            {String(order).padStart(2, '0')}
+            {num ?? String(order).padStart(2, '0')}
           </span>
           <div>
             <div className="flex flex-wrap items-center gap-2">
@@ -106,7 +112,7 @@ export function SectionBlock({
 
       {/* Section content */}
       {isOpen && (
-        <div onClick={handleContentClick} className="prose prose-zinc max-w-none dark:prose-invert
+        <div onClick={handleContentClick} className={`prose prose-zinc max-w-none dark:prose-invert
           prose-headings:font-bold
           prose-h2:text-xl prose-h3:text-lg prose-h4:text-base
           prose-p:leading-relaxed
@@ -119,7 +125,9 @@ export function SectionBlock({
           dark:prose-pre:border-zinc-700 dark:prose-pre:bg-zinc-900
           prose-blockquote:border-orange-500/50
           prose-table:text-sm
-          prose-hr:border-zinc-200 dark:prose-hr:border-zinc-800">
+          prose-hr:border-zinc-200 dark:prose-hr:border-zinc-800
+          prose-img:rounded-xl prose-img:border prose-img:border-zinc-200 dark:prose-img:border-zinc-700
+          ${wrapCode ? '[&_pre]:whitespace-pre-wrap [&_pre_code]:whitespace-pre-wrap [&_pre_code]:break-words [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_pre_code]:text-zinc-800 dark:[&_pre_code]:text-zinc-100' : ''}`}>
           {children}
         </div>
       )}

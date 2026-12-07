@@ -1,22 +1,24 @@
 'use client'
 
-import { useRouter } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { useCallback, useEffect, useState } from 'react'
 import { Nav } from './Nav'
 import { Sidebar } from './Sidebar'
 import { Footer } from './Footer'
-import { Hero } from './Hero'
-import type { SectionMeta, Lang } from '@/types'
+import type { SectionMeta, Lang, NavItem } from '@/types'
 import { trackLanguageToggle } from '@/lib/analytics'
 
 interface PageClientProps {
   lang: Lang
   sections: SectionMeta[]
   children: React.ReactNode
+  practice?: NavItem[]
+  hero?: React.ReactNode
 }
 
-export function PageClient({ lang, sections, children }: PageClientProps) {
+export function PageClient({ lang, sections, children, practice, hero }: PageClientProps) {
   const router = useRouter()
+  const pathname = usePathname()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   // Lock body scroll when mobile menu is open
@@ -37,8 +39,8 @@ export function PageClient({ lang, sections, children }: PageClientProps) {
   const toggleLang = useCallback(() => {
     const next = lang === 'ko' ? 'en' : 'ko'
     trackLanguageToggle({ from: lang, to: next })
-    router.push(`/${next}`, { scroll: false })
-  }, [lang, router])
+    router.push(pathname.replace(/^\/(ko|en)(?=\/|$)/, `/${next}`), { scroll: false })
+  }, [lang, router, pathname])
 
   const watermarkUrl = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Ctext transform='rotate(-45 160 160)' x='160' y='160' text-anchor='middle' dominant-baseline='middle' fill='rgba(120%2C120%2C120%2C0.22)' font-size='15' font-family='system-ui%2Csans-serif' letter-spacing='2'%3ECC101 by GPTaku%3C/text%3E%3C/svg%3E")`
 
@@ -70,17 +72,17 @@ export function PageClient({ lang, sections, children }: PageClientProps) {
             <p className="mb-3 px-2 text-xs font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
               {lang === 'ko' ? '목차' : 'Contents'}
             </p>
-            <Sidebar sections={sections} lang={lang} onLinkClick={() => setMobileMenuOpen(false)} isMobile={true} />
+            <Sidebar sections={sections} lang={lang} practice={practice} onLinkClick={() => setMobileMenuOpen(false)} isMobile={true} />
           </div>
         </div>
       )}
 
-      <Hero lang={lang} />
+      {hero}
 
       <div className="mx-auto flex max-w-screen-xl">
         {/* Sidebar */}
         <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-64 shrink-0 overflow-y-auto border-r border-zinc-200 p-4 lg:block dark:border-zinc-800">
-          <Sidebar sections={sections} lang={lang} />
+          <Sidebar sections={sections} practice={practice} lang={lang} />
         </aside>
 
         {/* Main content */}
