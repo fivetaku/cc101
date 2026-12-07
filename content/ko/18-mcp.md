@@ -144,6 +144,12 @@ claude mcp get github
 # 서버 제거
 claude mcp remove github
 
+# Claude Desktop에 설정해 둔 서버 가져오기 (macOS·WSL)
+claude mcp add-from-claude-desktop
+
+# 세션을 열지 않고 터미널에서 OAuth 로그인
+claude mcp login sentry
+
 # Claude Code 내에서 상태 확인
 /mcp
 ```
@@ -197,9 +203,9 @@ claude.ai 계정 연결 후 [claude.ai/customize/connectors](https://claude.ai/c
 **활용 예시**:
 - "#마케팅 채널의 오늘 스레드를 읽고, 쟁점 3개와 합의된 다음 액션을 정리해서 슬랙 공지 초안을 만들어줘"
 
-### 3. Google Chrome (웹 리서치)
+### 3. Claude in Chrome (웹 리서치)
 
-claude.ai 계정 연결 후 [claude.ai/customize/connectors](https://claude.ai/customize/connectors)에서 바로 설정 가능
+MCP 커넥터가 아니라 크롬 확장 프로그램 **Claude in Chrome**으로 연결합니다. 확장을 설치한 뒤 `claude --chrome`으로 시작하거나 세션 안에서 `/chrome`을 실행하세요. 유료 플랜(Pro·Max·Ultra·Team·Enterprise)과 `/login` 로그인이 필요합니다.
 
 **없어지는 노가다**: 웹사이트 방문해서 정보 수동 복사, 여러 사이트 비교를 위한 반복 탭 전환
 
@@ -243,17 +249,19 @@ claude mcp add --transport http sentry https://mcp.sentry.dev/mcp
 
 ## Claude Code 공식 커넥터
 
-Claude.ai 계정으로 Claude Code에 로그인한 경우, [claude.ai/customize/connectors](https://claude.ai/customize/connectors)에서 설정한 MCP 서버가 Claude Code에 자동으로 연결됩니다.
+Claude.ai 계정으로 Claude Code에 로그인한 경우, [claude.ai/customize/connectors](https://claude.ai/customize/connectors)에서 설정한 MCP 서버(커넥터, 예: Slack)가 Claude Code에 자동으로 연결됩니다.
 
-공식적으로 지원되는 커넥터:
-- **Slack**: 채널 메시지 읽기/쓰기
-- **Google Chrome**: 브라우저 자동화 (Playwright 기반)
+단, 커넥터는 claude.ai 구독 계정으로 로그인했을 때만 불러옵니다. `ANTHROPIC_API_KEY`, `claude setup-token` 토큰, Amazon Bedrock 같은 외부 제공자로 쓰고 있다면 커넥터가 보이지 않습니다. `/status`로 지금 어떤 방식으로 로그인했는지 확인하세요.
 
 터미널에서 원격 MCP 서버를 claude.ai 커넥터로 바로 추가할 수도 있습니다 (v2.1.330, Pro·Max·Ultra 유료 플랜, Team·Enterprise는 v2.1.332 이상). 브라우저에서 claude.ai가 열리면 연결을 마무리합니다. 커넥터는 claude.ai 계정에 저장되므로 Claude Code 설정 파일은 바뀌지 않습니다.
 
 ```bash
 claude mcp add --web notion https://mcp.notion.com/mcp
 ```
+
+연결을 마친 뒤 열려 있는 세션에서는 `/reload-plugins`를 실행하거나 새 세션을 열어야 도구가 보입니다. 이렇게 추가한 커넥터는 `claude mcp remove`로 지울 수 없고, claude.ai 커넥터 설정 화면에서 지웁니다.
+
+커넥터가 파일 받기를 지원하면 "./reports/q3-summary.pdf를 오늘 만든 티켓에 첨부해줘"처럼 파일 이름을 말해 내 컴퓨터의 파일을 보낼 수도 있습니다 (베타, v2.1.333 이상).
 
 ---
 
@@ -277,13 +285,15 @@ claude mcp add --transport http sentry https://mcp.sentry.dev/mcp
 
 ## MCP 프롬프트를 커맨드로 사용하기
 
-MCP 서버가 프롬프트를 제공하는 경우, Claude Code에서 `/mcp__서버명__프롬프트명` 형식으로 직접 실행할 수 있습니다:
+MCP 서버가 프롬프트를 제공하는 경우, `/` 메뉴에 `/서버명:프롬프트명 (MCP)` 형식으로 보입니다. `/mcp__서버명__프롬프트명`으로 입력해도 실행됩니다:
 
 ```
 > /mcp__github__list_prs
 > /mcp__github__pr_review 456
-> /mcp__jira__create_issue "로그인 버그" high
+> /mcp__jira__create_issue login-bug high
 ```
+
+인자는 띄어쓰기로 나뉘므로, 인자 하나 안에는 공백을 넣지 마세요.
 
 ---
 
@@ -317,6 +327,7 @@ MCP 서버가 도구와 함께 [스킬](#20-skills)을 제공할 수도 있습�
 - 레지스트리 등재는 보안 보증이 아닙니다. 게시자·권한·데이터 처리 방식을 직접 확인하세요
 - 출처가 불명확한 서버는 설치 전 소스 코드를 반드시 확인하세요
 - 한 서버의 도구를 모두 허용하는 권한 규칙은 `mcp__서버이름__*` 형식으로, 서버의 전체 이름을 씁니다 (v2.1.299). `mcp__a`는 이제 `a__b` 같은 다른 서버까지 허용하지 않습니다
+- 반대로 거부(deny)·확인(ask) 규칙에서는 `mcp__a`가 `a__b` 서버의 도구까지 막습니다. 한 서버만 막으려면 도구 이름을 하나씩 적으세요
 
 ```bash
 # 프로젝트 스코프 서버는 팀원들에게 확인 요청이 표시됩니다

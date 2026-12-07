@@ -53,7 +53,7 @@ Claude Code는 강력합니다. 파일을 만들고, 수정하고, 삭제하고,
 | `.claude/settings.json` | 현재 프로젝트 | 예 (Git 커밋) |
 | `.claude/settings.local.json` | 현재 프로젝트 | 아니오 |
 
-> `/hooks` 커맨드로 인터랙티브하게 설정할 수도 있지만, 아래 예시를 복사-붙여넣기 하는 게 더 빠릅니다.
+> `/hooks` 커맨드는 설정된 Hook을 (어느 설정 파일·플러그인에서 왔는지와 함께) 보여주는 읽기 전용 화면입니다. 설정은 아래 예시처럼 설정 파일을 직접 고쳐서 하고, 실행 중에 고친 내용도 보통 자동으로 반영됩니다.
 
 ---
 
@@ -211,6 +211,8 @@ Claude가 작업을 끝내면 소리로 알려줍니다. 바이브코딩 중 다
 
 > `Stop`과 `Notification`에 <strong>다른 소리</strong>를 쓰면 "끝남" vs "확인 필요"를 소리만으로 구분할 수 있습니다.
 
+> `Notification`의 `matcher`에 알림 종류를 적어 골라 받을 수 있습니다. `permission_prompt`(권한 요청 후 약 6초 동안 입력이 없을 때), `idle_prompt`(응답이 끝나고 약 60초 동안 입력이 없을 때) 등입니다. 권한 요청 즉시 알림을 받으려면 `PermissionRequest` 이벤트를 쓰세요.
+
 사용 가능한 macOS 시스템 사운드 확인:
 
 ```bash
@@ -227,6 +229,8 @@ ls /System/Library/Sounds/
   "command": "osascript -e 'display notification \"작업이 완료되었습니다\" with title \"Claude Code\"'"
 }
 ```
+
+> 알림이 안 뜬다면: `osascript` 알림은 '스크립트 편집기' 앱을 거치는데, 이 앱에 알림 권한이 없으면 오류 없이 조용히 실패합니다. 터미널에서 `osascript -e 'display notification "test"'`를 한 번 실행한 뒤, **시스템 설정 > 알림**에서 '스크립트 편집기'의 알림을 켜세요.
 
 ### Linux
 
@@ -365,10 +369,10 @@ Safety Hook + 완료 알림을 하나의 `settings.json`에 합치면 이렇습�
 |------|--------|
 | Hook이 실행 안 됨 | `/hooks`에서 이벤트 확인, matcher 대소문자 확인 |
 | 스크립트가 실행 안 됨 | `chmod +x` 로 실행 권한 부여 |
-| JSON 파싱 오류 | `~/.zshrc`의 echo 구문을 인터랙티브 셸 조건부로 감싸기 |
+| Hook의 JSON 출력이 무시됨 (오류 없음) | `~/.zshrc`의 echo 구문을 인터랙티브 셸 조건부로 감싸기. `claude --debug` 로그에서 `Hook output does not start with` 확인 |
 | 모든 파일 수정이 차단됨 | `PreToolUse` Hook의 `exit 2` 조건 확인 |
 
-디버그: `claude --debug` 또는 `Ctrl+O`로 Hook 실행 로그 확인
+디버그: `claude --debug` 또는 `Ctrl+O`로 Hook 실행 로그 확인. 로그를 정해진 파일로 남기려면 `claude --debug-file /tmp/claude.log`, 이미 실행 중이면 세션 안에서 `/debug`
 
 ---
 

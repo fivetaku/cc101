@@ -112,6 +112,7 @@ allowed-tools: Read, Grep, Glob  # 실행 중 이 도구들을 사전 승인 (�
 context: fork            # 독립된 서브에이전트 컨텍스트에서 실행
 background: false        # context: fork일 때, 백그라운드로 돌리지 않고 결과를 기다림
 model: sonnet            # 이 스킬에서 사용할 모델 지정
+when_to_use: 트리거 표현 예시  # 추가 호출 맥락 (description 뒤에 붙음)
 ---
 ```
 
@@ -285,6 +286,7 @@ $ARGUMENTS[0]을 $ARGUMENTS[1]로 번역하세요.
 name: pr-summary
 description: PR 요약을 작성합니다.
 context: fork
+background: false
 allowed-tools: Bash(gh *)
 ---
 
@@ -315,8 +317,8 @@ Claude가 이 스킬을 실행하면:
 같은 이름의 스킬이 여러 위치에 있으면 **엔터프라이즈 > 개인 > 프로젝트** 순으로 우선순위가 적용됩니다.
 
 - 폴더 이름과 `SKILL.md`의 `name`이 달라도(예: 한글 폴더 이름) 두 이름 모두로 스킬을 찾습니다(v2.1.290).
-- MCP 서버도 스킬을 제공할 수 있습니다(베타, v2.1.332). `/` 메뉴에 `서버:스킬` 형태로 보입니다.
-- 개발자 팁: 개인·프로젝트 스킬 중 이름이 `verify`인 스킬이 있으면, Claude는 커밋 직전에 그 스킬을 실행합니다. 문서만·테스트만 바꾼 커밋은 제외됩니다(v2.1.286).
+- MCP 서버도 스킬을 제공할 수 있습니다(베타, v2.1.331 이상). `/` 메뉴에 `서버:스킬` 형태로 보입니다.
+- 개발자 팁: 엔터프라이즈·개인·프로젝트 스킬 중 이름이 `verify` 또는 `simplify`인 스킬이 있으면, Claude는 커밋 직전에 그 스킬을 실행합니다. 플러그인 스킬은 해당하지 않고, `includeGitInstructions`를 끄면 동작하지 않으며, 문서만·테스트만 바꾼 커밋은 제외됩니다(v2.1.286).
 
 ---
 
@@ -358,9 +360,13 @@ my-plugin/
 │   │   └── SKILL.md
 │   └── commit/
 │       └── SKILL.md
-└── hooks/
-    └── hooks.json         # 플러그인 전용 Hooks
+├── agents/                # 서브에이전트 (파일 하나당 하나)
+├── hooks/
+│   └── hooks.json         # 플러그인 전용 Hooks
+└── .mcp.json              # MCP 서버 정의
 ```
+
+`.claude-plugin/` 안에는 `plugin.json`만 둡니다. `skills/`·`agents/` 등을 그 안에 넣으면 불러오지 않습니다.
 
 ### plugin.json
 
@@ -384,7 +390,15 @@ claude --plugin-dir ./my-plugin
 # 스킬 실행 (플러그인 네임스페이스 포함)
 /my-plugin:review
 /my-plugin:commit
+
+# 매니페스트·스킬 frontmatter 검사 (셸에서)
+claude plugin validate ./my-plugin
+
+# 세션 중 파일을 고쳤다면 다시 불러오기
+/reload-plugins
 ```
+
+처음부터 만들려면 `claude plugin init my-tool`로 `~/.claude/skills/my-tool/`에 뼈대를 만들 수도 있습니다.
 
 ### Standalone vs 플러그인 선택 기준
 
@@ -434,7 +448,7 @@ $ARGUMENTS[0] 컴포넌트를 $ARGUMENTS[1]에서 $ARGUMENTS[2]로 옮기세요.
 |------|--------|
 | 스킬이 트리거 안 됨 | description에 사용자가 실제로 쓸 표현 포함 |
 | 스킬이 너무 자주 실행됨 | description을 더 구체적으로 수정 |
-| Claude가 스킬을 못 봄 | `/context`에서 컨텍스트 한도 초과 여부 확인 |
+| Claude가 스킬을 못 봄 | 스킬이 많으면 목록 예산(컨텍스트의 약 1%)을 넘어 설명부터 잘림. description+when_to_use는 1,536자에서 잘림. `/doctor`로 확인, 안 쓰는 스킬은 `/skill-doctor`로 찾기, 예산은 `skillListingBudgetFraction`으로 늘림 |
 | 자동 실행 막고 싶음 | `disable-model-invocation: true` 추가 |
 
 ---

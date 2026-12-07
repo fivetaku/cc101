@@ -31,7 +31,7 @@ Claude Code의 기초부터 고급 자동화까지 전 과정을 완주하셨습
 ```
 ✅ Claude Code 설치 & 인증
 ✅ CLAUDE.md 작성
-✅ 기본 명령어 (/help, /cost, /compact, /model)
+✅ 기본 명령어 (/help, /usage, /compact, /model)
 ✅ 파일 읽기, 내용 수정, 문서 생성
 ✅ 플러그인 기본 사용
 ```

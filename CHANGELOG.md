@@ -1,5 +1,11 @@
 # CC101 변경 기록 / Changelog
 
+## 1.5.1 (2026-12-07)
+
+- 페이지 구조: 기초 필수(/ko)·고급 확장(/ko/advanced)·실습(/ko/practice) 같은 셸, 실습은 /ko/practice/practice-NN 개별 페이지
+- 실습 10개(Lv.1~4, 지피타쿠 플러그인 실습 포함), Claude 데스크톱 앱 재촬영, 가이드 12개 장 끝에 관련 실습 링크
+- 고급 확장 18~26장을 공식 문서(v2.1.337 기준)와 대조해 수정: Chrome 연동, /hooks 읽기 전용, 스킬 when_to_use·MCP 스킬 v2.1.331, 서브에이전트 우선순위·/subtask, /usage·usage credits, settings 우선순위, GitHub Actions 권한·code-review 플러그인, 클라우드 세션 조건·/autofix-pr
+
 ## 1.5.0 — 2026-12-06 (로컬 업데이트 / local update)
 
 Claude Code v2.1.281~v2.1.337의 변경을 반영하고 따라 하기 실습 코스를 추가했습니다. 근거는 공식 CHANGELOG와 code.claude.com 문서이며, 버전 표기는 본문에 처음 한 번 붙였습니다.

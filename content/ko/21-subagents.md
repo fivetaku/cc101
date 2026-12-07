@@ -187,7 +187,7 @@ description: 설명        # Claude가 언제 위임할지 판단 기준 (필수
 tools: Read, Grep, Glob  # 허용 도구 목록 (생략 시 모든 도구 상속)
 disallowedTools: Write   # 제외할 도구
 model: haiku             # haiku / sonnet / opus / fable / 전체 모델 ID / inherit(기본값)
-permissionMode: default  # default / acceptEdits / plan / dontAsk / bypassPermissions
+permissionMode: default  # default / acceptEdits / auto / plan / dontAsk / bypassPermissions (manual은 default의 별칭)
 maxTurns: 20             # 최대 실행 턴 수
 memory: user             # 영구 메모리: user / project / local
 background: false        # true면 항상 백그라운드 실행
@@ -195,16 +195,19 @@ isolation: worktree      # worktree면 격리된 Git 워크트리에서 실행
 ---
 ```
 
+이 밖에 `effort`(추론 강도), `skills`(시작할 때 미리 넣을 스킬), `color`(작업 목록 표시 색) 필드도 있습니다.
+
 ---
 
 ## 서브에이전트 저장 위치
 
 | 위치 | 경로 | 우선순위 |
 |------|------|----------|
-| CLI 플래그 | `--agents '{...}'` | 1 (최고) |
-| 프로젝트 | `.claude/agents/` | 2 |
-| 유저 | `~/.claude/agents/` | 3 |
-| 플러그인 | `<plugin>/agents/` | 4 |
+| 관리형 설정(조직) | 관리자가 배포 | 1 (최고) |
+| CLI 플래그 | `--agents '{...}'` | 2 |
+| 프로젝트 | `.claude/agents/` | 3 |
+| 유저 | `~/.claude/agents/` | 4 |
+| 플러그인 | `<plugin>/agents/` | 5 |
 
 ---
 
@@ -309,7 +312,7 @@ memory: user
 Ctrl+B
 ```
 
-- Desktop 앱과 VS Code도 터미널처럼 메인 대화의 서브에이전트를 항상 백그라운드로 실행합니다(v2.1.302). 대화 맥락을 그대로 물려받는 fork 서브에이전트도 이제 기본으로 켜져 있으며, `CLAUDE_CODE_FORK_SUBAGENT=0`으로 끌 수 있습니다.
+- Desktop 앱과 VS Code도 터미널처럼 메인 대화의 서브에이전트를 항상 백그라운드로 실행합니다(v2.1.302). 대화 맥락을 그대로 물려받는 fork 서브에이전트도 이제 기본으로 켜져 있으며, `CLAUDE_CODE_FORK_SUBAGENT=0`으로 끌 수 있습니다. fork를 직접 띄우려면 `/subtask <작업>`을 씁니다. `/fork`는 이제 세션 전체를 새 백그라운드 세션으로 복사합니다(agent view를 끈 경우에만 `/fork`가 fork 서브에이전트를 띄웁니다).
 - 끝난 서브에이전트는 `/tasks`의 "Earlier in this session" 줄에서 다시 열어 메시지를 보낼 수 있습니다. 목록에서 사라졌거나 재시작한 뒤에도 됩니다(v2.1.319).
 
 ---
@@ -318,21 +321,31 @@ Ctrl+B
 
 <strong>Agent Teams</strong>는 서브에이전트보다 한 단계 더 나아간 개념입니다. 여러 에이전트가 각자의 완전히 독립된 세션에서 실행되며, 서로 직접 메시지를 주고받으며 협력합니다.
 
-> ⚠️ **실험 기능**: Agent Teams는 현재 실험 기능이라 기본적으로 꺼져 있습니다. 사용하려면 settings.json 또는 환경변수에 `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`을 설정해야 합니다. 이 설정 없이는 팀 생성 요청이 동작하지 않습니다.
+> ⚠️ **실험 기능**: Agent Teams는 현재 실험 기능이라 기본적으로 꺼져 있습니다. 사용하려면 settings.json 또는 환경변수에 `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`을 설정해야 합니다. 이 설정 없이는 팀 생성 요청이 동작하지 않습니다. 켜 두면 Claude가 이름을 붙인 서브에이전트가 팀원으로 실행되어, 요청하지 않아도 팀이 생길 수 있습니다. 끄려면 값을 `0`으로 설정하세요. 팀은 단일 세션보다 토큰을 훨씬 많이 씁니다.
 
 <img src="/images/subagents-vs-agent-teams-light.png" alt="서브에이전트는 메인 에이전트에게 결과만 보고하고, 에이전트 팀은 공유 작업 목록과 직접 메시지로 협업하는 구조 비교" className="dark:hidden" style={{width:'100%', borderRadius:'12px', margin:'1rem 0'}} />
 <img src="/images/subagents-vs-agent-teams-dark.png" alt="서브에이전트는 메인 에이전트에게 결과만 보고하고, 에이전트 팀은 공유 작업 목록과 직접 메시지로 협업하는 구조 비교" className="hidden dark:block" style={{width:'100%', borderRadius:'12px', margin:'1rem 0'}} />
 
-*이미지 출처: [Claude Code 공식 문서](https://code.claude.com/docs)*
+*이미지 출처: [Claude Code 공식 문서](https://code.claude.com/docs/en/agent-teams)*
 
 | | Sub-agents | Agent Teams |
 |---|---|---|
 | **실행 단위** | 메인 세션 내부 | 완전히 독립된 세션 |
 | **컨텍스트** | 독립 (결과 요약만 메인에 반환) | 각자 완전 독립 |
-| **통신** | 메인에게만 보고, 서로 대화 불가 | 팀원끼리 직접 메시지 + 공유 작업 목록 |
+| **통신** | 부른 쪽에 결과 반환. Claude가 이름을 붙인 서브에이전트끼리는 메시지도 가능 | 팀원끼리 직접 메시지 + 공유 작업 목록 |
 | **적합한 작업** | 결과만 필요한 위임 작업 | 토론·협업이 필요한 복잡한 작업 |
 
-> 서브에이전트도 각자 독립 컨텍스트에서 돕니다. 차이는 "서로 대화할 수 있느냐"입니다 — 일꾼들끼리 협의가 필요하면 Agent Teams, 결과만 받으면 되면 서브에이전트.
+> 서브에이전트도 각자 독립 컨텍스트에서 돕니다. 차이는 "누가 조율하느냐"입니다 — 서브에이전트는 메인이 모든 일을 관리하고, 팀은 팀원끼리 메시지와 공유 작업 목록으로 스스로 조율합니다. 일꾼들끼리 협의가 필요하면 Agent Teams, 결과만 받으면 되면 서브에이전트.
+
+### 여러 작업을 동시에 돌리는 방법 한눈에 보기
+
+| 방법 | 내용 | 상태 |
+|------|------|------|
+| 서브에이전트 | 한 세션 안에서 곁가지 작업을 맡기고 요약만 받음 | — |
+| Agent Teams | 팀장이 팀원 세션들을 나누고 조율 | 실험 기능(기본 꺼짐) |
+| Agent view (`claude agents`) | 백그라운드 세션을 한 화면에서 띄우고 지켜봄 | 리서치 프리뷰 |
+| 동적 워크플로 (`/workflows`로 확인) | 스크립트가 여러 서브에이전트를 돌리고 결과를 교차 검증 | — |
+| Projects | claude.ai/code·데스크톱 앱에서 여러 스레드를 클라우드로 진행 | 공개 베타 |
 
 ### 플러그인으로 쉽게 시작하기: 끼리끼리
 

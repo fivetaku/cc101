@@ -104,7 +104,9 @@ For work with no code repository, choose **No repository** in the repository sel
 claude --cloud "Fix the login bug in src/auth/login.ts"
 ```
 
-This creates a new cloud session that **clones your GitHub remote at your current branch**. It takes what's on GitHub, not your local folder, so **push uncommitted or unpushed changes first.** The older `--remote` spelling still works.
+If the repository is on GitHub and the Claude GitHub App is installed on it, this creates a new cloud session that **clones your GitHub remote at your current branch**. In that case it takes what's on GitHub, not your local folder, so **push local commits first.** If the repository has no git remote, or the Claude GitHub App isn't installed on it, Claude Code bundles your local repository and uploads it instead, including uncommitted changes to tracked files. On macOS, Linux, and WSL, uncommitted changes to files that look like secrets, such as `.env` and key files, are left out. The older `--remote` spelling still works.
+
+To send a follow-up to a cloud session that is already running, use `claude -p "message" --cloud <session-id>`. It queues the message and exits without waiting for a reply.
 
 Each `--cloud` command creates its own independent session, so several can run at once. The CLI can't push a terminal session you're already in to the cloud. In the desktop app, choose **Continue in cloud** from a session's menu to send a local session to the cloud; the conversation carries over as a summary.
 
@@ -129,6 +131,7 @@ For recurring work like a morning PR summary, create a **cloud scheduled task** 
 
 - Available on Pro, Max, Ultra, Team, and Enterprise plans, and still a Research Preview.
 - They run in the cloud, so they keep working when your laptop is closed. Intervals shorter than one hour are not allowed.
+- Besides a schedule, they can also be triggered by an API call (HTTP POST) or GitHub events (such as a new PR). Runs start in auto mode by default, where a classifier blocks risky actions.
 - For a comparison of scheduling options, see the table in [Chapter 24, Automation](#24-automation).
 
 ### Things to watch
@@ -136,6 +139,7 @@ For recurring work like a morning PR summary, create a **cloud scheduled task** 
 - **Idle VMs are reclaimed.** Reopen the session at claude.ai/code and your conversation history comes back, but shell commands or subagents that were running need to be started again.
 - **Network access is Limited by default.** You can change it in the cloud environment settings.
 - **It's built around GitHub.** Cloning repositories in the cloud and creating pull requests require GitHub.
+- Run `/autofix-pr` on a PR's branch to spawn a cloud session that watches the PR and fixes CI failures and review comments (requires the `gh` CLI and the Claude GitHub App).
 - Organizations with Zero Data Retention or the HIPAA configuration can't use cloud sessions.
 
 ---

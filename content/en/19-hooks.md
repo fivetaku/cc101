@@ -53,7 +53,7 @@ Here's when each event fires across a full session, at a glance:
 | `.claude/settings.json` | Current project | Yes (commit to Git) |
 | `.claude/settings.local.json` | Current project | No |
 
-> You can also use the `/hooks` command for interactive setup, but copy-pasting the examples below is faster.
+> The `/hooks` command is a read-only browser of your configured hooks, showing where each one comes from (which settings file or plugin). To set hooks up, edit your settings file as in the examples below; edits made while Claude Code is running are usually picked up automatically.
 
 ---
 
@@ -212,6 +212,8 @@ Get notified with a sound when Claude finishes. Never miss it while vibe coding 
 
 > Use **different sounds** for `Stop` vs `Notification` to tell "done" from "needs attention" by ear.
 
+> Set the `Notification` `matcher` to a notification type to pick which ones you get, such as `permission_prompt` (a permission prompt with no input for about 6 seconds) or `idle_prompt` (no input for about 60 seconds after Claude finishes). For an immediate alert on permission requests, use the `PermissionRequest` event instead.
+
 Browse available macOS system sounds:
 
 ```bash
@@ -228,6 +230,8 @@ Show a notification popup instead of (or in addition to) sound:
   "command": "osascript -e 'display notification \"Task complete\" with title \"Claude Code\"'"
 }
 ```
+
+> No popup? `osascript` notifications go through the built-in Script Editor app, and if Script Editor lacks notification permission the command fails silently. Run `osascript -e 'display notification "test"'` once in Terminal, then turn on notifications for **Script Editor** in **System Settings > Notifications**.
 
 ### Linux
 
@@ -366,10 +370,10 @@ For decisions requiring judgment, use `type: "prompt"`:
 |---------|-----|
 | Hook not firing | Run `/hooks` to confirm it appears; check matcher casing |
 | Script not executing | Run `chmod +x` to add execute permission |
-| JSON parse error | Wrap `echo` in `~/.zshrc` with an interactive shell check |
+| Hook JSON output ignored (no error) | Wrap `echo` in `~/.zshrc` with an interactive shell check; look for `Hook output does not start with` in the `claude --debug` log |
 | All file edits blocked | Check the `exit 2` condition in your `PreToolUse` hook |
 
-Debug: `claude --debug` or `Ctrl+O` to see hook execution logs.
+Debug: `claude --debug` or `Ctrl+O` to see hook execution logs. To write the log to a known file, use `claude --debug-file /tmp/claude.log`; if already running, use `/debug` in the session.
 
 ---
 
