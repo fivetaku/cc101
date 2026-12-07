@@ -5,7 +5,7 @@ interface PageHeroProps {
   title: React.ReactNode
   introLines: string[]
   /** 카드 묶음(실습 레벨 등). 없으면 생략 */
-  cards?: { num: string; title: string; desc: string; href?: string }[]
+  cards?: { num: string; title: string; desc?: string; items?: string[]; href?: string }[]
   actions?: { href: string; label: string; primary?: boolean; download?: boolean }[]
 }
 
@@ -41,7 +41,12 @@ export function PageHero({ badge, title, introLines, cards = [], actions = [] }:
                     </span>
                     <span className="font-semibold text-zinc-900 dark:text-white">{c.title}</span>
                   </div>
-                  <p className="break-keep text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">{c.desc}</p>
+                  {c.desc && <p className="break-keep text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">{c.desc}</p>}
+                  {c.items && (
+                    <ul className="space-y-1 text-sm leading-snug text-zinc-500 dark:text-zinc-400">
+                      {c.items.map((it) => <li key={it} className="break-keep">{it}</li>)}
+                    </ul>
+                  )}
                 </>
               )
               return (
@@ -58,14 +63,14 @@ export function PageHero({ badge, title, introLines, cards = [], actions = [] }:
         )}
 
         {actions.length > 0 && (
-          <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+          <div className="mx-auto flex max-w-xl flex-col items-stretch gap-3 sm:flex-row sm:justify-center">
             {actions.map((a) =>
               a.primary ? (
                 <a
                   key={a.href}
                   href={a.href}
                   download={a.download || undefined}
-                  className="min-w-[10rem] rounded-lg bg-orange-500 px-6 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-orange-400"
+                  className="flex flex-1 items-center justify-center rounded-lg bg-orange-500 px-6 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-orange-400"
                 >
                   {a.label}
                 </a>
@@ -73,7 +78,7 @@ export function PageHero({ badge, title, introLines, cards = [], actions = [] }:
                 <Link
                   key={a.href}
                   href={a.href}
-                  className="min-w-[10rem] rounded-lg border border-zinc-300 px-6 py-3 text-center text-sm font-semibold text-zinc-600 transition-colors hover:border-zinc-400 hover:text-zinc-900 dark:border-zinc-700 dark:text-zinc-300 dark:hover:border-zinc-500 dark:hover:text-white"
+                  className="flex flex-1 items-center justify-center rounded-lg border border-zinc-300 px-6 py-3 text-center text-sm font-semibold text-zinc-600 transition-colors hover:border-zinc-400 hover:text-zinc-900 dark:border-zinc-700 dark:text-zinc-300 dark:hover:border-zinc-500 dark:hover:text-white"
                 >
                   {a.label}
                 </Link>

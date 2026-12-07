@@ -23,7 +23,8 @@ export interface NavItem {
   id: string
   num: string
   title: string
-  badge?: string
+  href: string
+  group: string
 }
 
 export interface SectionContent {

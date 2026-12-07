@@ -2,7 +2,6 @@ import { Suspense } from 'react'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { getSectionMetas } from '@/lib/content'
-import { getPracticeNav } from '@/lib/practice'
 import { PageClient } from '@/components/PageClient'
 import { PageHero } from '@/components/PageHero'
 import { SectionList } from '@/components/SectionList'
@@ -39,7 +38,7 @@ export default async function AdvancedPage({ params }: PageProps) {
       <PageClient
         lang={lang}
         sections={sections}
-        practice={getPracticeNav(lang)}
+       
         hero={
           <PageHero
             badge={ko ? 'Claude Code 한국어 입문 가이드' : 'Claude Code Korean Beginner Guide'}

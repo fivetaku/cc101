@@ -35,16 +35,22 @@ export function levelLabel(level: number, lang: Lang) {
   return `Lv.${level}${name ? ` ${lang === 'ko' ? name.ko : name.en}` : ''}`
 }
 
-// 목차 실습 묶음: 맨 앞에 '시작 준비', 이어서 실습들
+// 카드·목차용 짧은 제목: 괄호 속 부연을 줄인다
+export function shortTitle(t: string) {
+  return t.replace(/ \(5단계 한 바퀴\)/, '').replace(/ 플러그인\)/, ')')
+}
+
+// 실습 페이지 목차: 시작 준비 + 레벨별 실습(각자 별도 페이지)
 export function getPracticeNav(lang: Lang): NavItem[] {
   const ko = lang === 'ko'
   return [
-    { id: 'practice-start', num: '▸', title: ko ? '시작 준비' : 'Getting ready' },
+    { id: 'practice-start', num: '▸', title: ko ? '시작 준비' : 'Getting ready', href: `/${lang}/practice`, group: ko ? '시작' : 'Start' },
     ...getPracticeConfig().practices.map((p) => ({
       id: p.id,
       num: String(p.order).padStart(2, '0'),
-      title: ko ? p.title_ko : p.title_en,
-      badge: `Lv.${p.level}`,
+      title: shortTitle(ko ? p.title_ko : p.title_en),
+      href: `/${lang}/practice/${p.id}`,
+      group: levelLabel(p.level, lang),
     })),
   ]
 }

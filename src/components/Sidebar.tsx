@@ -52,8 +52,8 @@ export function Sidebar({ sections, practice = [], lang, onLinkClick, isMobile =
       },
       { rootMargin: '-20% 0% -70% 0%' }
     )
-    const ids = [...sections.map((s) => s.id), ...practice.map((p) => p.id)]
-    ids.forEach((id) => {
+    if (practice.length > 0) return
+    sections.map((s) => s.id).forEach((id) => {
       const el = document.getElementById(id)
       if (el) observer.observe(el)
     })
@@ -65,6 +65,36 @@ export function Sidebar({ sections, practice = [], lang, onLinkClick, isMobile =
   const coreSections = sections.filter((s) => s.tier === 'core')
   const advancedSections = sections.filter((s) => s.tier === 'advanced')
   const groupLabel = 'mb-2 px-2 text-xs font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500'
+
+  // 실습 페이지: 실습 목차만 레벨별로
+  if (practice.length > 0) {
+    const groups = [...new Set(practice.map((p) => p.group))]
+    return (
+      <nav ref={navRef} className="flex flex-col gap-1">
+        <a href={`/${lang}`} className="mb-3 px-2 text-xs text-zinc-400 hover:text-orange-500 dark:text-zinc-500">
+          {lang === 'ko' ? '← 가이드로' : '← Back to guide'}
+        </a>
+        {groups.map((g) => (
+          <div key={g} className="mb-2">
+            <p className={groupLabel}>{g}</p>
+            {practice.filter((p) => p.group === g).map((p) => (
+              <SidebarItem
+                key={p.id}
+                id={p.id}
+                href={p.href}
+                num={p.num}
+                title={p.title}
+                lang={lang}
+                isActive={pathname === p.href}
+                onLinkClick={onLinkClick}
+                isMobile={isMobile}
+              />
+            ))}
+          </div>
+        ))}
+      </nav>
+    )
+  }
 
   return (
     <nav ref={navRef} className="flex flex-col gap-1">
@@ -113,26 +143,14 @@ export function Sidebar({ sections, practice = [], lang, onLinkClick, isMobile =
           ))}
       </div>
 
-      {/* Practice */}
-      {practice.length > 0 && (
-        <div>
-          <p className={groupLabel}>{lang === 'ko' ? '실습' : 'Practice'}</p>
-          {practice.map((p) => (
-            <SidebarItem
-              key={p.id}
-              id={p.id}
-              href={hrefFor(`/${lang}/practice`, p.id)}
-              num={p.num}
-              title={p.title}
-              badge={p.badge}
-              lang={lang}
-              isActive={activeId === p.id}
-              onLinkClick={onLinkClick}
-              isMobile={isMobile}
-            />
-          ))}
-        </div>
-      )}
+      {/* Practice: 별도 페이지로 */}
+      <a
+        href={`/${lang}/practice`}
+        onClick={onLinkClick}
+        className="mt-2 rounded-md border border-orange-500/40 px-2 py-2 text-sm font-semibold text-orange-600 transition-colors hover:bg-orange-500/10 dark:text-orange-400"
+      >
+        {lang === 'ko' ? '실습 코스 10개 →' : 'Practice (10) →'}
+      </a>
     </nav>
   )
 }

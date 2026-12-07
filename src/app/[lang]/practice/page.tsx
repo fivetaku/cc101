@@ -4,10 +4,11 @@ import type { Metadata } from 'next'
 import { MDXRemote } from 'next-mdx-remote/rsc'
 import remarkGfm from 'remark-gfm'
 import { getSectionMetas } from '@/lib/content'
-import { getPracticeConfig, getPracticeIntro, getPracticeMarkdown, getPracticeNav, levelLabel } from '@/lib/practice'
+import { getPracticeConfig, getPracticeIntro, getPracticeNav, shortTitle } from '@/lib/practice'
 import { PageClient } from '@/components/PageClient'
 import { PageHero } from '@/components/PageHero'
 import { SectionBlock } from '@/components/SectionBlock'
+import { NextPageLink } from '@/components/NextPageLink'
 import type { Lang } from '@/types'
 
 export const dynamicParams = false
@@ -42,10 +43,10 @@ export default async function PracticePage({ params }: PageProps) {
     return {
       num: `Lv.${lv}`,
       title: ko ? levels[lv].ko : levels[lv].en,
-      desc: items.map((p) => `${p.order}. ${ko ? p.title_ko : p.title_en}`).join(' · '),
-      href: items[0] ? `#${items[0].id}` : undefined,
+      items: items.map((p) => `${p.order}. ${shortTitle(ko ? p.title_ko : p.title_en)}`),
+      href: items[0] ? `/${lang}/practice/${items[0].id}` : undefined,
     }
-  }).filter((c) => c.desc)
+  }).filter((c) => c.items.length > 0)
 
   return (
     <Suspense fallback={<div className="min-h-screen" />}>
@@ -59,7 +60,7 @@ export default async function PracticePage({ params }: PageProps) {
             title={<><span className="text-orange-500 dark:text-orange-400">{ko ? '실습 코스' : 'Practice'}</span></>}
             introLines={
               ko
-                ? ['실습 폴더를 받아 Claude Code 데스크톱 앱으로 열고 /lab 을 보내세요.', `레벨 순서대로 실습 ${practices.length}개를 한 대화에서 이어 갑니다.`]
+                ? ['실습 폴더를 받아 Claude Code 데스크톱 앱으로 열고 /lab 을 보내세요.', `레벨 순서대로 실습 ${practices.length}개를 한 대화에서 이어 갑니다. 실습마다 페이지가 따로 있습니다.`]
                 : ['Download the practice folder, open it in the Claude Code desktop app, and send /lab.', `${practices.length} exercises in level order, all in one conversation.`]
             }
             cards={cards}
@@ -82,21 +83,7 @@ export default async function PracticePage({ params }: PageProps) {
         >
           <MDXRemote source={getPracticeIntro(lang)} options={mdx} />
         </SectionBlock>
-        {practices.map((p) => (
-          <SectionBlock
-            key={p.id}
-            id={p.id}
-            order={100 + p.order}
-            num={String(p.order).padStart(2, '0')}
-            tier="core"
-            title={ko ? p.title_ko : p.title_en}
-            description={`${levelLabel(p.level, lang)} · ${ko ? `약 ${p.minutes}분` : `~${p.minutes} min`} — ${ko ? p.description_ko : p.description_en}`}
-            lang={lang}
-            wrapCode
-          >
-            <MDXRemote source={getPracticeMarkdown(p, lang)} options={mdx} />
-          </SectionBlock>
-        ))}
+        <NextPageLink href={`/${lang}/practice/${practices[0].id}`} label={ko ? `실습 1부터 시작하기 →` : 'Start with practice 1 →'} />
       </PageClient>
     </Suspense>
   )

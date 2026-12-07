@@ -2,7 +2,6 @@ import { Suspense } from 'react'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { getSectionMetas } from '@/lib/content'
-import { getPracticeNav } from '@/lib/practice'
 import { PageClient } from '@/components/PageClient'
 import { Hero } from '@/components/Hero'
 import { SectionList } from '@/components/SectionList'
@@ -82,7 +81,7 @@ export default async function Page({ params }: PageProps) {
   return (
     <Suspense fallback={<div className="min-h-screen" />}>
       <HashRedirect lang={lang} advancedIds={advancedIds} />
-      <PageClient lang={lang} sections={sections} practice={getPracticeNav(lang)} hero={<Hero lang={lang} />}>
+      <PageClient lang={lang} sections={sections} hero={<Hero lang={lang} />}>
         <SectionList lang={lang} tier="core" />
         <NextPageLink href={`/${lang}/advanced`} label={lang === 'ko' ? '다음: 고급 확장 →' : 'Next: Advanced →'} />
       </PageClient>
