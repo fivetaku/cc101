@@ -8,41 +8,10 @@ interface HeroProps {
   lang: Lang
 }
 
-export function Hero({ lang }: HeroProps) {
-  const ko = lang === 'ko'
+/** 메인 Hero와 같은 배경(오로라·마우스 빛)과 여백. 실습·고급 확장 머리도 이 틀을 쓴다 */
+export function HeroFrame({ children }: { children: React.ReactNode }) {
   const sectionRef = useRef<HTMLElement>(null)
   const [mousePos, setMousePos] = useState({ x: 50, y: 30 })
-  const [typedPrompt, setTypedPrompt] = useState('')
-  const [cursorOn, setCursorOn] = useState(true)
-  const [phase, setPhase] = useState<'waiting' | 'typing' | 'done'>('waiting')
-
-  const prompt = ko ? '> 무엇을 만들어 드릴까요?' : '> What would you like to build?'
-
-  // Typewriter loop
-  useEffect(() => {
-    let t: ReturnType<typeof setTimeout>
-    if (phase === 'waiting') {
-      t = setTimeout(() => setPhase('typing'), 900)
-    } else if (phase === 'typing') {
-      let i = 0
-      const tick = () => {
-        i++
-        setTypedPrompt(prompt.slice(0, i))
-        if (i < prompt.length) t = setTimeout(tick, 55)
-        else setPhase('done')
-      }
-      t = setTimeout(tick, 0)
-    } else {
-      t = setTimeout(() => { setTypedPrompt(''); setPhase('waiting') }, 3500)
-    }
-    return () => clearTimeout(t)
-  }, [phase, prompt])
-
-  // Cursor blink
-  useEffect(() => {
-    const id = setInterval(() => setCursorOn((v) => !v), 520)
-    return () => clearInterval(id)
-  }, [])
 
   // Mouse glow tracking (desktop only)
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
@@ -119,8 +88,49 @@ export function Hero({ lang }: HeroProps) {
         }}
       />
 
-      {/* ── Content ── */}
       <div className="relative z-10 mx-auto max-w-4xl px-4 text-center lg:px-6">
+        {children}
+      </div>
+    </section>
+  )
+}
+
+export function Hero({ lang }: HeroProps) {
+  const ko = lang === 'ko'
+  const [typedPrompt, setTypedPrompt] = useState('')
+  const [cursorOn, setCursorOn] = useState(true)
+  const [phase, setPhase] = useState<'waiting' | 'typing' | 'done'>('waiting')
+
+  const prompt = ko ? '> 무엇을 만들어 드릴까요?' : '> What would you like to build?'
+
+  // Typewriter loop
+  useEffect(() => {
+    let t: ReturnType<typeof setTimeout>
+    if (phase === 'waiting') {
+      t = setTimeout(() => setPhase('typing'), 900)
+    } else if (phase === 'typing') {
+      let i = 0
+      const tick = () => {
+        i++
+        setTypedPrompt(prompt.slice(0, i))
+        if (i < prompt.length) t = setTimeout(tick, 55)
+        else setPhase('done')
+      }
+      t = setTimeout(tick, 0)
+    } else {
+      t = setTimeout(() => { setTypedPrompt(''); setPhase('waiting') }, 3500)
+    }
+    return () => clearTimeout(t)
+  }, [phase, prompt])
+
+  // Cursor blink
+  useEffect(() => {
+    const id = setInterval(() => setCursorOn((v) => !v), 520)
+    return () => clearInterval(id)
+  }, [])
+
+  return (
+    <HeroFrame>
         {/* Badge */}
         <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-500/10 px-4 py-1.5 text-sm text-orange-500 dark:text-orange-400">
           <span className="font-mono">▸</span>
@@ -233,7 +243,6 @@ export function Hero({ lang }: HeroProps) {
             <span className="text-orange-500 dark:text-orange-400">EN</span>
           </div>
         </div>
-      </div>
-    </section>
+    </HeroFrame>
   )
 }
