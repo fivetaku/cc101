@@ -6,18 +6,18 @@
 
 ## Subscription plans
 
-**Checked: December 6, 2026.** Official listed prices in USD. Taxes, region, and billing period can affect the amount charged.
+**Checked: December 7, 2026.** Official listed prices in USD. Taxes, region, and billing period can affect the amount charged.
 
 | Plan | Monthly billing | Monthly equivalent, billed annually | Best for |
 |------|-----------------|-------------------------------------|----------|
 | **Pro** | $20 | $17 | Individual beginners and everyday work |
-| **Max** | $100 | Check checkout | Individuals frequently reaching Pro limits |
-| **Ultra** | $200 | Check checkout | Individuals needing more usage than Max |
+| **Max** | $100 | Monthly only | Individuals frequently reaching Pro limits (5x Pro) |
+| **Ultra** | $200 | Monthly only | Individuals needing more usage than Max (10x Pro weekly) |
 | **Team Standard** | $25 per seat | $20 per seat | Team administration and collaboration |
 | **Team Premium** | $125 per seat | $100 per seat | Teams needing more usage |
-| **Enterprise** | Check contract terms | $20 per seat plus usage at API rates | Organizational security, administration, and usage-based operations |
+| **Enterprise** | Annual only | $20 per seat plus usage at API rates (20-seat minimum) | Organizational security, administration, and usage-based operations |
 
-Every paid plan includes Claude Code; Free does not. Check the [official pricing page](https://claude.com/pricing) for Max and Ultra usage options, final prices, and organizational terms.
+Every paid plan includes Claude Code; Free does not. Chat on web, desktop, and mobile and Claude Code share the same usage limits. Max and Ultra include Fable for up to half your weekly limit plus monthly API credits ($100 on Max, $200 on Ultra), and Ultra has no 5-hour limit for verified accounts. On Pro, Fable is paid with usage credits. Check the [official pricing page](https://claude.com/pricing) for Max and Ultra usage options, final prices, and organizational terms.
 
 ### Can Pro use Opus?
 

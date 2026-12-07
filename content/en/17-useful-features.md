@@ -25,8 +25,8 @@ You can show Claude error screenshots, UI design mockups, and more directly.
 
 You can give instructions by speaking instead of typing.
 
-- Type `/voice`, then **hold the spacebar** and speak
-- Supports 20 languages including Korean
+- Type `/voice`, then **hold the spacebar** and speak (with `/voice tap`, tap Space once to start and again to send)
+- Supports 20 languages including Korean — dictation follows your `language` setting and defaults to English if it's empty (change it in `/config`)
 - You can mix voice and typed input
 - Requires a Claude.ai account login (not available with API-key auth); not available over SSH
 
@@ -38,7 +38,7 @@ If you cleared a prompt with **Ctrl+C**, press **Up (↑)** on the empty prompt 
 
 ### Send a Waiting Message Now (send now)
 
-A message you type while Claude is working waits in a queue. Press **Ctrl+Enter** (or Ctrl+X Ctrl+S) to send it right away; running tools move to the background and keep going instead of being cancelled (v2.1.281).
+A message you type while Claude is working waits in a queue. Press **Ctrl+Enter** (or Ctrl+X Ctrl+S) to send it right away; running tools move to the background and keep going instead of being cancelled (v2.1.281). If the work can't move to the background, or Claude is only writing a reply, the turn is interrupted and your message goes next.
 
 ---
 
@@ -48,8 +48,9 @@ A message you type while Claude is working waits in a queue. Press **Ctrl+Enter*
 
 Claude automatically saves a snapshot before modifying files.
 
-- Press **Esc twice** (with an empty input box) or type `/rewind` — both open the same **rewind menu**
+- Press **Esc twice** (with an empty input box) or type `/rewind` (alias `/undo`) — both open the same **rewind menu**
 - Pick a point to go back to, then choose to restore the code only, the conversation only, or both
+- The same menu's "Summarize" options compress the conversation before or after that point to free up context
 - Works automatically with no setup required — the fastest way to undo changes, even if you don't know git
 
 ```
@@ -58,7 +59,7 @@ Claude automatically saves a snapshot before modifying files.
 → Choose the restore scope: code / conversation / both
 ```
 
-> ⚠️ Rewind only undoes what Claude changed with its file-editing tools. Files changed or deleted by terminal commands (bash), or edited outside Claude Code, are not restored. Use Git for permanent backups.
+> ⚠️ Rewind only restores files Claude edited with its file-editing tools. Files changed or deleted only by terminal commands (bash) are not restored, and restoring a file Claude edited can discard changes you (or another session) made to it afterward. Use Git for permanent backups.
 
 ---
 
@@ -91,7 +92,8 @@ Sets Claude to think more deeply on complex problems.
 - Enabled by default (no setup needed)
 - `/effort high` — Deep thinking for hard problems (may take longer; accuracy is not guaranteed)
 - `/effort low` — Quick responses for simple questions
-- Adding `ultrathink` to your prompt runs that turn at xhigh effort (v2.1.311). Typed while Claude is working, it raises the rest of that turn
+- A level you pick with `/effort` stays as your default in later sessions (press `s` in the slider to apply it to this session only)
+- Adding `ultrathink` to your prompt runs that turn at xhigh effort (v2.1.311; on Opus 5.5, Sonnet 5.5, Haiku 5.5, and Fable models via Anthropic's API, when the word shows in rainbow colors). Typed while Claude is working, it raises the rest of that turn
 
 ---
 
@@ -138,9 +140,9 @@ To remove it, just say `/statusline delete`.
 
 ## More Things You Can Do
 
-**Artifacts** — View session output as a <strong>live web page</strong> instead of terminal text. Say "build a dashboard artifact from this data" and a private URL opens, updating as work continues. Press `Ctrl+]` to reopen the latest artifact. (Private to you on Pro/Max; requires being signed in with `/login`)
+**Artifacts** — View session output as a <strong>live web page</strong> instead of terminal text. Say "build a dashboard artifact from this data" and a private URL opens, updating as work continues. Press `Ctrl+]` to reopen the latest artifact. (Private to you on Pro/Max/Ultra until you share it; requires being signed in with `/login`)
 
-**Output Style** — Change the tone and verbosity of Claude's responses. Switch to Explanatory and other styles under the Output style entry in `/config`.
+**Output Style** — Change the tone and verbosity of Claude's responses. Switch to Explanatory and other styles under the Output style entry in `/config`, or with a command such as `/output-style explanatory`.
 
 **Computer Use** — Controls the screen, mouse, and keyboard. **CLI support is a macOS Research Preview for interactive Pro/Max sessions**, not Team/Enterprise or `-p` automation. Desktop support is a separate macOS/Windows feature with its own settings and permissions. Review app consent and close sensitive windows. [Official documentation](https://code.claude.com/docs/en/computer-use)
 

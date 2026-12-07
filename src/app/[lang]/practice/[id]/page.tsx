@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const p = getPracticeConfig().practices.find((x) => x.id === id)
   if (!p) return {}
   const ko = lang === 'ko'
-  return { title: `${ko ? '실습' : 'Practice'} ${p.order}. ${ko ? p.title_ko : p.title_en} — CC101`, description: ko ? p.description_ko : p.description_en }
+  return { title: `${ko ? '실습' : 'Practice'} ${p.order}. ${ko ? p.title_ko : p.title_en} — CC101`, description: ko ? p.description_ko : p.description_en, openGraph: { images: [{ url: 'https://cc101.axwith.com/og-practice.png' }] }, twitter: { card: 'summary_large_image', images: ['https://cc101.axwith.com/og-practice.png'] } }
 }
 
 export default async function PracticeDetail({ params }: PageProps) {

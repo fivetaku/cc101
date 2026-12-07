@@ -91,7 +91,9 @@
 | **터미널 (CLI)** | 가장 강력한 기본 환경 — **이 가이드의 기준이자 권장 환경** |
 | **데스크탑 앱** | GUI 인터페이스, 터미널 불필요 (환경별 선택 기준은 [00. 시작하기 전에](#00-before-you-start) 참조) |
 | **VS Code / Cursor 확장** | 에디터 안에서 바로 사용 |
+| **JetBrains 플러그인** | IntelliJ IDEA, PyCharm, WebStorm 등에서 사용 |
 | **웹 브라우저** | claude.ai/code 에서 바로 실행 |
+| **모바일 앱** | iOS·Android용 Claude 앱에서 클라우드 작업 시작·확인 |
 
 데스크톱 앱의 Code 탭은 이렇게 생겼습니다:
 

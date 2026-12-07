@@ -220,7 +220,7 @@ When Claude Code commits or opens a PR for you, it adds a note that Claude helpe
 }
 ```
 
-Older Claude Code versions skip a settings file that contains this value entirely. In a settings file shared by a team on mixed versions, keep the existing object form instead.
+Older Claude Code versions skip a settings file that contains this value entirely. In a settings file shared by a team on mixed versions, use the object form instead: set `commit` and `pr` to empty strings (`""`) and `sessionUrl` to `false`.
 
 ---
 

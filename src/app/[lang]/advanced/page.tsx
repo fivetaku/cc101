@@ -21,8 +21,8 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { lang } = await params
   return lang === 'en'
-    ? { title: 'Advanced — CC101', description: 'MCP, hooks, skills, subagents, workspace design, cost, automation, remote and cloud' }
-    : { title: '고급 확장 — CC101', description: 'MCP, 훅, 스킬, 서브에이전트, 워크스페이스 설계, 비용, 자동화, 원격·클라우드' }
+    ? { title: 'Advanced — CC101', description: 'MCP, hooks, skills, subagents, workspace design, cost, automation, remote and cloud', openGraph: { images: [{ url: 'https://cc101.axwith.com/og-v15.png' }] }, twitter: { card: 'summary_large_image', images: ['https://cc101.axwith.com/og-v15.png'] } }
+    : { title: '고급 확장 — CC101', description: 'MCP, 훅, 스킬, 서브에이전트, 워크스페이스 설계, 비용, 자동화, 원격·클라우드', openGraph: { images: [{ url: 'https://cc101.axwith.com/og-v15.png' }] }, twitter: { card: 'summary_large_image', images: ['https://cc101.axwith.com/og-v15.png'] } }
 }
 
 export default async function AdvancedPage({ params }: PageProps) {

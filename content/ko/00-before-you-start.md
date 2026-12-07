@@ -31,9 +31,9 @@ Claude Code는 프로젝트 폴더의 파일과 도구를 사용해 코딩뿐 �
 - **스크립트·CI**: 정해진 작업을 비대화형으로 실행
 - **SSH**: 원격 서버의 작업 환경에서 실행
 
-예약 작업은 터미널 전용이 아닙니다. Desktop 예약 작업과 클라우드 routines도 있습니다. 로컬 터미널을 닫으면 실행이 중단될 수 있으니, 장시간 작업은 실행 환경과 유지 조건을 확인하세요.
+예약 작업은 터미널 전용이 아닙니다. Desktop 예약 작업과 클라우드 예약 작업(cloud scheduled tasks, 옛 이름 routines)도 있습니다. 클라우드 예약 작업은 Anthropic 클라우드에서 돌아가 노트북을 닫아도 계속 실행됩니다. 로컬 터미널을 닫으면 실행이 중단될 수 있으니, 장시간 작업은 실행 환경과 유지 조건을 확인하세요.
 
-출처: [Desktop](https://code.claude.com/docs/en/desktop), [예약 작업](https://code.claude.com/docs/en/scheduled-tasks)
+출처: [Desktop](https://code.claude.com/docs/en/desktop), [예약 작업](https://code.claude.com/docs/en/scheduled-tasks), [클라우드 예약 작업](https://code.claude.com/docs/en/routines)
 
 ---
 

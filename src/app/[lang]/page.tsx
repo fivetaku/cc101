@@ -34,14 +34,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         title: 'CC101 — Claude Code Beginner Guide',
         description:
           'The easiest guide to get started with Claude Code — from installation to CLAUDE.md, MCP, Skills, and Hooks',
-        images: [{ url: 'https://cc101.axwith.com/og.png' }],
+        images: [{ url: 'https://cc101.axwith.com/og-v15.png' }],
       },
       twitter: {
         card: 'summary_large_image',
         title: 'CC101 — Claude Code Beginner Guide',
         description:
           'The easiest guide to get started with Claude Code — from installation to CLAUDE.md, MCP, Skills, and Hooks',
-        images: ['https://cc101.axwith.com/og.png'],
+        images: ['https://cc101.axwith.com/og-v15.png'],
       },
     }
   }
@@ -54,14 +54,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: 'CC101 — Claude Code 한국어 입문 가이드',
       description:
         'Claude Code 설치부터 CLAUDE.md, MCP, Skills, Hooks까지 — 공식 문서 기반으로 쉽게 정리한 한국어 입문 가이드',
-      images: [{ url: 'https://cc101.axwith.com/og.png' }],
+      images: [{ url: 'https://cc101.axwith.com/og-v15.png' }],
     },
     twitter: {
       card: 'summary_large_image',
       title: 'CC101 — Claude Code 한국어 입문 가이드',
       description:
         'Claude Code 설치부터 CLAUDE.md, MCP, Skills, Hooks까지 — 공식 문서 기반으로 쉽게 정리한 한국어 입문 가이드',
-      images: ['https://cc101.axwith.com/og.png'],
+      images: ['https://cc101.axwith.com/og-v15.png'],
     },
   }
 }

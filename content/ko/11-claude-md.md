@@ -31,7 +31,7 @@ CLAUDE.md 파일의 위치에 따라 적용 범위가 달라집니다.
 |----------|---------|------------|
 | `./CLAUDE.md` | 현재 프로젝트 | ✅ Git으로 팀 공유 가능 |
 | `./.claude/CLAUDE.md` | 현재 프로젝트 (숨김 폴더) | ✅ Git으로 팀 공유 가능 |
-| `./CLAUDE.local.md` | 현재 프로젝트 (나만) | ❌ .gitignore에 자동 추가 |
+| `./CLAUDE.local.md` | 현재 프로젝트 (나만) | ❌ 직접 .gitignore에 추가 |
 | `~/.claude/CLAUDE.md` | 내 모든 프로젝트 (전역) | ❌ 나만 적용 |
 
 **가장 일반적인 위치**: 프로젝트 루트 디렉토리의 `CLAUDE.md`
@@ -44,9 +44,11 @@ touch CLAUDE.md
 /init
 ```
 
-> `/init` 명령어를 실행하면 Claude Code가 현재 프로젝트를 분석해서 CLAUDE.md 초안을 자동으로 생성해줍니다.
+> `/init` 명령어를 실행하면 Claude Code가 현재 프로젝트를 분석해서 CLAUDE.md 초안을 자동으로 생성해줍니다. CLAUDE.md가 이미 있으면 덮어쓰지 않고 개선안을 제안합니다.
 
-> **AGENTS.md가 이미 있다면**: 다른 코딩 에이전트용 `AGENTS.md`만 있고 CLAUDE.md가 없는 저장소에서는 Claude Code가 `AGENTS.md`를 프로젝트 지침으로 읽습니다(v2.1.277). 둘 다 있으면 CLAUDE.md만 읽습니다. v2.1.281부터는 Amazon Bedrock, Google Vertex AI 같은 환경에서도 같은 방식으로 동작합니다.
+> **규칙을 주제별로 나누려면**: `.claude/rules/` 폴더에 `testing.md`처럼 주제별 마크다운 파일을 두면 함께 로드됩니다. 파일 앞머리에 `paths`를 적으면 해당 파일을 다룰 때만 로드됩니다. 개인 규칙은 `~/.claude/rules/`에 둡니다.
+
+> **AGENTS.md가 이미 있다면**: 다른 코딩 에이전트용 `AGENTS.md`만 있고 CLAUDE.md가 없는 저장소에서는 Claude Code가 `AGENTS.md`를 프로젝트 지침으로 읽습니다(v2.1.277). 둘 다 있으면 CLAUDE.md만 읽습니다(`/config`의 Project instructions 설정으로 바꿀 수 있음). v2.1.281부터는 Amazon Bedrock, Google Vertex AI 같은 환경에서도 같은 방식으로 동작합니다.
 
 ---
 
@@ -288,10 +290,10 @@ nano ~/.claude/CLAUDE.md
 3. ~/.claude/CLAUDE.md (전역 설정)
 
 ※ 조직 관리(managed) CLAUDE.md는 예외 — 회사 IT가 배포하는 파일로,
-   개인 설정으로 끌 수 없으며 항상 함께 강제 적용됩니다.
+   개인 설정(claudeMdExcludes)으로 제외할 수 없고 항상 함께 로드됩니다.
 ```
 
-예를 들어, 전역 설정에서 "스페이스 2칸"으로 설정했더라도, 프로젝트의 CLAUDE.md에서 "탭 사용"으로 설정하면 프로젝트 설정이 우선 적용됩니다.
+파일들은 서로 덮어쓰지 않고 이어 붙여지며, 작업 폴더에 가까운 파일이 나중에 읽힙니다. 다만 공식 문서는 두 지시가 충돌하면 Claude가 어느 쪽을 따를지 보장하지 않는다고 설명합니다. 예를 들어 전역 설정은 "스페이스 2칸", 프로젝트 CLAUDE.md는 "탭 사용"이라면 한쪽을 고쳐 충돌을 없애는 것이 안전합니다.
 
 ---
 
@@ -304,7 +306,9 @@ nano ~/.claude/CLAUDE.md
 /memory
 ```
 
-파일 선택기가 열려서 CLAUDE.md를 바로 편집할 수 있습니다.
+파일 선택기가 열려서 CLAUDE.md를 바로 편집할 수 있습니다. 자동 메모리(auto memory)를 켜고 끄거나 그 폴더를 여는 것도 여기서 합니다.
+
+> **자동 메모리**: 기본으로 켜져 있으며, Claude가 여러분의 교정·선호를 `~/.claude/projects/<project>/memory/`에 스스로 기록합니다. 세션 시작 때 `MEMORY.md`의 앞 200줄(또는 25KB)까지 불러옵니다. "pnpm만 써, 기억해"처럼 말하면 자동 메모리에, "CLAUDE.md에 추가해"라고 하면 CLAUDE.md에 저장합니다.
 
 ### 파일 가져오기 (Import)
 CLAUDE.md에서 다른 파일을 참조할 수 있습니다:
@@ -318,6 +322,8 @@ CLAUDE.md에서 다른 파일을 참조할 수 있습니다:
 ## 추가 규칙
 - Git 워크플로우: @docs/git-guide.md
 ```
+
+상대 경로는 그 CLAUDE.md 파일 위치 기준이고, 가져온 파일이 다시 가져오기를 할 수 있지만 최대 4단계까지입니다. 프로젝트 밖 파일을 처음 가져올 때는 승인 창이 뜹니다.
 
 ### `/doctor prompt-audit`로 지시 파일 점검하기
 CLAUDE.md를 오래 쓰다 보면 낡은 규칙이나 서로 부딪히는 지시가 쌓입니다. 세션에서 이렇게 입력하면 점검해 줍니다(v2.1.283):

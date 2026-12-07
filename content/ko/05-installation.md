@@ -23,6 +23,7 @@
 ### 하드웨어 요구사항
 
 - RAM: 4GB 이상
+- 프로세서: x64 또는 ARM64
 - 인터넷 연결 필수
 
 ### Node.js가 필요한가요?
@@ -48,6 +49,8 @@ curl -fsSL https://claude.ai/install.sh | bash
 ```bash
 brew install --cask claude-code
 ```
+
+> Homebrew의 `claude-code`는 약 1주 늦은 안정(stable) 채널을 따르고, 최신 채널은 `claude-code@latest`입니다. Homebrew·WinGet 설치는 자동 업데이트되지 않습니다.
 
 ### Windows
 
@@ -81,15 +84,17 @@ irm https://claude.ai/install.ps1 | iex
 winget install Anthropic.ClaudeCode
 ```
 
-> Windows에서 로컬 세션을 사용하려면 [Git for Windows](https://git-scm.com/downloads/win)가 설치되어 있어야 합니다.
+> [Git for Windows](https://git-scm.com/downloads/win)는 선택 사항이지만 권장됩니다. 설치하면 Claude Code가 Git Bash로 Bash 도구를 쓰고, 없으면 PowerShell로 명령을 실행합니다. WSL에서는 필요 없습니다.
 
 ### Alpine Linux 추가 패키지
 
+Alpine에는 기본으로 `bash`와 `curl`이 없어서, 설치 명령 전에 먼저 넣어야 합니다:
+
 ```bash
-apk add libgcc libstdc++ ripgrep
+apk add bash curl
 ```
 
-추가로 `settings.json`에 아래 설정이 필요합니다 (없으면 파일 검색이 동작하지 않습니다):
+파일 검색이 동작하지 않으면 `apk add ripgrep`으로 시스템 ripgrep을 설치하고 `settings.json`에 아래 설정을 넣으세요:
 
 ```json
 {
@@ -109,7 +114,7 @@ apk add libgcc libstdc++ ripgrep
 claude
 ```
 
-처음 실행하면 <strong>브라우저가 자동으로 열리면서 OAuth 로그인 화면</strong>이 나타납니다. Claude.ai 계정(Pro 또는 Max 구독)으로 로그인하면 자동으로 인증이 완료됩니다.
+처음 실행하면 <strong>브라우저가 자동으로 열리면서 OAuth 로그인 화면</strong>이 나타납니다. Claude.ai 계정(Pro·Max·Ultra·Team·Enterprise 구독) 또는 Console 계정으로 로그인하면 인증이 완료됩니다. 무료(Free) 플랜에는 Claude Code가 포함되지 않습니다. 브라우저가 안 열리면 `c`를 눌러 로그인 주소를 복사해 붙여넣으세요.
 
 > 첫 실행 때 나오는 테마 선택은 기본값이 <strong>Auto(터미널 색에 맞춤)</strong>로 바뀌었습니다 (v2.1.326). 그대로 Enter를 눌러도 됩니다.
 
@@ -120,6 +125,7 @@ claude
 ### 자격 증명 보안
 
 - macOS: API 키와 OAuth 토큰은 <strong>macOS Keychain(암호화 저장소)</strong>에 안전하게 저장됩니다.
+- Linux·Windows: `~/.claude/.credentials.json` 파일에 저장됩니다(Linux는 본인만 읽을 수 있는 0600 권한).
 - 재로그인이 필요한 경우: `claude` 실행 후 `/login` 입력
 
 ---
@@ -144,7 +150,7 @@ claude doctor
 
 ## 자동 업데이트
 
-Claude Code는 <strong>자동으로 최신 버전으로 업데이트</strong>됩니다. 시작 시 업데이트를 확인하고 백그라운드에서 다운로드합니다. 다음 실행 시 새 버전이 적용됩니다.
+네이티브 설치한 Claude Code는 <strong>자동으로 최신 버전으로 업데이트</strong>됩니다. 시작할 때와 실행 중에 업데이트를 확인하고 백그라운드에서 다운로드합니다. 다음 실행 시 새 버전이 적용됩니다.
 
 수동으로 업데이트하려면:
 
@@ -175,25 +181,27 @@ apk add curl
 
 ### 문제 2: `claude: command not found` (설치 후에도 명령어를 못 찾는 경우)
 
-**원인**: 설치 경로가 셸의 PATH에 등록되지 않은 경우.
+**원인**: 설치 경로(`~/.local/bin`)가 셸의 PATH에 등록되지 않은 경우.
 
 **해결법** (PATH는 "터미널이 프로그램을 찾는 경로 목록", 셸은 터미널 안에서 명령을 해석하는 프로그램입니다):
 ```bash
-# 현재 셸 세션에 PATH 즉시 반영
-source ~/.bashrc
-# 또는 zsh 사용자라면
+# zsh(macOS 기본): PATH에 설치 경로 추가 후 반영
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc
 source ~/.zshrc
+# bash라면
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+source ~/.bashrc
 ```
 
 그래도 안 되면 터미널을 완전히 닫고 다시 열기.
 
 ---
 
-### 문제 3: Windows에서 Git이 없다는 오류
+### 문제 3: Windows에서 Bash 명령이 안 되는 경우
 
-**원인**: 로컬 세션 실행에 Git이 필요합니다.
+**원인**: Git for Windows가 없으면 Claude Code는 Bash 대신 PowerShell로 명령을 실행합니다.
 
-**해결법**: [git-scm.com](https://git-scm.com/downloads/win)에서 Git for Windows 설치 후 재시도.
+**해결법**: Bash가 필요하면 [git-scm.com](https://git-scm.com/downloads/win)에서 Git for Windows 설치 후 재시도.
 
 ---
 

@@ -91,7 +91,9 @@ No Python required. Just describe what you want.
 | **Terminal (CLI)** | The most powerful default environment — **what this guide uses and recommends** |
 | **Desktop app** | GUI interface, no terminal needed (for environment choices, see [00. Before You Start](#00-before-you-start)) |
 | **VS Code / Cursor extension** | Use directly inside your editor |
+| **JetBrains plugin** | Use in IntelliJ IDEA, PyCharm, WebStorm, and more |
 | **Web browser** | Run at claude.ai/code with no local setup |
+| **Mobile app** | Start and check cloud tasks from the Claude app for iOS and Android |
 
 Here's what the Code tab in the desktop app looks like:
 

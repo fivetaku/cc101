@@ -67,7 +67,7 @@ Claude shows you the changes it made. If something isn't right, give feedback im
 > /quit
 ```
 
-Or press `Ctrl+D`.
+Or press `Ctrl+D` twice (the first press only shows a confirmation hint).
 
 ---
 
@@ -191,7 +191,7 @@ Asking for too many things at once causes Claude to lose track.
 
 ## Using Plan Mode
 
-**What is Plan Mode?** A mode where Claude analyzes code and proposes a plan without making any changes. Use it before risky or complex operations to review Claude's approach first.
+**What is Plan Mode?** A mode where Claude reads and explores code and proposes a plan without editing your source. Use it before risky or complex operations to review Claude's approach first.
 
 ### How to Enable Plan Mode
 
@@ -220,8 +220,10 @@ claude --permission-mode plan
 # Ask Claude to plan
 > Create a detailed migration plan for moving our auth system from JWT to OAuth2
 
-# Review the plan, then switch back to normal mode to execute
+# Review the plan; approving it exits Plan Mode and Claude starts executing
 ```
+
+When the plan is ready you choose: proceed in auto mode, approve each edit manually, or keep planning. Press `Ctrl+G` to edit the plan in your text editor first.
 
 ---
 
@@ -239,6 +241,8 @@ claude --permission-mode plan
 Never type API keys, passwords, or private credentials directly into the chat. Store them in environment variables or `.env` files.
 
 ### Don't Blindly Approve Sudo or System-Level Requests
+
+> Note: since v2.1.284, terminal and VS Code sessions start in **auto mode** by default: a classifier blocks risky-looking actions and runs the rest without asking. To approve each action yourself, press `Shift+Tab` to switch to Manual mode.
 
 When Claude asks for `sudo` or wants to modify system files, ask why first.
 
@@ -272,7 +276,7 @@ claude --resume auth-refactor
 
 ### Compress When the Session Gets Long
 
-When responses feel slow or incomplete:
+When responses feel slow or incomplete (Claude Code also compacts automatically as the conversation fills up):
 
 ```
 > /compact
